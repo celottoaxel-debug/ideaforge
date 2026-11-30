@@ -6,12 +6,12 @@ import { attachReferral, hasReferralDiscount, ensureReferralCoupon, REF_COOKIE }
 import { launchStatus, ensureLaunchCoupon } from "@/lib/launch";
 
 // Crée une session de paiement Stripe.
-// body: { plan: "lifetime" | "monthly" }. L'utilisateur doit être connecté.
+// body: { plan: "lifetime" | "monthly" }.
+// Connecté ou non : sans compte, Stripe demande l'e-mail, et le compte est créé au paiement
+// (lib/grant.ts) puis la personne est connectée automatiquement (/api/checkout/claim).
 export async function POST(request: Request) {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "auth" }, { status: 401 });
-
   let plan: "lifetime" | "monthly" = "lifetime";
   try {
     const body = await request.json();
@@ -29,20 +29,22 @@ export async function POST(request: Request) {
 
   // Parrainage : rattache le compte si besoin, puis -20 % automatique sur la 1re commande.
   const ref = cookies().get(REF_COOKIE)?.value;
-  if (ref) await attachReferral(user.id, ref);
+  if (ref && user) await attachReferral(user.id, ref);
   // Offre de lancement (99 € au lieu de 129 €, 50 premiers) : prioritaire car plus avantageuse que -20 % ;
   // sinon, -20 % pour un filleul. Stripe n'accepte qu'un seul coupon par paiement.
   let coupon: string | null = null;
   if (plan === "lifetime" && (await launchStatus()).active) coupon = await ensureLaunchCoupon();
-  if (!coupon && (await hasReferralDiscount(user.id))) coupon = await ensureReferralCoupon();
+  if (!coupon && user && (await hasReferralDiscount(user.id))) coupon = await ensureReferralCoupon();
 
   try {
     const session = await stripe.checkout.sessions.create({
       mode: plan === "monthly" ? "subscription" : "payment",
       line_items: [{ price, quantity: 1 }],
-      client_reference_id: user.id,
-      customer_email: user.email ?? undefined,
-      metadata: { user_id: user.id, plan },
+      ...(user
+        ? { client_reference_id: user.id, customer_email: user.email ?? undefined, metadata: { user_id: user.id, plan } }
+        : { metadata: { plan, guest: "1" }, ...(plan === "lifetime" ? { customer_creation: "always" as const } : {}) }),
+      // Rassure au moment de payer : la garantie s'affiche sous le bouton Stripe.
+      custom_text: { submit: { message: "Garantie 14 jours satisfait ou remboursé, sur simple e-mail. Accès immédiat après paiement." } },
       success_url: `${site}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}/#pricing`,
       // Stripe n'accepte pas un coupon imposé ET la saisie d'un code promo en même temps.
@@ -50,7 +52,7 @@ export async function POST(request: Request) {
       // Expire au bout de 2 h sans paiement => Stripe envoie checkout.session.expired => e-mail de relance.
       expires_at: Math.floor(Date.now() / 1000) + 2 * 60 * 60,
       // Pour retrouver l'utilisateur quand l'abonnement mensuel est résilié.
-      ...(plan === "monthly" ? { subscription_data: { metadata: { user_id: user.id, plan } } } : {}),
+      ...(plan === "monthly" ? { subscription_data: { metadata: { ...(user ? { user_id: user.id } : { guest: "1" }), plan } } } : {}),
     });
     return NextResponse.json({ url: session.url });
   } catch (e) {

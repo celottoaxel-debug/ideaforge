@@ -5,6 +5,7 @@ import CheckoutButton from "@/components/CheckoutButton";
 import { LegalFooter } from "@/components/LegalPage";
 import { getLocale, dict } from "@/lib/i18n";
 import { SITE, ldJson, breadcrumbLd, webPageLd } from "@/lib/seo";
+import { launchStatus, withLaunch } from "@/lib/launch";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -15,7 +16,8 @@ export const metadata = {
 
 export default async function PromptsPage() {
   const member = isMember(await getPlan());
-  const t = dict(getLocale());
+  const launch = await launchStatus();
+  const t = withLaunch(dict(getLocale()), launch, getLocale());
   const sample = PROMPTS_PACK[0].prompts[0];
 
   return (
@@ -72,7 +74,7 @@ export default async function PromptsPage() {
             <div id="acces" className="gate-lock" style={{ marginTop: 26 }}>
               <div style={{ fontSize: 26 }}>🔒</div>
               <h3>Les {PACK_COUNT - 1} autres prompts sont inclus dans l’accès à vie</h3>
-              <p style={{ color: "var(--ink-2)", maxWidth: "46ch", margin: "0 auto" }}>Avec toutes les fiches, les dossiers chiffrés et la génération d’idées par IA, pour 129 € une seule fois.</p>
+              <p style={{ color: "var(--ink-2)", maxWidth: "46ch", margin: "0 auto" }}>Avec toutes les fiches, les dossiers chiffrés et la génération d’idées par IA, pour {launch.price} € une seule fois.</p>
               <div style={{ maxWidth: 320, margin: "10px auto 0" }}>
                 <CheckoutButton plan="lifetime" label={t.p_l_cta} redirecting={t.redirecting} unavailable={t.pay_unavailable} />
               </div>

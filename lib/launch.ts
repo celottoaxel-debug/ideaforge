@@ -40,7 +40,10 @@ export function withLaunch<T extends Record<string, string>>(t: T, st: LaunchSta
       note: st.active ? `⚡ Oferta de lanzamiento: ${p} € en lugar de ${st.full} € para los ${LAUNCH.seats} primeros, quedan ${st.remaining} plaza${st.remaining > 1 ? "s" : ""}. Pago único, garantía de 14 días.` : `Pago único, garantía de 14 días.` },
   }[locale as "fr" | "en" | "es"] ?? null;
   if (!L) return t;
-  const out: Record<string, string> = { ...t, hero_cta: L.hero, compare: L.compare, places_note: L.note };
+  // Pendant l'offre, aucun texte ne doit afficher l'ancien prix comme prix actuel (ex. « Places au tarif de lancement 129 € »).
+  const base: Record<string, string> = { ...t };
+  if (st.active) for (const k of Object.keys(base)) if (typeof base[k] === "string") base[k] = base[k].replace(new RegExp(`(€ ?${st.full}\\b|\\b${st.full} ?€)`, "g"), (m) => m.replace(String(st.full), String(p)));
+  const out: Record<string, string> = { ...base, hero_cta: L.hero, compare: L.compare, places_note: L.note };
   if (out.gate_sub) out.gate_sub = out.gate_sub.replace(/129 ?€|€129/g, locale === "en" ? `€${p}` : `${p} €`);
   if (out.p_l_cta) out.p_l_cta = out.p_l_cta.replace(/129 ?€|€129/g, locale === "en" ? `€${p}` : `${p} €`);
   return out as T;

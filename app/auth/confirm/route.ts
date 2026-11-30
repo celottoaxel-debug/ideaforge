@@ -10,7 +10,9 @@ export async function GET(request: Request) {
   const token_hash = searchParams.get("token_hash");
   const type = searchParams.get("type") === "email" ? "email" : "magiclink";
   const saved = cookies().get("if_next")?.value;
-  let next = saved ? decodeURIComponent(saved) : "/";
+  // `next` dans le lien lui-même (e-mail du quiz, ouvert sur un autre appareil) passe avant le cookie
+  const qNext = searchParams.get("next");
+  let next = qNext || (saved ? decodeURIComponent(saved) : "/");
   if (!next.startsWith("/") || next.startsWith("//")) next = "/";
 
   if (token_hash) {

@@ -325,3 +325,17 @@ export function adminReadyEmail(items: { label: string; detail?: string }[], sit
     button("Ouvrir le panel Instagram", `${site}/admin/instagram`);
   return done(items.length > 1 ? `🎬 ${items.length} médias prêts à publier sur Instagram` : `🎬 ${items[0].label} prêt à publier`, layout({ body, lang: "fr", site }));
 }
+
+// ---------- 12. Quiz « Quelle idée est faite pour toi ? » : les 3 idées du profil ----------
+const QUIZ = {
+  fr: { s: "🎯 Tes 3 idées de business (résultat du quiz)", pre: "Les 3 idées du catalogue qui collent le mieux à ton profil.", eb: "Ton résultat", h: "Les 3 idées faites pour toi", intro: "D'après tes réponses (budget, temps, compétences, objectif), voici les 3 idées du catalogue IdeaForge qui te correspondent le mieux. Chacune a sa fiche avec le budget de départ et les revenus projetés.", card: "Voir la fiche", unlock: "🎁 Débloquer ma fiche n°1 gratuitement", unlockSub: "Ce bouton crée ton compte gratuit et débloque la fiche complète de ta meilleure idée (marché, concurrents, plan de lancement, prompt IA). Le lien est valable une heure.", ps: "Tu veux les débloquer toutes ? L'accès à vie donne toutes les fiches, les prompts et les nouveautés, garanti 14 jours satisfait ou remboursé." },
+  en: { s: "🎯 Your 3 business ideas (quiz result)", pre: "The 3 catalog ideas that best fit your profile.", eb: "Your result", h: "The 3 ideas made for you", intro: "Based on your answers (budget, time, skills, goal), here are the 3 IdeaForge ideas that fit you best. Each one has its sheet with starting budget and projected revenue.", card: "Read the sheet", unlock: "🎁 Unlock my #1 sheet for free", unlockSub: "This button creates your free account and unlocks the full sheet of your best idea. The link is valid for one hour.", ps: "Want them all? Lifetime access unlocks every sheet, the prompts and all new ideas, with a 14-day money-back guarantee." },
+  es: { s: "🎯 Tus 3 ideas de negocio (resultado del test)", pre: "Las 3 ideas del catálogo que mejor encajan con tu perfil.", eb: "Tu resultado", h: "Las 3 ideas hechas para ti", intro: "Según tus respuestas (presupuesto, tiempo, habilidades, objetivo), estas son las 3 ideas de IdeaForge que mejor te encajan.", card: "Ver la ficha", unlock: "🎁 Desbloquear mi ficha n.º 1 gratis", unlockSub: "Este botón crea tu cuenta gratis y desbloquea la ficha completa de tu mejor idea. El enlace es válido una hora.", ps: "¿Las quieres todas? El acceso de por vida desbloquea todas las fichas, con garantía de 14 días." },
+};
+export function quizResultsEmail(l: Lang, site: string, unsub: string, ideas: MailIdea[], unlockLink: string | null): Rendered {
+  const t = QUIZ[l];
+  let body = eyebrow(t.eb) + h1(t.h) + p(t.intro);
+  if (unlockLink) body += button(t.unlock, unlockLink) + p(`<span style="font-size:14px">${t.unlockSub}</span>`);
+  body += ideaCards(ideas, site, t.card) + p(`<span style="font-size:14px">${t.ps} <a href="${site}/#pricing" style="color:${C.green}">${site.replace(/^https?:\/\//, "")}</a></span>`);
+  return done(t.s, layout({ body, preheader: t.pre, lang: l, site, unsub, marketing: true }));
+}

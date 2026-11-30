@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...COLLECTIONS.map((c) => page(`/idees/${c.slug}`, 0.85, "weekly")),
     page("/blog", 0.8, "daily"),
     ...posts.map((p) => ({ url: `${SITE}/blog/${p.slug}`, lastModified: new Date(p.updated_at), changeFrequency: "monthly" as const, priority: 0.75 })),
+    page("/quiz", 0.8, "monthly"),
     page("/validate", 0.7, "monthly"),
     page("/radar", 0.6, "weekly"),
     page("/prompts", 0.6, "monthly"),

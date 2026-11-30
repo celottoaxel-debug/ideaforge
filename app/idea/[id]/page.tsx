@@ -16,6 +16,8 @@ import Checklist from "@/components/Checklist";
 import RevenueCalc from "@/components/RevenueCalc";
 import LangSwitcher from "@/components/LangSwitcher";
 import FreeUnlock from "@/components/FreeUnlock";
+import InlineUnlock from "@/components/InlineUnlock";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { launchStatus, withLaunch } from "@/lib/launch";
 import { LeadMagnet, ExitOffer } from "@/components/LeadMagnet";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   };
 }
 
-export default async function IdeaPage({ params }: { params: { id: string } }) {
+export default async function IdeaPage({ params, searchParams }: { params: { id: string }; searchParams?: { unlock?: string } }) {
   let it = IDEAS.find((x) => x.id === params.id) as Idea | undefined;
   if (!it) {
     // Idée découverte en continu (Supabase) : repli si absente de la base statique.
@@ -69,7 +71,18 @@ export default async function IdeaPage({ params }: { params: { id: string } }) {
       freeUnlockId = (data?.free_unlock_id as string) ?? null;
     } catch {}
   }
+  // Retour du lien e-mail (quiz ou déblocage sur la fiche) avec ?unlock=1 : on débloque tout de suite la fiche offerte.
+  let justUnlocked = false;
+  if (searchParams?.unlock === "1" && user && !paidMember && !freeUnlockId) {
+    try {
+      const { data } = await createAdminClient().from("profiles")
+        .update({ free_unlock_id: it.id, free_unlock_at: new Date().toISOString() })
+        .eq("id", user.id).is("free_unlock_id", null).select("id");
+      if (data?.length) { freeUnlockId = it.id; justUnlocked = true; }
+    } catch (e) { console.error("[unlock] auto", e); }
+  }
   const member = paidMember || freeUnlockId === it.id;
+  const launchNow = await launchStatus();
   const GIFT = {
     fr: { out: "🎁 Crée ton compte gratuit : 1 fiche complète offerte", outBtn: "Créer mon compte et débloquer cette fiche", can: "🎁 Ta fiche complète offerte t'attend", canSub: "Tu peux débloquer gratuitement une fiche de ton choix. Celle-ci ?", used: "Tu as déjà utilisé ta fiche offerte", or: "ou débloque toutes les fiches" },
     en: { out: "🎁 Create your free account: 1 full sheet included", outBtn: "Create my account and unlock this sheet", can: "🎁 Your free full sheet is waiting", canSub: "You can unlock one sheet of your choice for free. This one?", used: "You've already used your free sheet", or: "or unlock every sheet" },
@@ -171,6 +184,15 @@ export default async function IdeaPage({ params }: { params: { id: string } }) {
 
         <section className="dsec"><h2>{t.d_market}</h2><p>{member ? it.market : (it.market || "").slice(0, 150) + "…"}</p></section>
 
+        {!paidMember && freeUnlockId === it.id && (
+          <div className="welcome-up" style={{ margin: "18px 0 8px", padding: "18px 20px", borderRadius: 18, border: "2px solid var(--green)", background: "var(--green-wash)", display: "grid", gap: 10 }}>
+            <b style={{ fontSize: 18 }}>{justUnlocked ? "🎉 Ta fiche offerte est débloquée." : "🎁 Cette fiche est ta fiche offerte."} Tu veux les autres ?</b>
+            <span style={{ color: "var(--ink-2)" }}>L'accès à vie débloque toutes les fiches, le pack de 50 prompts et chaque nouvelle idée{launchNow.active ? `, pour ${launchNow.price} € au lieu de ${launchNow.full} €` : `, pour ${launchNow.price} €`}. Une seule fois, garanti 14 jours.</span>
+            <div style={{ maxWidth: 340 }}>
+              <CheckoutButton plan="lifetime" label={`Tout débloquer pour ${launchNow.price} € →`} redirecting={t.redirecting} unavailable={t.pay_unavailable} />
+            </div>
+          </div>
+        )}
         {member ? (
           <>
             <section className="dsec"><h2>{t.d_model}</h2><p>{it.model}</p></section>
@@ -188,7 +210,7 @@ export default async function IdeaPage({ params }: { params: { id: string } }) {
                 {!user ? (
                   <>
                     <b>{GIFT.out}</b>
-                    <a className="btn primary lg" href={`/login?next=/idea/${it.id}`}>{GIFT.outBtn}</a>
+                    <InlineUnlock id={it.id} locale={locale} />
                   </>
                 ) : !freeUnlockId ? (
                   <>

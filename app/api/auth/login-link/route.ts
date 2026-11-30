@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 // Envoie le lien de connexion avec l'e-mail IdeaForge (Resend) au lieu de l'e-mail par défaut de Supabase.
 // Si l'envoi est impossible, le navigateur repasse par Supabase (fallback: true).
 export async function POST(request: Request) {
-  let body: { email?: string; locale?: string } = {};
+  let body: { email?: string; locale?: string; next?: string } = {};
   try { body = await request.json(); } catch {}
   const email = String(body.email ?? "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return NextResponse.json({ error: "Adresse e-mail invalide" }, { status: 400 });
@@ -37,7 +37,9 @@ export async function POST(request: Request) {
   const hash = gen.data?.properties?.hashed_token;
   if (gen.error || !hash) return NextResponse.json({ fallback: true });
 
-  const link = `${SITE}/auth/confirm?token_hash=${encodeURIComponent(hash)}&type=magiclink`;
+  // `next` (facultatif) : page où revenir après connexion, ex. la fiche à débloquer. Uniquement un chemin interne.
+  const nx = typeof body.next === "string" && body.next.startsWith("/") && !body.next.startsWith("//") ? body.next.slice(0, 200) : "";
+  const link = `${SITE}/auth/confirm?token_hash=${encodeURIComponent(hash)}&type=magiclink${nx ? `&next=${encodeURIComponent(nx)}` : ""}`;
   const m = loginLinkEmail(lang(body.locale), link, SITE);
   const sent = await sendEmailDetailed({ to: email, subject: m.subject, html: m.html, text: m.text, tag: "login" });
   if (!sent.ok) return NextResponse.json({ fallback: true });

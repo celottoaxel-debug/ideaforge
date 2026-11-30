@@ -17,10 +17,10 @@ import { homeCopy } from "@/lib/home-copy";
 import { LeadMagnet, ExitOffer } from "@/components/LeadMagnet";
 import { launchStatus, withLaunch } from "@/lib/launch";
 
-const HOME_FAQ = [
+const homeFaq = (lifetime: number) => [
   { q: "Qu'est-ce qu'IdeaForge ?", a: "IdeaForge est un catalogue de plus de 90 idées de business et de logiciels analysées et chiffrées : marché, budget de départ, revenus projetés sur 24 mois, concurrents, risques, plan de lancement et prompts pour construire le produit avec l'IA." },
   { q: "D'où viennent les chiffres des dossiers ?", a: "Les projections sont calculées à partir d'hypothèses expliquées dans chaque fiche (prix, coût d'acquisition, fidélité des clients, marge). Les références de marché citent des déclarations publiques. Ce sont des estimations pour comparer les idées, pas des promesses de résultat." },
-  { q: "Quelle différence entre l'abonnement et l'accès à vie ?", a: `L'abonnement à ${PRICE_MONTHLY} € par mois donne accès aux fiches complètes et aux nouvelles idées tant qu'il est actif, résiliable à tout moment. L'accès à vie à ${PRICE_LIFETIME} € est un paiement unique qui débloque tout, nouveautés comprises, plus le pack de 50 prompts.` },
+  { q: "Quelle différence entre l'abonnement et l'accès à vie ?", a: `L'abonnement à ${PRICE_MONTHLY} € par mois donne accès aux fiches complètes et aux nouvelles idées tant qu'il est actif, résiliable à tout moment. L'accès à vie à ${lifetime} € est un paiement unique qui débloque tout, nouveautés comprises, plus le pack de 50 prompts.` },
   { q: "Puis-je utiliser les idées pour créer mon entreprise ?", a: "Oui, c'est l'objectif : tu peux librement t'inspirer des idées et utiliser les prompts pour lancer ta propre activité. Seule la revente ou la republication des fiches est interdite." },
   { q: "Y a-t-il une garantie ?", a: "Oui : satisfait ou remboursé pendant 14 jours, sur simple e-mail, même si tu as déjà utilisé le service." },
   { q: "Comment savoir si mon idée est bonne ?", a: "Le validateur gratuit donne un score, des liens vers des preuves de demande réelles, une stack technique et un plan de 30 jours. Les membres obtiennent aussi une analyse approfondie par IA." },
@@ -33,6 +33,7 @@ export default async function Home() {
   const locale = getLocale();
   const launch = await launchStatus();
   const t = withLaunch(dict(locale), launch, locale);
+  const HOME_FAQ = homeFaq(launch.price);
 
   const NICHES = [
     { ic: "📊", c: "#4B7BF5", h: t.n1_h, p: t.n1_p, ceil: t.n1_c, ex: "Plausible · Fathom" },
@@ -85,6 +86,7 @@ export default async function Home() {
       {(() => {
         const primary = (
           <>
+            {locale === "fr" && <a className="btn" href="/quiz">🎯 Quelle idée pour moi ?</a>}
             <a className="btn" href="/validate">{t.val_nav}</a>
             <a className="btn" href="#catalogue">{t.nav_catalogue}</a>
             <a className="btn" href="/idees">Thèmes</a>
@@ -137,8 +139,8 @@ export default async function Home() {
 
       <LightHero
         locale={locale} count={ideas.length} title={c.bands[0].h} text={c.staticP} idea={extra[0] ?? ideas[0]}
-        primary={member ? { href: "#catalogue", label: c.ctaIdeas } : { href: "#pricing", label: `${c.ctaLife} · ${launch.price} €` }}
-        secondary={member ? undefined : { href: "#catalogue", label: c.ctaIdeas }}
+        primary={member ? { href: "#catalogue", label: c.ctaIdeas } : locale === "fr" ? { href: "/quiz", label: "🎯 Trouve ton idée en 60 s" } : { href: "#pricing", label: `${c.ctaLife} · ${launch.price} €` }}
+        secondary={member ? undefined : locale === "fr" ? { href: "#pricing", label: `${c.ctaLife} · ${launch.price} €` } : { href: "#catalogue", label: c.ctaIdeas }}
       />
 
       {/* dégradé partagé par les lignes de circuit */}
