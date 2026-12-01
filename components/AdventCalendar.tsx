@@ -21,7 +21,7 @@ export default function AdventCalendar() {
     if (HIDDEN.test(window.location.pathname)) return;
     let alive = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    fetch("/api/advent", { cache: "no-store" }).then((r) => r.json()).then((j) => {
+    fetch("/api/calendrier", { cache: "no-store" }).then((r) => r.json()).then((j) => {
       if (!alive || !j?.active) return;
       setData({ days: j.days, today: j.today, member: !!j.member });
       let done: number[] = [];
@@ -62,63 +62,63 @@ export default function AdventCalendar() {
   return (
     <>
       {!open && (
-        <button type="button" className="adv-fab" onClick={() => setOpen(true)} aria-label="Ouvrir le calendrier de l'Avent">
-          <span aria-hidden="true">🎁</span> Calendrier de l&apos;Avent{!opened.includes(today) && <i className="adv-dot" />}
+        <button type="button" className="xmas-fab" onClick={() => setOpen(true)} aria-label="Ouvrir le calendrier de l'Avent">
+          <span aria-hidden="true">🎁</span> Calendrier de l&apos;Avent{!opened.includes(today) && <i className="xmas-dot" />}
         </button>
       )}
       {open && (
-        <div className="adv" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
-          <div className="adv-box" role="dialog" aria-modal="true" aria-labelledby="adv-h">
-            <button ref={closeRef} type="button" className="adv-close" onClick={() => setOpen(false)} aria-label="Fermer">×</button>
+        <div className="xmas" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
+          <div className="xmas-box" role="dialog" aria-modal="true" aria-labelledby="xmas-h">
+            <button ref={closeRef} type="button" className="xmas-close" onClick={() => setOpen(false)} aria-label="Fermer">×</button>
             {!pick ? (
               <>
-                <div className="adv-head">
-                  <span className="adv-eyebrow">❄ Du 1er au 24 décembre</span>
-                  <h2 id="adv-h">Le calendrier de l&apos;Avent des idées de business</h2>
+                <div className="xmas-head">
+                  <span className="xmas-eyebrow">❄ Du 1er au 24 décembre</span>
+                  <h2 id="xmas-h">Le calendrier de l&apos;Avent des idées de business</h2>
                   <p>Chaque jour, une case s&apos;ouvre avec une idée à lancer en 2027 et comment démarrer. Reviens demain pour la suivante.</p>
                 </div>
-                <div className="adv-grid">
+                <div className="xmas-grid">
                   {days.map((d) => {
                     const isToday = d.day === today && d.open;
                     const done = opened.includes(d.day);
                     return (
                       <button key={d.day} type="button" onClick={() => choose(d)}
-                        className={`adv-door${d.open ? " is-open" : " is-locked"}${isToday ? " is-today" : ""}${done ? " is-done" : ""}${shake === d.day ? " is-shake" : ""}`}
+                        className={`xmas-door${d.open ? " is-open" : " is-locked"}${isToday ? " is-today" : ""}${done ? " is-done" : ""}${shake === d.day ? " is-shake" : ""}`}
                         aria-label={d.open ? `Case ${d.day} : ${done ? d.title : "à ouvrir"}` : `Case ${d.day} : s'ouvre le ${d.day} décembre`}>
-                        <span className="adv-n">{d.day}</span>
-                        {d.open ? (done ? <span className="adv-t">{d.title}</span> : <span className="adv-ic" aria-hidden="true">{isToday ? "🎁" : "✨"}</span>) : <span className="adv-ic" aria-hidden="true">🔒</span>}
-                        {isToday && !done && <span className="adv-tag">Aujourd&apos;hui</span>}
+                        <span className="xmas-n">{d.day}</span>
+                        {d.open ? (done ? <span className="xmas-t">{d.title}</span> : <span className="xmas-ic" aria-hidden="true">{isToday ? "🎁" : "✨"}</span>) : <span className="xmas-ic" aria-hidden="true">🔒</span>}
+                        {isToday && !done && <span className="xmas-tag">Aujourd&apos;hui</span>}
                       </button>
                     );
                   })}
                 </div>
-                {shake !== null && <p className="adv-hint">Patience : la case {shake} s&apos;ouvre le {shake} décembre 🎄</p>}
+                {shake !== null && <p className="xmas-hint">Patience : la case {shake} s&apos;ouvre le {shake} décembre 🎄</p>}
               </>
             ) : (
-              <div className="adv-card">
-                <button type="button" className="adv-back" onClick={() => setPick(null)}>← Toutes les cases</button>
-                <span className="adv-eyebrow">🎁 Case du {pick.day} décembre · {pick.sector}</span>
-                <h2 id="adv-h">{pick.title}</h2>
-                <p className="adv-pitch">{pick.pitch}</p>
-                <div className="adv-steps">
+              <div className="xmas-card">
+                <button type="button" className="xmas-back" onClick={() => setPick(null)}>← Toutes les cases</button>
+                <span className="xmas-eyebrow">🎁 Case du {pick.day} décembre · {pick.sector}</span>
+                <h2 id="xmas-h">{pick.title}</h2>
+                <p className="xmas-pitch">{pick.pitch}</p>
+                <div className="xmas-steps">
                   <b>Comment la lancer</b>
                   <ol>{pick.steps?.map((s, i) => <li key={i}>{s}</li>)}</ol>
                 </div>
                 {member ? (
-                  <a className="btn primary adv-cta" href={`/idea/${pick.id}`}>Voir la fiche complète →</a>
+                  <a className="btn primary xmas-cta" href={`/idea/${pick.id}`}>Voir la fiche complète →</a>
                 ) : (
                   <>
-                    <div className="adv-lock" aria-hidden="true">
-                      <div className="adv-blur">
+                    <div className="xmas-lock" aria-hidden="true">
+                      <div className="xmas-blur">
                         <span>Budget de départ : ██ ███ €</span>
                         <span>Revenus sur 24 mois : ██ ███ €/mois</span>
                         <span>Concurrents : █████, ██████, ████</span>
                         <span>Plan complet en 12 semaines + prompt IA</span>
                       </div>
-                      <div className="adv-lock-msg">🔒 La suite est réservée aux membres</div>
+                      <div className="xmas-lock-msg">🔒 La suite est réservée aux membres</div>
                     </div>
-                    <p className="adv-more">Budget détaillé, revenus sur 24 mois, concurrents, plan complet et prompt pour coder ton produit avec l&apos;IA : tout est dans la fiche complète.</p>
-                    <a className="btn primary adv-cta" href="/#pricing" onClick={() => setOpen(false)}>Je m&apos;abonne pour tout débloquer →</a>
+                    <p className="xmas-more">Budget détaillé, revenus sur 24 mois, concurrents, plan complet et prompt pour coder ton produit avec l&apos;IA : tout est dans la fiche complète.</p>
+                    <a className="btn primary xmas-cta" href="/#pricing" onClick={() => setOpen(false)}>Je m&apos;abonne pour tout débloquer →</a>
                   </>
                 )}
               </div>
