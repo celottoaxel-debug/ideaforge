@@ -16,6 +16,8 @@ import ForgeHold from "@/components/ForgeHold";
 import { homeCopy } from "@/lib/home-copy";
 import { LeadMagnet, ExitOffer } from "@/components/LeadMagnet";
 import { launchStatus, withLaunch } from "@/lib/launch";
+import AdventCalendar from "@/components/AdventCalendar";
+import { adventDays } from "@/lib/advent";
 
 const homeFaq = (lifetime: number) => [
   { q: "Qu'est-ce qu'IdeaForge ?", a: "IdeaForge est un catalogue de plus de 90 idées de business et de logiciels analysées et chiffrées : marché, budget de départ, revenus projetés sur 24 mois, concurrents, risques, plan de lancement et prompts pour construire le produit avec l'IA." },
@@ -57,6 +59,7 @@ export default async function Home() {
   const ideas = [...extra, ...IDEAS];
   const plan = await getPlan();
   const member = isMember(plan);
+  const advent = await adventDays().catch(() => null);
   const paid = plan === "lifetime" || plan === "monthly"; // le mois offert (parrainage) peut encore acheter
   const c = homeCopy(locale, ideas.length);
 
@@ -304,7 +307,7 @@ export default async function Home() {
         </section>
       )}
 
-      {!member && <ExitOffer locale={locale} />}
+      {advent ? <AdventCalendar days={advent.days} today={advent.today} member={member} /> : !member && <ExitOffer locale={locale} />}
 
       <footer>
         <div className="wrap">
