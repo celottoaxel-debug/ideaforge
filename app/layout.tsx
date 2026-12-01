@@ -5,6 +5,7 @@ import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/react";
 import { getLocale } from "@/lib/i18n";
 import Tracker from "@/components/Tracker";
+import AdventCalendar from "@/components/AdventCalendar";
 import "./globals.css";
 
 export const viewport: Viewport = { themeColor: "#f2f3ef", colorScheme: "light" };
@@ -44,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const locale = getLocale();
   return (
     <html lang={locale} className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body>{children}<Motion /><Tracker /><Analytics /></body>
+      <body>{children}<Motion /><Tracker /><AdventCalendar /><Analytics /></body>
     </html>
   );
 }

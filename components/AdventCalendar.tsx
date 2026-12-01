@@ -3,11 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { AdventDay } from "@/lib/advent";
 
-const LS_SEEN = "if_advent_seen";
+const SS_SEEN = "if_advent_session";
 const LS_OPEN = "if_advent_open";
+const HIDDEN = /^\/(admin|login|auth|success|compte)/;
 
-/** Calendrier de l'Avent : popup (une fois par jour) + bouton flottant pour le rouvrir. */
-export default function AdventCalendar({ days, today, member }: { days: AdventDay[]; today: number; member: boolean }) {
+/** Calendrier de l'Avent, sur toutes les pages : il s'ouvre tout seul tant que la case du jour n'a pas été ouverte
+ *  (une fois par visite), et un bouton flottant permet de le rouvrir à tout moment. */
+export default function AdventCalendar() {
+  const [data, setData] = useState<{ days: AdventDay[]; today: number; member: boolean } | null>(null);
   const [open, setOpen] = useState(false);
   const [pick, setPick] = useState<AdventDay | null>(null);
   const [opened, setOpened] = useState<number[]>([]);
@@ -15,15 +18,24 @@ export default function AdventCalendar({ days, today, member }: { days: AdventDa
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    try { setOpened(JSON.parse(localStorage.getItem(LS_OPEN) || "[]")); } catch {}
-    const force = new URLSearchParams(window.location.search).has("avent");
-    let seen = false;
-    try { seen = localStorage.getItem(LS_SEEN) === String(today); } catch {}
-    if (force || !seen) {
-      const t = setTimeout(() => { setOpen(true); try { localStorage.setItem(LS_SEEN, String(today)); } catch {} }, force ? 200 : 2500);
-      return () => clearTimeout(t);
-    }
-  }, [today]);
+    if (HIDDEN.test(window.location.pathname)) return;
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    fetch("/api/advent", { cache: "no-store" }).then((r) => r.json()).then((j) => {
+      if (!alive || !j?.active) return;
+      setData({ days: j.days, today: j.today, member: !!j.member });
+      let done: number[] = [];
+      try { done = JSON.parse(localStorage.getItem(LS_OPEN) || "[]"); } catch {}
+      setOpened(done);
+      const force = new URLSearchParams(window.location.search).has("avent");
+      let seen = false;
+      try { seen = sessionStorage.getItem(SS_SEEN) === String(j.today); } catch {}
+      if (force || (!done.includes(j.today) && !seen)) {
+        timer = setTimeout(() => { setOpen(true); try { sessionStorage.setItem(SS_SEEN, String(j.today)); } catch {} }, force ? 200 : 2000);
+      }
+    }).catch(() => {});
+    return () => { alive = false; if (timer) clearTimeout(timer); };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -33,6 +45,9 @@ export default function AdventCalendar({ days, today, member }: { days: AdventDa
     document.body.style.overflow = "hidden";
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [open, pick]);
+
+  if (!data) return null;
+  const { days, today, member } = data;
 
   function choose(d: AdventDay) {
     if (!d.open) { setShake(d.day); setTimeout(() => setShake(null), 500); return; }
