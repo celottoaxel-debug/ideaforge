@@ -4,6 +4,7 @@ import { stripe } from "@/lib/stripe";
 import { cookies } from "next/headers";
 import { attachReferral, hasReferralDiscount, ensureReferralCoupon, REF_COOKIE } from "@/lib/referral";
 import { launchStatus, ensureLaunchCoupon } from "@/lib/launch";
+import { readOffer, ensureOfferCoupon, OFFER_COOKIE } from "@/lib/offer";
 
 // Crée une session de paiement Stripe.
 // body: { plan: "lifetime" | "monthly" }.
@@ -33,7 +34,12 @@ export async function POST(request: Request) {
   // Offre de lancement (99 € au lieu de 129 €, 50 premiers) : prioritaire car plus avantageuse que -20 % ;
   // sinon, -20 % pour un filleul. Stripe n'accepte qu'un seul coupon par paiement.
   let coupon: string | null = null;
-  if (plan === "lifetime" && (await launchStatus()).active) coupon = await ensureLaunchCoupon();
+  // Offre personnelle (relance par e-mail) : réservée à l'e-mail qui l'a reçue, valable jusqu'à son expiration.
+  const offer = plan === "lifetime" ? readOffer(cookies().get(OFFER_COOKIE)?.value) : null;
+  const offerOk = !!offer && (!user?.email || user.email.toLowerCase() === offer.email);
+  const launch = await launchStatus();
+  if (offerOk && offer && (!launch.active || offer.price < launch.price)) coupon = await ensureOfferCoupon(offer.price);
+  if (!coupon && plan === "lifetime" && launch.active) coupon = await ensureLaunchCoupon();
   if (!coupon && user && (await hasReferralDiscount(user.id))) coupon = await ensureReferralCoupon();
 
   try {
@@ -42,7 +48,7 @@ export async function POST(request: Request) {
       line_items: [{ price, quantity: 1 }],
       ...(user
         ? { client_reference_id: user.id, customer_email: user.email ?? undefined, metadata: { user_id: user.id, plan } }
-        : { metadata: { plan, guest: "1" }, ...(plan === "lifetime" ? { customer_creation: "always" as const } : {}) }),
+        : { metadata: { plan, guest: "1" }, ...(offerOk && offer ? { customer_email: offer.email } : {}), ...(plan === "lifetime" ? { customer_creation: "always" as const } : {}) }),
       // Rassure au moment de payer : la garantie s'affiche sous le bouton Stripe.
       custom_text: { submit: { message: "Garantie 14 jours satisfait ou remboursé, sur simple e-mail. Accès immédiat après paiement." } },
       success_url: `${site}/success?session_id={CHECKOUT_SESSION_ID}`,

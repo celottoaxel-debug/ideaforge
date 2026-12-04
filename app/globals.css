@@ -1259,3 +1259,32 @@ footer .brand { color: var(--ink); }
 .xmas-fab:hover { background: #0a5240; }
 .xmas-dot { width: 9px; height: 9px; border-radius: 50%; background: #e09b13; box-shadow: 0 0 0 3px rgba(224,155,19,.3); }
 @media (prefers-reduced-motion: reduce) { .xmas-door.is-today:not(.is-done), .xmas-door.is-shake, .xmas, .xmas-card { animation: none; } }
+
+/* ───────── Panel admin : relance des inscrits ───────── */
+.relance-box { display: flex; gap: 14px; flex-wrap: wrap; }
+.relance-box label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; background: var(--surface, #fff); border: 1px solid var(--line, #dcded7); border-radius: 14px; padding: 12px 14px; min-width: 200px; }
+.relance-box small { font-weight: 400; color: var(--ink-3, #5f6e67); }
+.relance-box input, .relance-box select { font: inherit; font-size: 18px; font-weight: 700; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line, #dcded7); width: 90px; }
+.relance-box select { width: auto; font-size: 15px; }
+.relance-list { margin-top: 12px; border: 1px solid var(--line, #dcded7); border-radius: 14px; background: var(--surface, #fff); max-height: 320px; overflow: auto; }
+.relance-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line, #dcded7); cursor: pointer; }
+.relance-row:last-child { border-bottom: 0; }
+.relance-mail { font-weight: 600; }
+.relance-meta { color: var(--ink-3, #5f6e67); font-size: 13px; }
+.relance-preview { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.relance-preview iframe { width: 100%; height: 640px; border: 1px solid var(--line, #dcded7); border-radius: 14px; background: #fff; }
+/* Page de l'offre personnelle */
+.offer-wrap { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(34,168,106,.14), transparent 70%), var(--bg, #f2f3ef); }
+.offer-card { width: min(560px, 100%); background: var(--surface, #fff); border: 1px solid var(--line, #dcded7); border-radius: 24px; padding: 30px 26px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 70px -30px rgba(0,30,20,.35); }
+.offer-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.offer-brand .mk { width: 30px; height: 30px; border-radius: 8px; background: #003d30; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+.offer-eyebrow { align-self: flex-start; font-family: var(--font-geist-mono, monospace); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--green-ink, #127a4b); background: var(--green-wash, #e1f1e7); padding: 5px 10px; border-radius: 999px; }
+.offer-card h1 { font-size: clamp(26px, 5vw, 36px); letter-spacing: -.03em; line-height: 1.1; margin: 0; }
+.offer-price { color: #0f7a4a; }
+.offer-card h1 s { color: var(--ink-3, #5f6e67); font-size: .6em; font-weight: 600; margin-left: 4px; }
+.offer-sub { color: var(--ink-2); line-height: 1.55; margin: 0; }
+.offer-timer { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fbf0d9; color: #9a6200; border-radius: 12px; padding: 12px 14px; font-weight: 600; }
+.offer-timer b { font-family: var(--font-geist-mono, monospace); font-size: 17px; }
+.offer-list { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--ink-2); line-height: 1.5; }
+.offer-cta { text-align: center; justify-content: center; width: 100%; }
+.offer-note { color: var(--ink-3, #5f6e67); font-size: 13.5px; text-align: center; margin: 0; }

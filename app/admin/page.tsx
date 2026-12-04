@@ -4,6 +4,8 @@ import { isAdminEmail, PRICE_MONTHLY, PRICE_LIFETIME, euro } from "@/lib/admin";
 import AdminEmailTest from "@/components/AdminEmailTest";
 import AdminRunJobs from "@/components/AdminRunJobs";
 import AdminVisitors from "@/components/AdminVisitors";
+import AdminRelance from "@/components/AdminRelance";
+import { launchStatus } from "@/lib/launch";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Admin", robots: { index: false } };
@@ -169,6 +171,7 @@ export default async function AdminPage({ searchParams }: { searchParams: { p?: 
           </div>
         )}
 
+        <AdminRelance full={PRICE_LIFETIME} launchPrice={(await launchStatus()).price} />
         <AdminEmailTest />
 
         <h2 style={{ fontSize: 20, margin: "34px 0 12px" }}>Membres ({total})</h2>

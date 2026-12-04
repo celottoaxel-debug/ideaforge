@@ -5,7 +5,7 @@ import type { AdventDay } from "@/lib/advent";
 
 const SS_SEEN = "if_advent_session";
 const LS_OPEN = "if_advent_open";
-const HIDDEN = /^\/(admin|login|auth|success|compte)/;
+const HIDDEN = /^\/(admin|login|auth|success|compte|offre)/;
 
 /** Calendrier de l'Avent, sur toutes les pages : il s'ouvre tout seul tant que la case du jour n'a pas été ouverte
  *  (une fois par visite), et un bouton flottant permet de le rouvrir à tout moment. */

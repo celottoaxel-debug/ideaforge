@@ -2,6 +2,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { IDEAS } from "@/lib/ideas";
 import { scoreIdea } from "@/lib/score";
 import { ADMIN_EMAILS } from "@/lib/admin";
+import { launchStatus } from "@/lib/launch";
 import { sendEmail, sendBatch, emailEnabled, type Email } from "@/lib/email/resend";
 import { siteUrl, unsubUrl } from "@/lib/email/unsubscribe";
 import {
@@ -118,6 +119,8 @@ export async function runNurture() {
   const admin = createAdminClient();
   const site = siteUrl();
   const ideas = topIdeas(3);
+  const launch = await launchStatus();
+  const price = { now: launch.price, full: launch.full };
   const result: Record<string, number> = {};
 
   for (const { step, days } of STEPS) {
@@ -136,7 +139,7 @@ export async function runNurture() {
 
     const mails: Email[] = rows.map((r) => {
       const u = unsubUrl(r.email as string);
-      return { to: r.email as string, ...nurtureEmail(step, lang(r.locale), site, u, ideas), unsubscribeUrl: u, tag: `nurture_${step}` };
+      return { to: r.email as string, ...nurtureEmail(step, lang(r.locale), site, u, ideas, price), unsubscribeUrl: u, tag: `nurture_${step}` };
     });
     const sent = await sendBatch(mails);
     // On avance l'étape même si un envoi isolé échoue, pour ne jamais spammer quelqu'un en boucle.
