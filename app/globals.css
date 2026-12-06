@@ -679,7 +679,7 @@ input:focus, textarea:focus, select:focus { border-color: var(--green); box-shad
 .dz-fact { background: linear-gradient(180deg, rgba(47,192,125,.10), rgba(11,24,19,.7)); }
 .dz-fact .v { color: var(--green-ink); }
 .dz-kpi.hot { background: linear-gradient(160deg, #0f3a28, #06170f); border-color: rgba(47,192,125,.4); }
-.prompt-pre, .post-body pre { background: var(--surface-2); border: 1px solid var(--line); }
+.prompt-pre, .post-body pre { background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); }
 .gate-lock { background: linear-gradient(180deg, rgba(47,192,125,.10), rgba(11,24,19,.7)); }
 .catprev.faded::after { background: linear-gradient(to bottom, transparent, var(--bg)); }
 
