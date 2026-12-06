@@ -11,8 +11,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 export type Vars = Record<string, string | number>;
 export type Tx = (s: string | null | undefined, vars?: Vars) => string;
 
-type Cache = { at: number; map: Map<string, string>; known: Set<string>; loading?: Promise<void> };
-const TTL = 5 * 60_000;
+type Cache = { at: number; since: string; map: Map<string, string>; known: Set<string>; loading?: Promise<void>; started?: number };
+const FRESH = 60_000; // on récupère les nouvelles traductions au plus toutes les minutes
 const caches: Partial<Record<Locale, Cache>> = {};
 const pending = new Map<string, { hash: string; locale: Locale; src: string }>();
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
@@ -20,33 +20,43 @@ let flushTimer: ReturnType<typeof setTimeout> | null = null;
 export const hashOf = (s: string) => createHash("sha1").update(s).digest("hex").slice(0, 24);
 const HAS_LETTERS = /[A-Za-zÀ-ÿ]{2}/;
 
-async function load(locale: Locale) {
-  const map = new Map<string, string>();
-  const known = new Set<string>();
+type DbRow = { hash: string; text: string | null; translated_at: string | null };
+
+/** Chargement complet (1re fois), puis seulement les traductions faites depuis le dernier passage. */
+async function load(locale: Locale, c: Cache) {
   const db = createAdminClient();
+  const full = !c.since;
+  let since = c.since;
   for (let from = 0; from < 200_000; from += 1000) {
-    const { data, error } = await db.from("translations").select("hash, text").eq("locale", locale).range(from, from + 999);
-    if (error || !data) break;
-    for (const r of data as { hash: string; text: string | null }[]) {
-      known.add(r.hash);
-      if (r.text) map.set(r.hash, r.text);
+    let q = db.from("translations").select("hash, text, translated_at").eq("locale", locale);
+    // 10 min de recouvrement : des lots traduits en parallèle peuvent arriver dans le désordre
+    q = full ? q : q.gt("translated_at", new Date(Date.parse(c.since) - 10 * 60_000).toISOString());
+    const { data, error } = await q.order("hash").range(from, from + 999);
+    if (error || !data) throw error ?? new Error("translations");
+    for (const r of data as DbRow[]) {
+      c.known.add(r.hash);
+      if (r.text) c.map.set(r.hash, r.text);
+      if (r.translated_at && r.translated_at > since) since = r.translated_at;
     }
     if (data.length < 1000) break;
   }
-  caches[locale] = { at: Date.now(), map, known };
+  c.since = since || "1970-01-01T00:00:00Z"; // seulement une fois tout lu
+  c.at = Date.now();
 }
 
-/** À attendre une fois par requête (le layout racine le fait) : charge les traductions en mémoire. */
+/** À attendre une fois par requête (le layout racine le fait) : met les traductions à jour en mémoire. */
 export async function trReady(locale: Locale = getLocale()) {
   if (locale === "fr") return;
-  let c = caches[locale];
-  if (c && Date.now() - c.at < TTL) return;
-  if (!c) c = caches[locale] = { at: 0, map: new Map(), known: new Set() };
-  if (!c.loading) {
-    c.loading = load(locale).catch(() => {}).finally(() => { const cur = caches[locale]; if (cur) cur.loading = undefined; });
+  const c = (caches[locale] ??= { at: 0, since: "", map: new Map(), known: new Set() });
+  if (Date.now() - c.at < FRESH) return;
+  // Un chargement resté en suspens (fonction gelée après une réponse) est relancé au bout de 30 s.
+  if (!c.loading || Date.now() - (c.started ?? 0) > 30_000) {
+    c.started = Date.now();
+    const p: Promise<void> = load(locale, c).catch((e) => console.error("[tr] load", e)).finally(() => { if (c.loading === p) c.loading = undefined; });
+    c.loading = p;
   }
-  if (c.map.size) return; // on sert l'ancienne version pendant le rechargement
-  await c.loading;
+  // Délai maximum : on ne bloque jamais une page plus de 2,5 s pour des traductions.
+  await Promise.race([c.loading, new Promise((r) => setTimeout(r, 2500))]);
 }
 
 function remember(locale: Locale, src: string, hash: string) {
