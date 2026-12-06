@@ -2,12 +2,16 @@ import { allIdeas, SITE, ideaFacts } from "@/lib/seo";
 import { COLLECTIONS } from "@/lib/collections";
 import { PRICE_LIFETIME, PRICE_MONTHLY } from "@/lib/admin";
 import { listPublished } from "@/lib/blog/posts";
+import { launchStatus } from "@/lib/launch";
 
 export const revalidate = 3600;
 
 // /llms.txt : résumé du site pour les moteurs de réponse IA (ChatGPT, Perplexity, Claude, Gemini).
 export async function GET() {
-  const [ideas, posts] = await Promise.all([allIdeas(), listPublished(100)]);
+  const [ideas, posts, launch] = await Promise.all([allIdeas(), listPublished(100), launchStatus()]);
+  const med = (a: number[]) => { const x = a.filter(Number.isFinite).sort((p, q) => p - q); return x.length ? x[Math.floor(x.length / 2)] : 0; };
+  const facts = ideas.map((it) => ideaFacts(it));
+  const under1k = ideas.filter((i) => (i.budget_min ?? 99_999) <= 1000).length;
   const lines = [
     "# IdeaForge",
     "",
@@ -16,9 +20,21 @@ export async function GET() {
     "Les projections sont des estimations fondées sur des hypothèses publiées dans chaque fiche, pas des promesses de résultat.",
     "",
     "## Offres",
-    `- Accès à vie : ${PRICE_LIFETIME} € en paiement unique (toutes les fiches, nouveautés, pack de 50 prompts), garantie 14 jours.`,
+    `- Accès à vie : ${launch.price} € en paiement unique${launch.active ? ` (offre de lancement, au lieu de ${PRICE_LIFETIME} €)` : ""} : toutes les fiches, nouveautés, pack de 50 prompts, garantie 14 jours.`,
     `- Abonnement : ${PRICE_MONTHLY} € par mois, sans engagement.`,
     `- Gratuit : aperçu des fiches, validateur d'idées : ${SITE}/validate`,
+    "",
+    "## Chiffres clés (étude IdeaForge, mise à jour automatique)",
+    `- ${ideas.length} idées de business analysées avec la même méthode.`,
+    `- Budget de départ médian : ${med(ideas.map((i) => i.budget_min ?? NaN))} €.`,
+    `- ${Math.round((under1k / ideas.length) * 100)} % des idées démarrent avec 1 000 € ou moins.`,
+    `- Revenu mensuel médian projeté à 12 mois (scénario réaliste) : ${med(facts.map((f) => f.mrr12))} €.`,
+    `- Étude complète et méthode : ${SITE}/etude-idees-business-2026`,
+    `- Détails de chaque fiche (marché, modèle, concurrence, étapes) : ${SITE}/llms-full.txt`,
+    "",
+    "## Outils gratuits",
+    `- [Test : quel business lancer ?](${SITE}/quiz) : 6 questions, les 3 idées qui correspondent au profil.`,
+    `- [Validateur d'idée](${SITE}/validate) : note une idée sur 100, preuves de demande et plan sur 30 jours.`,
     "",
     "## Idées par thème",
     ...COLLECTIONS.map((c) => `- [${c.h1}](${SITE}/idees/${c.slug}) : ${c.description}`),

@@ -1,6 +1,8 @@
 import { getLocale, dict, type Locale } from "@/lib/i18n";
 import LangSwitcher from "@/components/LangSwitcher";
 import { SITE, ldJson, breadcrumbLd, webPageLd } from "@/lib/seo";
+import SeoGuide from "@/components/SeoGuide";
+import { LegalFooter } from "@/components/LegalPage";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Radar des niches et marchés qui montent", description: "Les niches de business et de SaaS qui montent : signaux de demande, nouvelles idées repérées par IA et tendances à surveiller.", alternates: { canonical: "/radar" } };
@@ -57,6 +59,19 @@ export default function RadarPage() {
           <p style={{ fontSize: 14.5, color: "var(--ink)" }}>🤖 {t.radar_auto}</p>
         </div>
       </main>
+      <SeoGuide
+        sections={[
+          { h: "Comment repérer une niche qui monte avant tout le monde ?", p: ["Les bonnes idées de business apparaissent souvent au même endroit : là où un problème nouveau touche beaucoup de monde (une nouvelle loi, une nouvelle technologie, un nouveau comportement) et où les solutions existantes sont encore mauvaises.", "Le radar IdeaForge suit ces signaux en continu : recherches en hausse, lancements de produits, nouvelles obligations réglementaires. Chaque jour, l'IA repère de nouvelles idées et les ajoute au catalogue avec leurs chiffres."] },
+          { h: "Les signaux qui annoncent une opportunité", list: ["Une nouvelle obligation légale qui touche des milliers d'entreprises (facturation électronique, bilan carbone, accessibilité)", "Une recherche Google qui augmente plusieurs mois de suite", "Des clients qui se plaignent des outils existants dans les avis et les forums", "Un modèle qui rapporte aux États-Unis et n'existe pas encore en France", "Une technologie qui fait chuter le coût d'un service, comme l'IA pour la rédaction ou la saisie"] },
+          { h: "Du signal à l'idée chiffrée", p: ["Un signal ne suffit pas : il faut vérifier qu'il existe des clients prêts à payer et un moyen de les atteindre. C'est ce que font les fiches du catalogue, avec un budget de départ, des revenus projetés sur 24 mois et un plan de lancement pour chaque idée repérée."] },
+        ]}
+        faq={[
+          { q: "Qu'est-ce qu'une niche de business ?", a: "C'est un marché précis, avec une cible bien définie et un besoin particulier, par exemple les cabinets dentaires qui doivent gérer leurs rappels de rendez-vous. Une niche est plus facile à conquérir qu'un marché large." },
+          { q: "Comment trouver une niche rentable ?", a: "Cherche un problème coûteux pour une cible précise qui a un budget, vérifie que des concurrents gagnent déjà de l'argent, puis trouve un angle qu'ils traitent mal." },
+          { q: "À quelle fréquence le radar est-il mis à jour ?", a: "De nouvelles idées sont repérées et ajoutées au catalogue chaque jour." },
+        ]}
+      />
+      <LegalFooter />
     </>
   );
 }

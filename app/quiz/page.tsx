@@ -1,6 +1,8 @@
 import { getLocale, dict } from "@/lib/i18n";
 import LangSwitcher from "@/components/LangSwitcher";
 import Quiz from "@/components/Quiz";
+import SeoGuide from "@/components/SeoGuide";
+import { LegalFooter } from "@/components/LegalPage";
 import { SITE, ldJson, breadcrumbLd, allIdeas, ideaFacts } from "@/lib/seo";
 import { scoreIdea } from "@/lib/score";
 import { launchStatus } from "@/lib/launch";
@@ -8,8 +10,8 @@ import type { QuizIdea } from "@/lib/quiz";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Quelle idée de business est faite pour toi ? Le test en 60 secondes",
-  description: "6 questions sur ton budget, ton temps et tes compétences : on compare ton profil à toutes les idées chiffrées d'IdeaForge et on te donne les 3 qui te correspondent.",
+  title: { absolute: "Quel business lancer ? Le test gratuit en 60 s · IdeaForge" },
+  description: "Quelle idée de business est faite pour toi ? 6 questions sur ton budget, ton temps et tes compétences, et les 3 idées chiffrées qui te correspondent.",
   alternates: { canonical: "/quiz" },
   openGraph: { title: "Quelle idée de business est faite pour toi ?", description: "Le test en 60 secondes : tes 3 idées de business chiffrées.", url: "/quiz" },
 };
@@ -52,12 +54,20 @@ export default async function QuizPage() {
         </div>
       </section>
 
-      <footer>
-        <div className="wrap">
-          <div className="brand"><span className="mk">IF</span> IdeaForge</div>
-          <p style={{ marginTop: 12 }}>© 2026 IdeaForge · {t.foot_tag}</p>
-        </div>
-      </footer>
+      <SeoGuide
+        sections={[
+          { h: "Quel business lancer ? Le test pour trouver ton idée", p: [`Il n'existe pas de « meilleure idée de business » pour tout le monde. La bonne idée dépend de ton budget, du temps que tu peux y consacrer, de ce que tu sais déjà faire et de ce qui te motive. Le test IdeaForge compare ces critères aux ${ideas.length} idées chiffrées du catalogue pour te proposer les 3 qui te correspondent le mieux.`, "En 6 questions, tu obtiens des idées concrètes avec leur budget de départ, leur score et leur potentiel de revenus, au lieu d'une liste générique."] },
+          { h: "Comment le test choisit tes idées", list: ["Ton budget de départ : on écarte les idées trop chères pour toi", "Ton temps disponible : soir et week-end, mi-temps ou plein temps", "Tes points forts : vendre, créer du contenu, la tech ou rien de particulier", "Ton objectif de revenus et ta tolérance au risque", "Puis un classement selon la demande, la marge et la vitesse de lancement"] },
+          { h: "Et après le test ?", p: ["Ta meilleure idée est débloquée gratuitement avec ton e-mail : budget détaillé, revenus projetés sur 24 mois, concurrents et plan de lancement. Tu peux ensuite la valider avec de vrais clients avant de construire quoi que ce soit."] },
+        ]}
+        faq={[
+          { q: "Le test est-il gratuit ?", a: "Oui, le test est gratuit et prend environ 60 secondes. Ta meilleure idée est débloquée gratuitement avec ton e-mail." },
+          { q: "Quel business lancer sans argent ?", a: "Les idées de services et les outils en ligne simples démarrent souvent avec moins de 1 000 €. Indique un petit budget dans le test et il ne te proposera que des idées accessibles." },
+          { q: "Quel business lancer à côté de son travail ?", a: "Choisis « le soir et le week-end » dans le test : il privilégie les idées qui se lancent avec peu de temps, souvent des produits en ligne qui demandent peu de suivi client." },
+          { q: "Les revenus annoncés sont-ils garantis ?", a: "Non. Ce sont des projections calculées avec des hypothèses détaillées dans chaque fiche, pour t'aider à comparer les idées, pas des promesses." },
+        ]}
+      />
+      <LegalFooter />
     </>
   );
 }

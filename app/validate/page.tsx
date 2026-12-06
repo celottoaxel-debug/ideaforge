@@ -1,6 +1,8 @@
 import { getLocale, dict } from "@/lib/i18n";
 import LangSwitcher from "@/components/LangSwitcher";
 import Validator from "@/components/Validator";
+import SeoGuide from "@/components/SeoGuide";
+import { LegalFooter } from "@/components/LegalPage";
 import { SITE, ldJson, breadcrumbLd, webPageLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -46,12 +48,20 @@ export default function ValidatePage() {
         </div>
       </section>
 
-      <footer>
-        <div className="wrap">
-          <div className="brand"><span className="mk">IF</span> IdeaForge</div>
-          <p style={{ marginTop: 12 }}>© 2026 IdeaForge · {t.foot_tag}</p>
-        </div>
-      </footer>
+      <SeoGuide
+        sections={[
+          { h: "Comment valider une idée de business avant de la lancer ?", p: ["Valider une idée, c'est vérifier qu'un vrai problème existe, que des gens paient déjà pour le régler et que tu peux atteindre ces clients à un coût raisonnable. Le validateur IdeaForge fait une première analyse en 30 secondes : il note ton idée sur 100, cherche des signes de demande réelle et propose un plan d'action sur 30 jours.", "Ce score ne remplace pas des conversations avec de vrais clients, mais il t'évite de passer des mois sur une idée sans demande, et il te dit par où commencer."] },
+          { h: "Ce que le validateur analyse", list: ["La demande : des gens cherchent-ils déjà une solution à ce problème ?", "La concurrence : assez de concurrents pour prouver le marché, pas trop pour percer", "La marge : ce qu'il te reste sur chaque vente une fois les coûts payés", "La vitesse de lancement : le temps pour sortir une première version vendable", "La stack conseillée et un prompt pour construire ton produit avec l'IA"] },
+          { h: "Les 5 étapes pour valider ton idée", ordered: true, list: ["Écris le problème en une phrase et décris ton client idéal précisément", "Note ton idée avec le validateur et lis les points faibles", "Trouve 3 concurrents et leurs prix : c'est la preuve que des clients paient", "Parle à 5 à 10 personnes de ta cible avant de construire quoi que ce soit", "Crée une page simple avec ton offre et un prix, puis compte les inscriptions"] },
+        ]}
+        faq={[
+          { q: "Le validateur d'idée est-il gratuit ?", a: "Oui, l'analyse de base est gratuite et sans inscription. Les fiches complètes du catalogue (budget détaillé, revenus sur 24 mois, concurrents, plan) font partie de l'accès membre." },
+          { q: "Que veut dire un score de 70 sur 100 ?", a: "C'est une idée solide sur le papier : la demande et la marge sont bonnes. Il reste à le confirmer avec de vrais clients. En dessous de 50, le validateur te dit quel critère faible corriger en priorité." },
+          { q: "Mon idée est-elle protégée quand je la saisis ?", a: "Ton texte sert uniquement à générer l'analyse. Il n'est ni publié ni partagé avec d'autres utilisateurs." },
+          { q: "Comment savoir si une idée de business est rentable ?", a: "Il faut estimer combien de clients tu peux obtenir, à quel prix, et ce que coûte chaque client à servir et à acquérir. Les fiches IdeaForge font ce calcul sur 24 mois avec trois scénarios." },
+        ]}
+      />
+      <LegalFooter />
     </>
   );
 }

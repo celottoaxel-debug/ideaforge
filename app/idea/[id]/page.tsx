@@ -31,8 +31,11 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   const f = ideaFacts(it);
   const name = shortName(it.title);
   // ≤ 60 caractères avec « · IdeaForge », du plus complet au plus court
-  const title = fitTitle(`${it.title} : budget et revenus`, it.title, `${name} : budget, revenus et plan`, `${name} : budget et revenus`, name);
-  const description = clip(`${it.pitch ? it.pitch.replace(/\.$/, "") + ". " : ""}Budget ${f.budget}, ~${f.mrr12Txt} de revenu mensuel projeté à 12 mois, concurrents et plan.`);
+  // Le nom inventé (ex. « CIIPilot ») n'est pas recherché : on met en avant le concept, que les gens tapent dans Google.
+  const concept = (it.title.split(/\s[–—]\s/)[1] || it.title).replace(/^l['’]/i, "").replace(/^./, (c) => c.toUpperCase());
+  const short = concept.split(/,|\s(?:à partir|depuis|grâce|avec|via|en moins)\b/)[0].trim();
+  const title = fitTitle(`${concept} : idée de business chiffrée`, `${short} : idée de business chiffrée`, `${short} : idée de business`, `Idée de business : ${short}`, short, `${name} : budget, revenus et plan`, name);
+  const description = clip(`Idée de business : ${short.charAt(0).toLowerCase() + short.slice(1)}. Budget ${f.budget}, ~${f.mrr12Txt} par mois à 12 mois${it.delai ? `, lancement en ${it.delai.split(" pour")[0]}` : ""}. Marché, concurrents et plan de lancement.`);
   return {
     title: { absolute: title },
     description,

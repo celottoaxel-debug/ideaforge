@@ -12,7 +12,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const p = await getPostBySlug(params.slug);
   if (!p) return { title: "Article", robots: { index: false } };
-  const title = fitTitle(p.title);
+  // Titre complet sans « · IdeaForge » plutôt qu'un titre coupé par « … »
+  const title = (p.title + " · IdeaForge").length <= 60 ? `${p.title} · IdeaForge` : p.title.length <= 68 ? p.title : fitTitle(p.title.split(" : ")[0], p.title);
   const description = p.description ? clip(p.description) : undefined;
   return {
     title: { absolute: title },

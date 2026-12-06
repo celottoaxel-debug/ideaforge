@@ -1,6 +1,7 @@
 import { getPlan, isMember } from "@/lib/plan";
 import { PROMPTS_PACK, PACK_COUNT } from "@/lib/prompts-pack";
 import CopyPrompt from "@/components/CopyPrompt";
+import SeoGuide from "@/components/SeoGuide";
 import CheckoutButton from "@/components/CheckoutButton";
 import { LegalFooter } from "@/components/LegalPage";
 import { getLocale, dict } from "@/lib/i18n";
@@ -82,6 +83,18 @@ export default async function PromptsPage() {
           </>
         )}
       </main>
+      <SeoGuide
+        sections={[
+          { h: "Des prompts IA pour chaque étape de ton lancement", p: ["Un bon prompt fait la différence entre une réponse vague de ChatGPT ou de Claude et un résultat directement utilisable. Le pack IdeaForge rassemble 50 prompts testés, rangés par étape : trouver une idée, valider la demande, construire un MVP avec l'IA, écrire une landing page, attirer des clients, vendre et piloter ton activité.", "Chaque prompt contient des zones à remplir (ton métier, ta cible, ton budget) pour que l'IA te réponde avec ton contexte, pas avec des généralités."] },
+          { h: "Comment bien utiliser un prompt", ordered: true, list: ["Copie le prompt et remplace les zones entre crochets par tes informations", "Colle-le dans ChatGPT, Claude ou Gemini", "Demande des précisions ou une deuxième version si la réponse est trop générale", "Garde les meilleures réponses : elles deviennent ton plan d'action"] },
+          { h: "Ce que contient le pack", list: ["Trouver et valider une idée de business", "Construire un MVP avec l'IA, sans savoir coder", "Écrire une landing page qui convertit", "Acquisition : contenu, SEO, réseaux sociaux et prospection", "Vente, rétention et pilotage avec les bons indicateurs"] },
+        ]}
+        faq={[
+          { q: "Ces prompts marchent-ils avec ChatGPT et Claude ?", a: "Oui, ils sont écrits pour fonctionner avec les principaux assistants d'IA : ChatGPT, Claude, Gemini ou Mistral." },
+          { q: "Faut-il savoir coder pour utiliser les prompts de création de MVP ?", a: "Non. Ils sont pensés pour des fondateurs non techniques et s'utilisent avec des outils comme Lovable, Bolt ou Claude, qui génèrent le code à partir de tes instructions." },
+          { q: "Le pack de prompts est-il gratuit ?", a: "Un exemple est accessible gratuitement sur cette page. Le pack complet est inclus dans l'accès membre IdeaForge, avec toutes les fiches idées." },
+        ]}
+      />
       <LegalFooter />
     </>
   );

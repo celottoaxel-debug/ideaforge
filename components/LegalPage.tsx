@@ -1,3 +1,4 @@
+import { COLLECTIONS } from "@/lib/collections";
 import type { ReactNode } from "react";
 import { isPlaceholder } from "@/lib/legal";
 import { SITE, ldJson, breadcrumbLd, webPageLd } from "@/lib/seo";
@@ -43,6 +44,10 @@ export function LegalFooter() {
     <footer>
       <div className="wrap">
         <div className="brand"><span className="mk">IF</span> IdeaForge</div>
+        <nav className="foot-seo" aria-label="Idées de business par thème">
+          {COLLECTIONS.map((c) => <a key={c.slug} href={`/idees/${c.slug}`}>{c.label}</a>)}
+          <a href="/etude-idees-business-2026">Étude 2026</a><a href="/quiz">Quel business lancer ?</a><a href="/validate">Valider une idée</a><a href="/prompts">Prompts IA</a>
+        </nav>
         <p className="legal-links">
           <a href="/blog">Blog</a> · <a href="/idees">Idées par thème</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/compte">Gérer / résilier mon abonnement</a>
         </p>
