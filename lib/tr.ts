@@ -47,7 +47,7 @@ async function load(locale: Locale, c: Cache) {
 /** À attendre une fois par requête (le layout racine le fait) : met les traductions à jour en mémoire. */
 export async function trReady(locale: Locale = getLocale()) {
   if (locale === "fr") return;
-  const c = (caches[locale] ??= { at: 0, since: "", map: new Map(), known: new Set() });
+  const c: Cache = (caches[locale] ??= { at: 0, since: "", map: new Map<string, string>(), known: new Set<string>() });
   if (Date.now() - c.at < FRESH) return;
   // Un chargement resté en suspens (fonction gelée après une réponse) est relancé au bout de 30 s.
   if (!c.loading || Date.now() - (c.started ?? 0) > 30_000) {
