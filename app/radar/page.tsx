@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { _, tm } from "@/lib/tr";
 import { getLocale, dict, type Locale } from "@/lib/i18n";
 import LangSwitcher from "@/components/LangSwitcher";
@@ -6,7 +7,7 @@ import SeoGuide from "@/components/SeoGuide";
 import { LegalFooter } from "@/components/LegalPage";
 
 export const dynamic = "force-dynamic";
-const metadata = { title: "Radar des niches et marchés qui montent", description: "Les niches de business et de SaaS qui montent : signaux de demande, nouvelles idées repérées par IA et tendances à surveiller.", alternates: { canonical: "/radar" } };
+const metadata: Metadata = { title: "Radar des niches et marchés qui montent", description: "Les niches de business et de SaaS qui montent : signaux de demande, nouvelles idées repérées par IA et tendances à surveiller.", alternates: { canonical: "/radar" } };
 
 type L = Locale;
 const SOURCES: { name: string; url: string; ic: string; desc: Record<L, string> }[] = [

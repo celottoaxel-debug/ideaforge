@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { _, tm } from "@/lib/tr";
 import { getPlan, isMember } from "@/lib/plan";
 import { PROMPTS_PACK, PACK_COUNT } from "@/lib/prompts-pack";
@@ -11,7 +12,7 @@ import { SITE, ldJson, breadcrumbLd, webPageLd } from "@/lib/seo";
 import { launchStatus, withLaunch } from "@/lib/launch";
 
 export const dynamic = "force-dynamic";
-const metadata = {
+const metadata: Metadata = {
   title: "50 prompts IA pour lancer ton business",
   description: "50 prompts prêts à coller dans ChatGPT ou Claude, de l'idée au lancement : validation, MVP avec l'IA, landing page, acquisition, vente et pilotage.",
   alternates: { canonical: "/prompts" },

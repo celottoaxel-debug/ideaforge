@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { _, tm } from "@/lib/tr";
 import { getLocale, dict } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
@@ -5,7 +6,7 @@ import { grantFromCheckoutSession } from "@/lib/grant";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
-const metadata = { title: "Paiement", robots: { index: false, follow: false } };
+const metadata: Metadata = { title: "Paiement", robots: { index: false, follow: false } };
 
 const PENDING = {
   fr: { title: "Paiement en cours de vérification", sub: "Nous n'avons pas encore la confirmation de Stripe. Recharge cette page dans quelques secondes. Si ça persiste, écris-nous : ton paiement n'est pas perdu.", cta: "Recharger" },

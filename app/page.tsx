@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { _, tm } from "@/lib/tr";
 import { locIdea, locIdeas } from "@/lib/tr-content";
 import { createClient } from "@/lib/supabase/server";
@@ -30,7 +31,7 @@ const homeFaq = (lifetime: number) => [
 ];
 
 export const dynamic = "force-dynamic";
-const metadata = { alternates: { canonical: "/" } };
+const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const locale = getLocale();

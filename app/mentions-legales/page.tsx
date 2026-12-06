@@ -1,9 +1,10 @@
+import type { Metadata } from "next";
 import { _, tm } from "@/lib/tr";
 import { LegalPage, V } from "@/components/LegalPage";
 import { legal } from "@/lib/legal";
 
 export const dynamic = "force-dynamic";
-const metadata = { title: "Mentions légales", description: "Mentions légales du site IdeaForge (ideaforges.io) : éditeur, hébergeurs, propriété intellectuelle.", alternates: { canonical: "/mentions-legales" } };
+const metadata: Metadata = { title: "Mentions légales", description: "Mentions légales du site IdeaForge (ideaforges.io) : éditeur, hébergeurs, propriété intellectuelle.", alternates: { canonical: "/mentions-legales" } };
 
 export default function MentionsLegales() {
   return (

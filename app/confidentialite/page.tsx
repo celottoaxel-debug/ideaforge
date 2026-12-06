@@ -1,9 +1,10 @@
+import type { Metadata } from "next";
 import { _, tm } from "@/lib/tr";
 import { LegalPage, V } from "@/components/LegalPage";
 import { legal } from "@/lib/legal";
 
 export const dynamic = "force-dynamic";
-const metadata = { title: "Politique de confidentialité et cookies", description: "Comment IdeaForge traite vos données personnelles : données collectées, prestataires, durées de conservation, cookies et droits.", alternates: { canonical: "/confidentialite" } };
+const metadata: Metadata = { title: "Politique de confidentialité et cookies", description: "Comment IdeaForge traite vos données personnelles : données collectées, prestataires, durées de conservation, cookies et droits.", alternates: { canonical: "/confidentialite" } };
 
 export default function Confidentialite() {
   const b = legal.brand;

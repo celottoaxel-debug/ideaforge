@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { _, pack, tm } from "@/lib/tr";
 import { IDEAS } from "@/lib/ideas";
 import { getLocale, dict } from "@/lib/i18n";
@@ -8,7 +9,7 @@ import { LegalFooter } from "@/components/LegalPage";
 import { SITE, ldJson, breadcrumbLd, webPageLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-const metadata = {
+const metadata: Metadata = {
   title: "Valider son idée de business gratuitement",
   description: "Colle ton idée de business ou de SaaS : score sur 100, preuves de demande en direct, stack technique, prompt de création et plan sur 30 jours.",
   alternates: { canonical: "/validate" },

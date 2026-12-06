@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { _, localeTag, tm } from "@/lib/tr";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -7,7 +8,7 @@ import ShareLink from "@/components/ShareLink";
 import { LegalFooter } from "@/components/LegalPage";
 
 export const dynamic = "force-dynamic";
-const metadata = {
+const metadata: Metadata = {
   title: "Parrainage : gagne l'accès à vie",
   description: "Partage ton lien IdeaForge : tes amis ont -20 % sur leur accès, et tu gagnes 1 mois offert, puis l'accès à vie, puis ton SaaS codé en priorité.",
   alternates: { canonical: "/parrainage" },

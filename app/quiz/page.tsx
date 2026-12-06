@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { _, tm } from "@/lib/tr";
 import { getLocale, dict } from "@/lib/i18n";
 import LangSwitcher from "@/components/LangSwitcher";
@@ -10,7 +11,7 @@ import { launchStatus } from "@/lib/launch";
 import type { QuizIdea } from "@/lib/quiz";
 
 export const dynamic = "force-dynamic";
-const metadata = {
+const metadata: Metadata = {
   title: { absolute: "Quel business lancer ? Le test gratuit en 60 s · IdeaForge" },
   description: "Quelle idée de business est faite pour toi ? 6 questions sur ton budget, ton temps et tes compétences, et les 3 idées chiffrées qui te correspondent.",
   alternates: { canonical: "/quiz" },

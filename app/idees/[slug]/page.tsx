@@ -14,10 +14,10 @@ export function generateStaticParams() {
   return COLLECTIONS.map((c) => ({ slug: c.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const c = findCollection(params.slug);
   if (!c) return {};
-  return tm({
+  return tm<Metadata>({
     title: c.title,
     description: c.description,
     alternates: { canonical: `/idees/${c.slug}` },
