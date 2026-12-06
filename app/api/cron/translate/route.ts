@@ -30,36 +30,46 @@ export async function GET(request: Request) {
   let done = 0, failed = 0, cap = 60;
   const model = process.env.ANTHROPIC_TRANSLATE_MODEL || "claude-haiku-5-5";
 
-  while (Date.now() - started < 230_000) {
-    const { data } = await db.from("translations").select("hash, locale, src, tries").is("text", null).lt("tries", 3).order("created_at").limit(120);
-    const rows = (data ?? []) as Row[];
-    if (!rows.length) break;
-    // Un lot = une langue ; ~7 000 caractères max, ou un seul long texte.
-    const loc = rows[0].locale;
-    const batch: Row[] = [];
-    let size = 0;
-    for (const r of rows) {
-      if (r.locale !== loc) continue;
-      if (batch.length && (size + r.src.length > 7000 || batch.length >= cap)) break;
-      batch.push(r); size += r.src.length;
-    }
+  const run = async (loc: Row["locale"], batch: Row[], size: number) => {
     try {
       const out = extractJsonArray(await askClaude(prompt(loc, batch.map((r) => r.src)), Math.min(16000, 800 + Math.ceil(size * 0.9)), model));
       if (out.length !== batch.length) throw new Error(`taille ${out.length}/${batch.length}`);
       const now = new Date().toISOString();
-      for (let i = 0; i < batch.length; i++) {
+      await Promise.all(batch.map((r, i) => {
         const t = typeof out[i] === "string" ? (out[i] as string).trim() : "";
-        if (!t) continue;
-        await db.from("translations").update({ text: t, translated_at: now }).eq("hash", batch[i].hash).eq("locale", loc);
+        if (!t) return null;
         done++;
-      }
+        return db.from("translations").update({ text: t, translated_at: now }).eq("hash", r.hash).eq("locale", loc);
+      }));
     } catch (e) {
       console.error("[translate]", e);
       failed += batch.length;
       cap = Math.max(1, Math.floor(batch.length / 4));
-      for (const r of batch) await db.from("translations").update({ tries: r.tries + 1 }).eq("hash", r.hash).eq("locale", loc);
-      if (batch.length === 1) continue;
+      await Promise.all(batch.map((r) => db.from("translations").update({ tries: r.tries + 1 }).eq("hash", r.hash).eq("locale", loc)));
     }
+  };
+
+  while (Date.now() - started < 200_000) {
+    const { data } = await db.from("translations").select("hash, locale, src, tries").is("text", null).lt("tries", 3).order("created_at").limit(500);
+    const rows = (data ?? []) as Row[];
+    if (!rows.length) break;
+    // Jusqu'à 4 lots en parallèle ; un lot = une langue, ~7 000 caractères max ou un seul long texte.
+    const jobs: Promise<void>[] = [];
+    const used = new Set<string>();
+    for (const loc of ["en", "es"] as const) {
+      for (let k = 0; k < 2; k++) {
+        const batch: Row[] = [];
+        let size = 0;
+        for (const r of rows) {
+          if (r.locale !== loc || used.has(r.hash + loc)) continue;
+          if (batch.length && (size + r.src.length > 7000 || batch.length >= cap)) break;
+          batch.push(r); size += r.src.length; used.add(r.hash + loc);
+        }
+        if (batch.length) jobs.push(run(loc, batch, size));
+      }
+    }
+    if (!jobs.length) break;
+    await Promise.all(jobs);
   }
   const { count } = await db.from("translations").select("hash", { count: "exact", head: true }).is("text", null).lt("tries", 3);
   return NextResponse.json({ ok: true, done, failed, left: count ?? null });
