@@ -1,5 +1,6 @@
 "use client";
 
+import { useTx } from "@/components/I18n";
 import { useEffect, useMemo, useState } from "react";
 import type { Idea } from "@/lib/types";
 import { IDEAS } from "@/lib/ideas";
@@ -17,7 +18,9 @@ function words(s: string): string[] {
 }
 const TAG_HINTS = ["saas", "abonnement", "recurrent", "b2b", "ia", "api", "marketplace", "no-code", "local", "niche", "vertical", "ecommerce", "agent"];
 
-export default function Validator({ t, locale }: { t: D; locale: string }) {
+export default function Validator({ t, locale, tm = {} }: { t: D; locale: string; tm?: Record<string, string> }) {
+  const tr = (s: string | null | undefined) => (s ? tm[s] ?? s : "");
+  const _ = useTx();
   const sectors = useMemo(() => Array.from(new Set(IDEAS.map((i) => i.sector))).sort(), []);
   const [text, setText] = useState("");
   const [sector, setSector] = useState(sectors[0] || "Micro-SaaS / IA");
@@ -101,7 +104,7 @@ export default function Validator({ t, locale }: { t: D; locale: string }) {
           <textarea id="vtext" rows={4} value={text} onChange={(e) => setText(e.target.value)} placeholder={t.val_ph} />
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
-          <label>Secteur<select value={sector} onChange={(e) => setSector(e.target.value)}>{sectors.map((s) => <option key={s}>{s}</option>)}</select></label>
+          <label>{_("Secteur")}<select value={sector} onChange={(e) => setSector(e.target.value)}>{sectors.map((s) => <option key={s} value={s}>{tr(s)}</option>)}</select></label>
           <label>{t.val_diff}<select value={difficulty} onChange={(e) => setDifficulty(+e.target.value)}><option value={1}>{t.diff1}</option><option value={2}>{t.diff2}</option><option value={3}>{t.diff3}</option></select></label>
         </div>
         <label style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
@@ -154,7 +157,7 @@ export default function Validator({ t, locale }: { t: D; locale: string }) {
           {similar.length === 0 ? <p style={{ color: "var(--ink-2)" }}>{t.val_none}</p> : (
             <div className="grid">{similar.map((it) => (
               <a className="card" key={it.id} href={`/idea/${it.id}`}>
-                <div className="card-link"><span className="sector">{it.sector}</span><h3>{it.title}</h3>{it.pitch && <p className="pitch">{it.pitch}</p>}{it.benchmark && <div className="bench">📈 {it.benchmark}</div>}</div>
+                <div className="card-link"><span className="sector">{tr(it.sector)}</span><h3>{tr(it.title)}</h3>{it.pitch && <p className="pitch">{tr(it.pitch)}</p>}{it.benchmark && <div className="bench">📈 {tr(it.benchmark)}</div>}</div>
               </a>
             ))}</div>
           )}

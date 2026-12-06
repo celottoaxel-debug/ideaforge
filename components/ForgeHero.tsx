@@ -1,5 +1,6 @@
 "use client";
 
+import { useTx } from "@/components/I18n";
 /**
  * Accueil cinématique : la vidéo "La Forge" avance quand on descend et recule quand on remonte.
  * - vidéo chargée en Blob (fonctionne même sans Range), anneau de chargement honnête, watchdog 20 s
@@ -63,6 +64,7 @@ export default function ForgeHero(props: {
   bands: Band[]; primary: { href: string; label: string }; secondary?: { href: string; label: string };
   staticKicker: string; staticH: string; staticP: string;
 }) {
+  const _ = useTx();
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -239,7 +241,7 @@ export default function ForgeHero(props: {
   }, [props.video, props.poster, props.ending, props.bytes]);
 
   return (
-    <section className="fh" aria-label="IdeaForge">
+    <section className="fh" aria-label={_("IdeaForge")}>
       <div className="fh-track" ref={trackRef}>
         <div className="fh-stage" ref={stageRef}>
           <div className="fh-poster" />
@@ -265,8 +267,8 @@ export default function ForgeHero(props: {
             <circle cx="24" cy="24" r="20" className="bg" />
             <circle cx="24" cy="24" r="20" className="fg" strokeDasharray="126" />
           </svg>
-          <a className="fh-cue mono" href="#suite" aria-label="Descendre">
-            <span>Descends</span><i />
+          <a className="fh-cue mono" href="#suite" aria-label={_("Descendre")}>
+            <span>{_("Descends")}</span><i />
           </a>
         </div>
       </div>

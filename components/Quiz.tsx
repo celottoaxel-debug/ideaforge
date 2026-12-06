@@ -1,5 +1,6 @@
 "use client";
 
+import { useTx } from "@/components/I18n";
 import { useEffect, useMemo, useState } from "react";
 import { QUESTIONS, match, matchPercent, type QuizIdea } from "@/lib/quiz";
 import { quizResults } from "@/app/quiz/actions";
@@ -9,6 +10,7 @@ type Phase = "q" | "analyzing" | "email" | "results";
 
 /** Quiz « Quelle idée de business est faite pour toi ? » : 6 questions, e-mail, puis 3 idées personnalisées. */
 export default function Quiz({ ideas, price, full, total }: { ideas: QuizIdea[]; price: number; full: number; total: number }) {
+  const _ = useTx();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [phase, setPhase] = useState<Phase>("q");
@@ -46,7 +48,7 @@ export default function Quiz({ ideas, price, full, total }: { ideas: QuizIdea[];
     setBusy(true); setErr("");
     const r = await quizResults(email, picks.map((p) => p.id), answers).catch(() => ({ ok: false, mailed: false }));
     setBusy(false);
-    if (!r.ok) { setErr("Adresse e-mail invalide, vérifie-la."); return; }
+    if (!r.ok) { setErr(_("Adresse e-mail invalide, vérifie-la.")); return; }
     setMailed(!!(r as { mailed?: boolean }).mailed);
     try { localStorage.setItem("if_top10", "1"); } catch {}
     setPhase("results");
@@ -63,87 +65,87 @@ export default function Quiz({ ideas, price, full, total }: { ideas: QuizIdea[];
       {phase === "q" && (
         <div className="qz-card" key={step}>
           <div className="qz-prog"><i style={{ width: `${(step / QUESTIONS.length) * 100}%` }} /></div>
-          <div className="qz-step">Question {step + 1} / {QUESTIONS.length}</div>
-          <h2 className="qz-q">{q.q}</h2>
+          <div className="qz-step">{_("Question {a} / {b}", { a: step + 1, b: QUESTIONS.length })}</div>
+          <h2 className="qz-q">{_(q.q)}</h2>
           <div className="qz-opts">
             {q.options.map((o) => (
               <button key={o.v} type="button" className={`qz-opt${answers[q.id] === o.v ? " on" : ""}`} onClick={() => choose(o.v)}>
                 <span className="qz-emo" aria-hidden="true">{o.emoji}</span>
-                <span>{o.label}</span>
+                <span>{_(o.label)}</span>
               </button>
             ))}
           </div>
-          {step > 0 && <button type="button" className="qz-back" onClick={() => setStep(step - 1)}>← Question précédente</button>}
+          {step > 0 && <button type="button" className="qz-back" onClick={() => setStep(step - 1)}>{_("← Question précédente")}</button>}
         </div>
       )}
 
       {phase === "analyzing" && (
         <div className="qz-card qz-center">
-          <div className="qz-spin" aria-hidden="true">IF</div>
-          <h2 className="qz-q">On analyse {total} idées pour toi…</h2>
+          <div className="qz-spin" aria-hidden="true">{_("IF")}</div>
+          <h2 className="qz-q">{_("On analyse {n} idées pour toi…", { n: total })}</h2>
           <div className="qz-prog big"><i style={{ width: `${scan * 100}%` }} /></div>
-          <p className="qz-mono">{scanned} / {total} idées comparées à ton profil</p>
+          <p className="qz-mono">{_("{a} / {b} idées comparées à ton profil", { a: scanned, b: total })}</p>
         </div>
       )}
 
       {phase === "email" && (
         <div className="qz-card qz-center">
-          <div className="qz-ok">✓ Résultat prêt</div>
-          <h2 className="qz-q">Tes 3 idées sont prêtes.</h2>
-          <p className="qz-sub">Où est-ce qu'on te les envoie ? Tu les vois aussi ici tout de suite.</p>
+          <div className="qz-ok">{_("✓ Résultat prêt")}</div>
+          <h2 className="qz-q">{_("Tes 3 idées sont prêtes.")}</h2>
+          <p className="qz-sub">{_("Où est-ce qu'on te les envoie ? Tu les vois aussi ici tout de suite.")}</p>
           <div className="qz-blur" aria-hidden="true">
             {picks.map((p, i) => (
-              <div key={p.id} className="qz-mini"><b>{matchPercent(i, p.score)} %</b><span>{p.title}</span></div>
+              <div key={p.id} className="qz-mini"><b>{matchPercent(i, p.score)} %</b><span>{p.view?.title ?? p.title}</span></div>
             ))}
           </div>
           <form className="qz-form" onSubmit={submit}>
-            <label className="sr-only" htmlFor="qz-email">E-mail</label>
-            <input id="qz-email" type="email" required autoComplete="email" placeholder="toi@email.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-            <button className="btn primary lg" type="submit" disabled={busy}>{busy ? "Un instant…" : "Voir mes 3 idées →"}</button>
+            <label className="sr-only" htmlFor="qz-email">{_("E-mail")}</label>
+            <input id="qz-email" type="email" required autoComplete="email" placeholder={_("toi@email.com")} value={email} onChange={(e) => setEmail(e.target.value)} />
+            <button className="btn primary lg" type="submit" disabled={busy}>{busy ? _("Un instant…") : _("Voir mes 3 idées →")}</button>
           </form>
           {err && <p className="msg err">{err}</p>}
-          <p className="qz-legal">Gratuit. Tu reçois aussi une idée par semaine, désinscription en 1 clic.</p>
+          <p className="qz-legal">{_("Gratuit. Tu reçois aussi une idée par semaine, désinscription en 1 clic.")}</p>
         </div>
       )}
 
       {phase === "results" && (
         <>
           <div className="qz-head">
-            <span className="eyebrow">Ton résultat</span>
-            <h1 className="qz-h">Les 3 idées faites pour toi</h1>
-            <p className="qz-sub">D'après ton budget, ton temps, tes compétences et ton objectif. Un potentiel, jamais une promesse.</p>
+            <span className="eyebrow">{_("Ton résultat")}</span>
+            <h1 className="qz-h">{_("Les 3 idées faites pour toi")}</h1>
+            <p className="qz-sub">{_("D'après ton budget, ton temps, tes compétences et ton objectif. Un potentiel, jamais une promesse.")}</p>
           </div>
 
           <div className="qz-results">
             {picks.map((p, i) => (
               <article key={p.id} className={`qz-res${i === 0 ? " top" : ""}`}>
                 <div className="qz-res-top">
-                  <span className="qz-rank">{i === 0 ? "🥇 Ton meilleur match" : `#${i + 1}`}</span>
-                  <span className="qz-pct">{matchPercent(i, p.score)} % pour toi</span>
+                  <span className="qz-rank">{i === 0 ? _("🥇 Ton meilleur match") : `#${i + 1}`}</span>
+                  <span className="qz-pct">{matchPercent(i, p.score)} {_("% pour toi")}</span>
                 </div>
-                <div className="qz-sec">{p.sector}</div>
-                <h3>{p.title}</h3>
-                {p.pitch && <p className="qz-pitch">{p.pitch}</p>}
+                <div className="qz-sec">{p.view?.sector ?? p.sector}</div>
+                <h3>{p.view?.title ?? p.title}</h3>
+                {p.pitch && <p className="qz-pitch">{p.view?.pitch ?? p.pitch}</p>}
                 <div className="qz-stats">
-                  <div><span>Budget</span><b>{p.budget}</b></div>
-                  <div><span>Score</span><b>{p.score}/100</b></div>
-                  <div><span>Potentiel à 12 mois</span><b className="g">{p.mrr12}/mois</b></div>
+                  <div><span>{_("Budget")}</span><b>{p.view?.budget ?? p.budget}</b></div>
+                  <div><span>{_("Score")}</span><b>{p.score}/100</b></div>
+                  <div><span>{_("Potentiel à 12 mois")}</span><b className="g">{p.mrr12}{_("/mois")}</b></div>
                 </div>
                 {i === 0 ? (
                   !unlockAsked ? (
-                    <button type="button" className="btn primary lg qz-wide" onClick={() => setUnlockAsked(true)}>🎁 Débloquer cette fiche gratuitement</button>
+                    <button type="button" className="btn primary lg qz-wide" onClick={() => setUnlockAsked(true)}>{_("🎁 Débloquer cette fiche gratuitement")}</button>
                   ) : (
                     <div className="qz-mail">
                       {mailed ? (
-                        <p><b>📩 C'est dans ta boîte mail.</b> Ouvre l'e-mail « Tes 3 idées de business » et clique sur « Débloquer ma fiche n°1 » : ton compte se crée et la fiche complète s'ouvre, débloquée.</p>
+                        <p><b>{_("📩 C'est dans ta boîte mail.")}</b> {_("Ouvre l'e-mail « Tes 3 idées de business » et clique sur « Débloquer ma fiche n°1 » : ton compte se crée et la fiche complète s'ouvre, débloquée.")}</p>
                       ) : (
-                        <p><b>Crée ton compte gratuit</b> pour débloquer cette fiche complète.</p>
+                        <p><b>{_("Crée ton compte gratuit")}</b> {_("pour débloquer cette fiche complète.")}</p>
                       )}
-                      <a className="btn qz-wide" href={`/login?next=${encodeURIComponent(`/idea/${p.id}?unlock=1`)}`}>Continuer avec Google ou un lien e-mail</a>
+                      <a className="btn qz-wide" href={`/login?next=${encodeURIComponent(`/idea/${p.id}?unlock=1`)}`}>{_("Continuer avec Google ou un lien e-mail")}</a>
                     </div>
                   )
                 ) : (
-                  <a className="btn qz-wide" href={`/idea/${p.id}`}>Voir l'aperçu de la fiche →</a>
+                  <a className="btn qz-wide" href={`/idea/${p.id}`}>{_("Voir l'aperçu de la fiche →")}</a>
                 )}
               </article>
             ))}
@@ -151,21 +153,21 @@ export default function Quiz({ ideas, price, full, total }: { ideas: QuizIdea[];
 
           <div className="qz-offer">
             <div>
-              <span className="eyebrow">Accès à vie</span>
-              <h2>Débloque tes 3 idées, et les {Math.max(0, total - 3)} autres</h2>
+              <span className="eyebrow">{_("Accès à vie")}</span>
+              <h2>{_("Débloque tes 3 idées, et les {n} autres", { n: Math.max(0, total - 3) })}</h2>
               <ul>
-                <li>✓ Les fiches complètes : marché, concurrents, budget, revenus sur 24 mois, risques</li>
-                <li>✓ Le plan de lancement étape par étape et le prompt « Lancer avec Claude »</li>
-                <li>✓ Le pack de 50 prompts et toutes les nouvelles idées, à vie</li>
+                <li>{_("✓ Les fiches complètes : marché, concurrents, budget, revenus sur 24 mois, risques")}</li>
+                <li>{_("✓ Le plan de lancement étape par étape et le prompt « Lancer avec Claude »")}</li>
+                <li>{_("✓ Le pack de 50 prompts et toutes les nouvelles idées, à vie")}</li>
               </ul>
             </div>
             <div className="qz-buy">
-              <div className="qz-price">{price < full && <s>{full} €</s>} <b>{price} €</b> <span>une seule fois</span></div>
-              <CheckoutButton plan="lifetime" label={`Débloquer tout pour ${price} € →`} redirecting="Redirection vers le paiement…" unavailable="Paiement momentanément indisponible, réessaie dans un instant." />
-              <p className="qz-guar">🛡️ Garantie 14 jours : si ça ne te sert pas, tu es remboursé sur simple e-mail.</p>
+              <div className="qz-price">{price < full && <s>{full} €</s>} <b>{price} €</b> <span>{_("une seule fois")}</span></div>
+              <CheckoutButton plan="lifetime" label={_("Débloquer tout pour {p} € →", { p: price })} redirecting={_("Redirection vers le paiement…")} unavailable={_("Paiement momentanément indisponible, réessaie dans un instant.")} />
+              <p className="qz-guar">{_("🛡️ Garantie 14 jours : si ça ne te sert pas, tu es remboursé sur simple e-mail.")}</p>
             </div>
           </div>
-          {top && <p className="qz-mono qz-center" style={{ marginTop: 18 }}><a href="/quiz" onClick={() => { try { localStorage.removeItem("if_quiz"); } catch {} }}>Refaire le test</a></p>}
+          {top && <p className="qz-mono qz-center" style={{ marginTop: 18 }}><a href="/quiz" onClick={() => { try { localStorage.removeItem("if_quiz"); } catch {} }}>{_("Refaire le test")}</a></p>}
         </>
       )}
     </div>

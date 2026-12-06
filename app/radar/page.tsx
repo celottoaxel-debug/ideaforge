@@ -1,3 +1,4 @@
+import { _ } from "@/lib/tr";
 import { getLocale, dict, type Locale } from "@/lib/i18n";
 import LangSwitcher from "@/components/LangSwitcher";
 import { SITE, ldJson, breadcrumbLd, webPageLd } from "@/lib/seo";
@@ -31,7 +32,7 @@ export default function RadarPage() {
       }))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbLd([{ name: "Accueil", url: SITE }, { name: "Radar", url: `${SITE}/radar` }]))} />
       <header className="nav"><div className="wrap nav-in">
-        <a className="brand" href="/"><span className="mk">IF</span> IdeaForge</a>
+        <a className="brand" href="/"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</a>
         <a className="btn" href="/#catalogue">{t.nav_catalogue}</a>
         <LangSwitcher current={locale} />
         <a className="btn dark" href="/">← {t.idea_back.replace("← ", "")}</a>
@@ -44,7 +45,7 @@ export default function RadarPage() {
           <p style={{ color: "var(--ink-2)", marginTop: 12 }}>{t.radar_sub}</p>
         </div>
 
-        <h2 className="coll-q" style={{ marginTop: 0 }}>{locale === "en" ? "Where to spot the niches that are taking off?" : locale === "es" ? "¿Dónde detectar los nichos que despegan?" : "Où repérer les niches qui décollent ?"}</h2>
+        <h2 className="coll-q" style={{ marginTop: 0 }}>{locale === "en" ? _("Where to spot the niches that are taking off?") : locale === "es" ? _("¿Dónde detectar los nichos que despegan?") : _("Où repérer les niches qui décollent ?")}</h2>
         <div className="niche-grid">
           {SOURCES.map((s) => (
             <a className="niche" key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">

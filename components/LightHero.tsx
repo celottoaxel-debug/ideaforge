@@ -1,3 +1,4 @@
+import { _ } from "@/lib/tr";
 import type { Idea } from "@/lib/types";
 import { scoreIdea } from "@/lib/score";
 
@@ -16,11 +17,11 @@ export default function LightHero(props: {
   const cut = props.title.indexOf(". ");
   const [h1a, h1b] = cut > 0 ? [props.title.slice(0, cut + 1), props.title.slice(cut + 2)] : [props.title, ""];
   const it = props.idea;
-  const score = it ? scoreIdea(it).score : 0;
+  const score = it ? ((it as { score_src?: number }).score_src ?? scoreIdea(it).score) : 0;
   const name = it ? it.title.split(/ [–-] /)[0] : "";
   const sub = it ? (it.title.includes(" – ") ? it.title.split(" – ").slice(1).join(" – ") : (it.pitch || "").split(". ")[0]) : "";
   return (
-    <section className="lh" aria-label="IdeaForge">
+    <section className="lh" aria-label={_("IdeaForge")}>
       <div className="wrap lh-in">
         <div>
           <div className="lh-badge lh-up"><i aria-hidden="true" />{props.count} {t.badge}</div>

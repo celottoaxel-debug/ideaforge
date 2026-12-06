@@ -6,6 +6,9 @@ import { Analytics } from "@vercel/analytics/react";
 import { getLocale } from "@/lib/i18n";
 import Tracker from "@/components/Tracker";
 import AdventCalendar from "@/components/AdventCalendar";
+import { I18nProvider } from "@/components/I18n";
+import { trReady, pack } from "@/lib/tr";
+import { clientStrings } from "@/lib/i18n-strings";
 import "./globals.css";
 
 export const viewport: Viewport = { themeColor: "#f2f3ef", colorScheme: "light" };
@@ -41,11 +44,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = getLocale();
+  await trReady(locale);
+  const map = pack(locale, clientStrings());
   return (
     <html lang={locale} className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body>{children}<Motion /><Tracker /><AdventCalendar /><Analytics /></body>
+      <body><I18nProvider map={map}>{children}<Motion /><Tracker /><AdventCalendar /></I18nProvider><Analytics /></body>
     </html>
   );
 }

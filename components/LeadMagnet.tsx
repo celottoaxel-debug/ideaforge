@@ -1,5 +1,6 @@
 "use client";
 
+import { useTx } from "@/components/I18n";
 import { useEffect, useRef, useState } from "react";
 import { getTop10 } from "@/app/actions";
 
@@ -11,6 +12,7 @@ const L = {
 type Loc = keyof typeof L;
 
 function Form({ t, source }: { t: (typeof L)["fr"]; source: string }) {
+  const _ = useTx();
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
   async function action(fd: FormData) {
     setState("busy");
@@ -22,7 +24,7 @@ function Form({ t, source }: { t: (typeof L)["fr"]; source: string }) {
   if (state === "ok") return <p className="lm-ok">{t.ok}</p>;
   return (
     <form className="lm-form" action={action}>
-      <label className="sr-only" htmlFor={`lm-${source}`}>E-mail</label>
+      <label className="sr-only" htmlFor={`lm-${source}`}>{_("E-mail")}</label>
       <input id={`lm-${source}`} name="email" type="email" required placeholder={t.ph} autoComplete="email" />
       <button className="btn primary" type="submit" disabled={state === "busy"}>{state === "busy" ? t.busy : t.btn}</button>
       {state === "err" && <p className="msg err" style={{ flexBasis: "100%" }}>{t.err}</p>}

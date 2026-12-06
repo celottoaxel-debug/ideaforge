@@ -1,5 +1,6 @@
 "use client";
 
+import { useTx } from "@/components/I18n";
 import { useState } from "react";
 
 export default function CheckoutButton({
@@ -15,6 +16,7 @@ export default function CheckoutButton({
   unavailable: string;
   className?: string;
 }) {
+  const _ = useTx();
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
 
@@ -42,7 +44,7 @@ export default function CheckoutButton({
       <button className={className} onClick={buy} disabled={loading} style={{ justifyContent: "center", width: "100%" }}>
         {loading ? redirecting : label}
       </button>
-      <p className="buy-terms">En payant, tu acceptes les <a href="/cgv" target="_blank">CGV</a> · garantie 14 jours satisfait ou remboursé.</p>
+      <p className="buy-terms">{_("En payant, tu acceptes les")} <a href="/cgv" target="_blank">{_("CGV")}</a> {_("· garantie 14 jours satisfait ou remboursé.")}</p>
       {err && <p className="msg err">{err}</p>}
     </>
   );

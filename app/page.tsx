@@ -1,3 +1,5 @@
+import { _ } from "@/lib/tr";
+import { locIdea, locIdeas } from "@/lib/tr-content";
 import { createClient } from "@/lib/supabase/server";
 import { getPlan, isMember } from "@/lib/plan";
 import { isAdminEmail } from "@/lib/admin";
@@ -88,11 +90,11 @@ export default async function Home() {
       {(() => {
         const primary = (
           <>
-            {locale === "fr" && <a className="btn" href="/quiz">🎯 Quelle idée pour moi ?</a>}
+            <a className="btn" href="/quiz">{_("🎯 Quelle idée pour moi ?")}</a>
             <a className="btn" href="/validate">{t.val_nav}</a>
             <a className="btn" href="#catalogue">{t.nav_catalogue}</a>
-            <a className="btn" href="/idees">Thèmes</a>
-            <a className="btn" href="/blog">Blog</a>
+            <a className="btn" href="/idees">{_("Thèmes")}</a>
+            <a className="btn" href="/blog">{_("Blog")}</a>
             <a className="btn" href="#pricing">{t.nav_pricing}</a>
           </>
         );
@@ -100,10 +102,10 @@ export default async function Home() {
           <>
             <a className="btn" href="/radar">{t.radar_nav}</a>
             <a className="btn" href="#devis">{t.nav_devis}</a>
-            <a className="btn" href="/prompts">🎁 50 prompts</a>
-            <a className="btn" href="/parrainage">🤝 Parrainage</a>
-            {isAdminEmail(user?.email) && <a className="btn" href="/admin">Admin</a>}
-            {user && <a className="btn" href="/compte">Mon compte</a>}
+            <a className="btn" href="/prompts">{_("🎁 50 prompts")}</a>
+            <a className="btn" href="/parrainage">{_("🤝 Parrainage")}</a>
+            {isAdminEmail(user?.email) && <a className="btn" href="/admin">{_("Admin")}</a>}
+            {user && <a className="btn" href="/compte">{_("Mon compte")}</a>}
           </>
         );
         const links = <>{primary}{secondary}</>;
@@ -111,12 +113,12 @@ export default async function Home() {
         return (
           <header className="nav">
             <div className="wrap nav-in">
-              <a className="brand" href="/"><span className="mk">IF</span> IdeaForge</a>
+              <a className="brand" href="/"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</a>
               {/* Ordinateur : liens en ligne */}
               <div className="nav-desk">
                 {primary}
                 <details className="nav-more">
-                  <summary className="btn">Plus ▾</summary>
+                  <summary className="btn">{_("Plus ▾")}</summary>
                   <div className="nav-mob-panel">{secondary}</div>
                 </details>
                 <LangSwitcher current={locale} />
@@ -126,7 +128,7 @@ export default async function Home() {
               {/* Mobile : menu repliable */}
               <MobileMenuCloser />
               <details className="nav-mob">
-                <summary aria-label="Menu">{member && <span className="nav-mob-star">★</span>}<span className="burger" aria-hidden>☰</span></summary>
+                <summary aria-label={_("Menu")}>{member && <span className="nav-mob-star">★</span>}<span className="burger" aria-hidden>☰</span></summary>
                 <div className="nav-mob-panel">
                   {member && <span className="pill" style={{ background: "var(--green-wash)", color: "var(--green-ink)", fontWeight: 600, alignSelf: "flex-start" }}>{t.nav_member}</span>}
                   {links}
@@ -140,9 +142,9 @@ export default async function Home() {
       })()}
 
       <LightHero
-        locale={locale} count={ideas.length} title={c.bands[0].h} text={c.staticP} idea={extra[0] ?? ideas[0]}
-        primary={member ? { href: "#catalogue", label: c.ctaIdeas } : locale === "fr" ? { href: "/quiz", label: "🎯 Trouve ton idée en 60 s" } : { href: "#pricing", label: `${c.ctaLife} · ${launch.price} €` }}
-        secondary={member ? undefined : locale === "fr" ? { href: "#pricing", label: `${c.ctaLife} · ${launch.price} €` } : { href: "#catalogue", label: c.ctaIdeas }}
+        locale={locale} count={ideas.length} title={c.bands[0].h} text={c.staticP} idea={locIdea(extra[0] ?? ideas[0], _)}
+        primary={member ? { href: "#catalogue", label: c.ctaIdeas } : { href: "/quiz", label: _("🎯 Trouve ton idée en 60 s") }}
+        secondary={member ? undefined : { href: "#pricing", label: `${c.ctaLife} · ${launch.price} €` }}
       />
 
       {/* dégradé partagé par les lignes de circuit */}
@@ -179,7 +181,7 @@ export default async function Home() {
                 <span className="badge">{t.most_chosen}</span>
                 <span className="pname">{t.p_life}</span>
                 <div className="price"><span className="amt">{launch.price}€</span>{launch.active && <span className="was">{launch.full}€</span>}</div>
-                {launch.active && <div className="launch-seats"><span>🔥 Offre de lancement</span><b className="mono">{launch.remaining} / {50} places restantes</b><i style={{ width: `${(launch.remaining / 50) * 100}%` }} /></div>}
+                {launch.active && <div className="launch-seats"><span>{_("🔥 Offre de lancement")}</span><b className="mono">{launch.remaining} / {50} {_("places restantes")}</b><i style={{ width: `${(launch.remaining / 50) * 100}%` }} /></div>}
                 <ul>
                   <li>{t.p_l_f1}</li><li>{t.p_l_f2}</li><li>{t.p_l_f3}</li><li>{t.p_l_f4}</li>
                   <li className="bonus">{t.p_l_b1}</li><li className="bonus">{t.p_l_b2}</li>
@@ -226,7 +228,7 @@ export default async function Home() {
           <div className="sec-head" data-reveal><span className="eyebrow">{c.forgeEye}</span><h2>{c.forgeH}</h2><p>{c.forgeP}</p></div>
           <div data-reveal>
             <ForgeHold
-              ideas={ideas.filter((x) => x.budget && x.revenue).slice(0, 60).map((x) => ({ id: x.id, title: x.title, sector: x.sector, pitch: x.pitch, budget: x.budget, revenue: x.revenue, delai: x.delai }))}
+              ideas={locIdeas(ideas.filter((x) => x.budget && x.revenue).slice(0, 60).map((x) => ({ id: x.id, title: x.title, sector: x.sector, pitch: x.pitch, budget: x.budget, revenue: x.revenue, delai: x.delai })), _)}
               labels={c.forgeL}
             />
           </div>
@@ -244,11 +246,11 @@ export default async function Home() {
       <section id="catalogue">
         <div className="wrap">
           <div className="sec-head" data-reveal>
-            <span className="eyebrow">IdeaForge</span>
+            <span className="eyebrow">{_("IdeaForge")}</span>
             <h2>{t.cat_h2}</h2>
             <p>{member ? t.cat_sub_member : t.cat_sub_free}</p>
           </div>
-          <CatalogGrid ideas={ideas} favIds={[...favSet]} t={t} />
+          <CatalogGrid ideas={locIdeas(ideas, _)} favIds={[...favSet]} t={t} />
         </div>
       </section>
 
@@ -278,14 +280,14 @@ export default async function Home() {
       <section>
         <div className="wrap coll" style={{ padding: 0, maxWidth: 1140 }}>
           <h2 style={{ fontSize: 26, marginBottom: 12 }}>{c.themesH}</h2>
-          <div className="coll-chips">{COLLECTIONS.map((c) => <a key={c.slug} href={`/idees/${c.slug}`}>{c.label}</a>)}</div>
+          <div className="coll-chips">{COLLECTIONS.map((c) => <a key={c.slug} href={`/idees/${c.slug}`}>{_(c.label)}</a>)}</div>
         </div>
       </section>
 
       <section>
         <div className="wrap coll-faq" style={{ maxWidth: 860, marginTop: 0 }}>
           <h2 style={{ fontSize: 26 }}>{c.faqH}</h2>
-          {HOME_FAQ.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          {HOME_FAQ.map((f) => <details key={f.q}><summary>{_(f.q)}</summary><p>{_(f.a)}</p></details>)}
         </div>
       </section>
 
@@ -294,7 +296,7 @@ export default async function Home() {
           <div className="wrap">
             <div className="final" data-reveal>
               <span className="orbit" aria-hidden="true" />
-              <span className="eyebrow">IdeaForge</span>
+              <span className="eyebrow">{_("IdeaForge")}</span>
               <h2>{c.finalH}</h2>
               <p>{c.finalP}</p>
               <div className="fh-cta">
@@ -310,9 +312,9 @@ export default async function Home() {
 
       <footer>
         <div className="wrap">
-          <div className="brand"><span className="mk">IF</span> IdeaForge</div>
-          <p style={{ marginTop: 12 }}>© 2026 IdeaForge · {t.foot_tag}</p>
-          <p className="legal-links"><a href="/blog">Blog</a> · <a href="/idees">Idées par thème</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/cgv">CGV</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/compte">Gérer / résilier mon abonnement</a></p>
+          <div className="brand"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</div>
+          <p style={{ marginTop: 12 }}>{_("© 2026 IdeaForge ·")} {t.foot_tag}</p>
+          <p className="legal-links"><a href="/blog">{_("Blog")}</a> · <a href="/idees">{_("Idées par thème")}</a> · <a href="/mentions-legales">{_("Mentions légales")}</a> · <a href="/cgv">{_("CGV")}</a> · <a href="/confidentialite">{_("Confidentialité")}</a> · <a href="/compte">{_("Gérer / résilier mon abonnement")}</a></p>
         </div>
       </footer>
     </>

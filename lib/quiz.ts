@@ -16,6 +16,8 @@ export type QuizIdea = {
   mrr12: string;
   online: boolean;
   tags: string[];
+  /** Textes affichés (traduits), les autres champs servent au calcul. */
+  view?: { title: string; sector: string; pitch: string | null; budget: string };
 };
 
 export type Answer = { q: string; v: string };

@@ -1,3 +1,4 @@
+import { _ } from "@/lib/tr";
 import { getLocale, dict } from "@/lib/i18n";
 import LangSwitcher from "@/components/LangSwitcher";
 import Quiz from "@/components/Quiz";
@@ -27,6 +28,7 @@ export default async function QuizPage() {
       id: it.id, title: it.title, sector: it.sector, pitch: it.pitch, budget: f.budget, budgetMin: f.budgetNum || it.budget_min || 0,
       difficulty: it.difficulty || 2, revenue: it.revenue, delai: it.delai, score: scoreIdea(it).score, mrr12: f.mrr12Txt,
       online: f.kind === "saas", tags: it.tags || [],
+      view: { title: _(it.title), sector: _(it.sector), pitch: it.pitch ? _(it.pitch) : null, budget: _(f.budget) },
     };
   });
 
@@ -34,7 +36,7 @@ export default async function QuizPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbLd([{ name: "Accueil", url: SITE }, { name: "Quelle idée pour moi ?", url: `${SITE}/quiz` }]))} />
       <header className="nav"><div className="wrap nav-in">
-        <a className="brand" href="/"><span className="mk">IF</span> IdeaForge</a>
+        <a className="brand" href="/"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</a>
         <a className="btn" href="/#catalogue">{t.nav_catalogue}</a>
         <LangSwitcher current={locale} />
         <a className="btn dark" href="/">←</a>
@@ -42,9 +44,9 @@ export default async function QuizPage() {
 
       <section className="hero" style={{ paddingBottom: 18 }}>
         <div className="wrap" style={{ maxWidth: 760 }}>
-          <div className="stat">🎯 Le test · 60 secondes · gratuit</div>
-          <h1>Quelle idée de business est faite pour toi ?</h1>
-          <p>6 questions sur ton budget, ton temps et tes compétences. On compare ton profil aux {ideas.length} idées chiffrées du catalogue et on te donne les 3 qui te correspondent.</p>
+          <div className="stat">{_("🎯 Le test · 60 secondes · gratuit")}</div>
+          <h1>{_("Quelle idée de business est faite pour toi ?")}</h1>
+          <p>{_("6 questions sur ton budget, ton temps et tes compétences. On compare ton profil aux")} {ideas.length} {_("idées chiffrées du catalogue et on te donne les 3 qui te correspondent.")}</p>
         </div>
       </section>
 

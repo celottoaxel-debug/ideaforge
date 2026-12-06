@@ -1,8 +1,10 @@
 "use client";
 
+import { useTx } from "@/components/I18n";
 import { useState } from "react";
 
 export default function CopyPrompt({ text }: { text: string }) {
+  const _ = useTx();
   const [ok, setOk] = useState(false);
   async function copy() {
     try { await navigator.clipboard.writeText(text); }
@@ -12,5 +14,5 @@ export default function CopyPrompt({ text }: { text: string }) {
     }
     setOk(true); setTimeout(() => setOk(false), 2000);
   }
-  return <button type="button" className="btn primary" onClick={copy}>{ok ? "Copié ✓" : "Copier le prompt"}</button>;
+  return <button type="button" className="btn primary" onClick={copy}>{ok ? _("Copié ✓") : _("Copier le prompt")}</button>;
 }

@@ -1,3 +1,5 @@
+import { _, pack } from "@/lib/tr";
+import { IDEAS } from "@/lib/ideas";
 import { getLocale, dict } from "@/lib/i18n";
 import LangSwitcher from "@/components/LangSwitcher";
 import Validator from "@/components/Validator";
@@ -27,7 +29,7 @@ export default function ValidatePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbLd([{ name: "Accueil", url: SITE }, { name: "Valider une idée", url: `${SITE}/validate` }]))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(webPageLd({ name: "Valider son idée de business gratuitement", description: "Score, preuves de demande, stack et plan de 30 jours pour ton idée.", path: "/validate" }))} />
       <header className="nav"><div className="wrap nav-in">
-        <a className="brand" href="/"><span className="mk">IF</span> IdeaForge</a>
+        <a className="brand" href="/"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</a>
         <a className="btn" href="/#catalogue">{t.nav_catalogue}</a>
         <a className="btn" href="/radar">{t.radar_nav}</a>
         <LangSwitcher current={locale} />
@@ -44,7 +46,7 @@ export default function ValidatePage() {
 
       <section style={{ paddingTop: 10 }}>
         <div className="wrap" style={{ maxWidth: 760 }}>
-          <Validator t={t} locale={locale} />
+          <Validator t={t} locale={locale} tm={pack(locale, IDEAS.flatMap((i) => [i.sector, i.title, i.pitch ?? "", i.benchmark ?? ""]).filter(Boolean))} />
         </div>
       </section>
 

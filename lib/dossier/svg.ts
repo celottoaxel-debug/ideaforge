@@ -90,7 +90,7 @@ export function funnelChart(steps: { label: string; value: number; display: stri
 }
 
 // Matrice des risques (probabilité × impact).
-export function riskMatrix(items: { label: string; prob: number; impact: number }[]) {
+export function riskMatrix(items: { label: string; prob: number; impact: number }[], T: (s: string) => string = (s) => s) {
   const W = 720, H = 300, L = 110, B = 40, cw = (W - L - 10) / 3, ch = (H - B - 10) / 3;
   let out = "";
   const heat = (p: number, i: number) => {
@@ -100,12 +100,12 @@ export function riskMatrix(items: { label: string; prob: number; impact: number 
   for (let p = 1; p <= 3; p++)
     for (let i = 1; i <= 3; i++)
       out += `<rect x="${L + (i - 1) * cw + 2}" y="${10 + (3 - p) * ch + 2}" width="${cw - 4}" height="${ch - 4}" rx="10" style="fill:${heat(p, i)}"/>`;
-  ["Faible", "Moyen", "Fort"].forEach((t, k) => {
+  ["Faible", "Moyen", "Fort"].map(T).forEach((t, k) => {
     out += `<text x="${L + k * cw + cw / 2}" y="${H - 14}" text-anchor="middle" style="fill:var(--ink-3);font:11px var(--mono)">${t}</text>`;
     out += `<text x="${L - 10}" y="${10 + (2 - k) * ch + ch / 2 + 4}" text-anchor="end" style="fill:var(--ink-3);font:11px var(--mono)">${t}</text>`;
   });
-  out += `<text x="${L + (W - L) / 2}" y="${H}" text-anchor="middle" style="fill:var(--ink-2);font:600 11px var(--mono)">IMPACT →</text>`;
-  out += `<text x="20" y="${10 + (H - B) / 2}" transform="rotate(-90 20 ${10 + (H - B) / 2})" text-anchor="middle" style="fill:var(--ink-2);font:600 11px var(--mono)">PROBABILITÉ →</text>`;
+  out += `<text x="${L + (W - L) / 2}" y="${H}" text-anchor="middle" style="fill:var(--ink-2);font:600 11px var(--mono)">${T("IMPACT →")}</text>`;
+  out += `<text x="20" y="${10 + (H - B) / 2}" transform="rotate(-90 20 ${10 + (H - B) / 2})" text-anchor="middle" style="fill:var(--ink-2);font:600 11px var(--mono)">${T("PROBABILITÉ →")}</text>`;
   const seen: Record<string, number> = {};
   items.forEach((r, idx) => {
     const key = `${r.prob}-${r.impact}`;

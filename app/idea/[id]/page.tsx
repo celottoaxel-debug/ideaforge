@@ -1,3 +1,5 @@
+import { _ } from "@/lib/tr";
+import { locIdea } from "@/lib/tr-content";
 import { createClient } from "@/lib/supabase/server";
 import { getPlan, isMember } from "@/lib/plan";
 import { getLocale, dict } from "@/lib/i18n";
@@ -27,7 +29,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
   const it = await findIdea(params.id);
-  if (!it) return { title: "Idée introuvable", robots: { index: false } };
+  if (!it) return { title: _("Idée introuvable"), robots: { index: false } };
   const f = ideaFacts(it);
   const name = shortName(it.title);
   // ≤ 60 caractères avec « · IdeaForge », du plus complet au plus court
@@ -39,8 +41,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   const lead = `Idée de business : ${short.charAt(0).toLowerCase() + short.slice(1)}. Budget ${f.budget}, ~${f.mrr12Txt}/mois à 12 mois${delai ? `, lancement en ${delai}` : ""}.`;
   const description = [`${lead} Concurrents et plan de lancement inclus.`, `${lead} Plan de lancement inclus.`, lead].find((d) => d.length <= 155) ?? clip(lead);
   return {
-    title: { absolute: title },
-    description,
+    title: { absolute: _(title) },
+    description: _(description),
     alternates: { canonical: `/idea/${it.id}` },
     openGraph: { title, description, url: `/idea/${it.id}`, type: "article" },
     twitter: { card: "summary_large_image", title, description },
@@ -94,6 +96,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
     es: { out: "🎁 Crea tu cuenta gratis: 1 ficha completa de regalo", outBtn: "Crear mi cuenta y desbloquear esta ficha", can: "🎁 Tu ficha completa gratis te espera", canSub: "Puedes desbloquear gratis una ficha a tu elección. ¿Esta?", used: "Ya usaste tu ficha gratis", or: "o desbloquea todas las fichas" },
   }[locale as "fr" | "en" | "es"] ?? null;
   const faq = ideaFaq(it);
+  const L = locIdea(it!, _);
   const cols = collectionsOf(it);
   const similar = (await allIdeas()).filter((x) => x.id !== it!.id && x.sector === it!.sector).slice(0, 5);
 
@@ -101,7 +104,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
     <>
       <header className="nav">
         <div className="wrap nav-in">
-          <a className="brand" href="/"><span className="mk">IF</span> IdeaForge</a>
+          <a className="brand" href="/"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</a>
           <a className="btn" href="/">{t.idea_back}</a>
           <LangSwitcher current={locale} />
         </div>
@@ -129,24 +132,24 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqLd(faq))} />
 
       <main className="wrap" style={{ maxWidth: 760, paddingBlock: 40 }}>
-        <nav className="crumbs" aria-label="Fil d'Ariane" style={{ marginBottom: 12 }}>
-          <a href="/">Accueil</a> › {cols[0] ? <a href={`/idees/${cols[0].slug}`}>{cols[0].h1}</a> : <a href="/#catalogue">Catalogue</a>} › <span>{it.title}</span>
+        <nav className="crumbs" aria-label={_("Fil d'Ariane")} style={{ marginBottom: 12 }}>
+          <a href="/">{_("Accueil")}</a> › {cols[0] ? <a href={`/idees/${cols[0].slug}`}>{_(cols[0].h1)}</a> : <a href="/#catalogue">{_("Catalogue")}</a>} › <span>{L.title}</span>
         </nav>
-        <span className="sector">{it.sector}{it.markets ? ` · ${it.markets}` : ""}</span>
-        <h1 style={{ fontSize: 34, margin: "8px 0 10px" }}>{it.title}</h1>
-        {it.pitch && <p style={{ fontSize: 18, color: "var(--ink-2)" }}>{it.pitch}</p>}
+        <span className="sector">{L.sector}{L.markets ? ` · ${L.markets}` : ""}</span>
+        <h1 style={{ fontSize: 34, margin: "8px 0 10px" }}>{L.title}</h1>
+        {L.pitch && <p style={{ fontSize: 18, color: "var(--ink-2)" }}>{L.pitch}</p>}
 
         <div className="grid" style={{ gridTemplateColumns: "repeat(2,1fr)", margin: "22px 0" }}>
-          <div className="card"><span className="stat"><span className="k">{t.m_ticket}</span><span className="v">{it.budget}</span></span></div>
-          <div className="card"><span className="stat"><span className="k">{t.m_potential}</span><span className="v">{it.revenue}</span></span></div>
-          <div className="card"><span className="stat"><span className="k">{t.m_delai}</span><span className="v">{it.delai}</span></span></div>
+          <div className="card"><span className="stat"><span className="k">{t.m_ticket}</span><span className="v">{L.budget}</span></span></div>
+          <div className="card"><span className="stat"><span className="k">{t.m_potential}</span><span className="v">{L.revenue}</span></span></div>
+          <div className="card"><span className="stat"><span className="k">{t.m_delai}</span><span className="v">{L.delai}</span></span></div>
           <div className="card"><span className="stat"><span className="k">{t.m_diff}</span><span className="v">{it.difficulty ? diff[it.difficulty] : "—"}</span></span></div>
         </div>
 
         {it.benchmark && (
           <div className="card" style={{ background: "var(--forest)", color: "#fff", marginBottom: 20 }}>
             <span className="k" style={{ color: "rgba(255,255,255,.75)" }}>{t.d_bench}</span>
-            <div style={{ fontFamily: "var(--mono)", fontWeight: 600 }}>📈 {it.benchmark}</div>
+            <div style={{ fontFamily: "var(--mono)", fontWeight: 600 }}>📈 {L.benchmark}</div>
           </div>
         )}
 
@@ -180,30 +183,30 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
 
         {(() => {
           const { dossier, generic } = getDossier(it!);
-          return <div dangerouslySetInnerHTML={{ __html: renderDossier(it!, dossier, { member, generic }) }} />;
+          return <div dangerouslySetInnerHTML={{ __html: renderDossier(it!, dossier, { member, generic, T: _ }) }} />;
         })()}
 
         <section className="dsec"><h2>{t.proof_h}</h2><p style={{ color: "var(--ink-2)", fontSize: 14, marginBottom: 10 }}>{t.proof_sub}</p><ProofPanel it={it!} t={t} /></section>
 
         <section className="dsec"><h2>{t.calc_h}</h2><RevenueCalc t={t} defaultPrice={29} /></section>
 
-        <section className="dsec"><h2>{t.d_market}</h2><p>{member ? it.market : (it.market || "").slice(0, 150) + "…"}</p></section>
+        <section className="dsec"><h2>{t.d_market}</h2><p>{member ? L.market : (L.market || "").slice(0, 150) + "…"}</p></section>
 
         {!paidMember && freeUnlockId === it.id && (
           <div className="welcome-up" style={{ margin: "18px 0 8px", padding: "18px 20px", borderRadius: 18, border: "2px solid var(--green)", background: "var(--green-wash)", display: "grid", gap: 10 }}>
-            <b style={{ fontSize: 18 }}>{justUnlocked ? "🎉 Ta fiche offerte est débloquée." : "🎁 Cette fiche est ta fiche offerte."} Tu veux les autres ?</b>
-            <span style={{ color: "var(--ink-2)" }}>L'accès à vie débloque toutes les fiches, le pack de 50 prompts et chaque nouvelle idée{launchNow.active ? `, pour ${launchNow.price} € au lieu de ${launchNow.full} €` : `, pour ${launchNow.price} €`}. Une seule fois, garanti 14 jours.</span>
+            <b style={{ fontSize: 18 }}>{justUnlocked ? _("🎉 Ta fiche offerte est débloquée.") : _("🎁 Cette fiche est ta fiche offerte.")} {_("Tu veux les autres ?")}</b>
+            <span style={{ color: "var(--ink-2)" }}>{_("L'accès à vie débloque toutes les fiches, le pack de 50 prompts et chaque nouvelle idée")}{launchNow.active ? _(", pour {p} € au lieu de {f} €", { p: launchNow.price, f: launchNow.full }) : _(", pour {p} €", { p: launchNow.price })}{_(". Une seule fois, garanti 14 jours.")}</span>
             <div style={{ maxWidth: 340 }}>
-              <CheckoutButton plan="lifetime" label={`Tout débloquer pour ${launchNow.price} € →`} redirecting={t.redirecting} unavailable={t.pay_unavailable} />
+              <CheckoutButton plan="lifetime" label={_("Tout débloquer pour {p} € →", { p: launchNow.price })} redirecting={t.redirecting} unavailable={t.pay_unavailable} />
             </div>
           </div>
         )}
         {member ? (
           <>
-            <section className="dsec"><h2>{t.d_model}</h2><p>{it.model}</p></section>
-            <section className="dsec"><h2>{t.d_comp}</h2><p>{it.competition}</p></section>
-            {it.steps?.length ? <section className="dsec"><h2>{t.checklist_h}</h2><Checklist id={it.id} steps={it.steps} t={t} /></section> : null}
-            <section className="dsec"><h2>{t.kit_h}</h2><p style={{ color: "var(--ink-2)", fontSize: 14, marginBottom: 10 }}>{t.kit_sub}</p><PromptBox prompt={buildPrompt(it)} t={t} /></section>
+            <section className="dsec"><h2>{t.d_model}</h2><p>{L.model}</p></section>
+            <section className="dsec"><h2>{t.d_comp}</h2><p>{L.competition}</p></section>
+            {it.steps?.length ? <section className="dsec"><h2>{t.checklist_h}</h2><Checklist id={it.id} steps={L.steps} t={t} /></section> : null}
+            <section className="dsec"><h2>{t.kit_h}</h2><p style={{ color: "var(--ink-2)", fontSize: 14, marginBottom: 10 }}>{t.kit_sub}</p><PromptBox prompt={_(buildPrompt(it))} t={t} /></section>
           </>
         ) : (
           <div className="gate-lock">
@@ -237,20 +240,20 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
         {!member && <div className="lm-narrow" style={{ margin: "30px 0" }}><LeadMagnet locale={locale} /></div>}
         {!member && <ExitOffer locale={locale} />}
         <section className="coll-faq">
-          <h2>Questions fréquentes sur {shortName(it.title)}</h2>
-          {faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          <h2>{_("Questions fréquentes sur")} {shortName(L.title)}</h2>
+          {faq.map((f) => <details key={f.q}><summary>{_(f.q)}</summary><p>{_(f.a)}</p></details>)}
         </section>
 
         {similar.length > 0 && (
           <section style={{ marginTop: 30 }}>
-            <h2 style={{ fontSize: 21, marginBottom: 6 }}>Quelles idées similaires lancer ?</h2>
+            <h2 style={{ fontSize: 21, marginBottom: 6 }}>{_("Quelles idées similaires lancer ?")}</h2>
             <div className="irows" style={{ marginTop: 10 }}>{similar.map((x) => <IdeaRow key={x.id} it={x} />)}</div>
           </section>
         )}
         {cols.length > 0 && (
           <section className="coll-more">
-            <h2>Dans quels thèmes trouver cette idée ?</h2>
-            <div className="coll-chips">{cols.map((c) => <a key={c.slug} href={`/idees/${c.slug}`}>{c.label}</a>)}</div>
+            <h2>{_("Dans quels thèmes trouver cette idée ?")}</h2>
+            <div className="coll-chips">{cols.map((c) => <a key={c.slug} href={`/idees/${c.slug}`}>{_(c.label)}</a>)}</div>
           </section>
         )}
       </main>

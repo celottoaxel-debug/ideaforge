@@ -1,3 +1,4 @@
+import { _, localeTag } from "@/lib/tr";
 import type { Metadata } from "next";
 import { allIdeas, ideaFacts, SITE, ldJson, breadcrumbLd, faqLd } from "@/lib/seo";
 import { scoreIdea } from "@/lib/score";
@@ -5,7 +6,7 @@ import { LegalFooter } from "@/components/LegalPage";
 import type { Idea } from "@/lib/types";
 
 // Étude originale calculée sur tout le catalogue : des chiffres que Google, les IA et les journalistes peuvent citer.
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: { absolute: "Étude 2026 : combien coûte et rapporte une idée de business" },
@@ -34,7 +35,7 @@ export default async function Etude() {
     .map(([k, v]) => ({ k, n: v.length, budget: median(v.map((x) => x.it.budget_min ?? NaN)), mrr: median(v.map((x) => x.f.mrr12)), score: Math.round(median(v.map((x) => x.s))) }))
     .sort((a, b) => b.n - a.n).slice(0, 8);
   const top = [...facts].sort((a, b) => b.s - a.s).slice(0, 10);
-  const updated = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+  const updated = new Date().toLocaleDateString(localeTag(), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
 
   const key = [
     `Le budget de départ médian d'une idée de business du catalogue est de ${eur(median(budgets))}.`,
@@ -71,45 +72,45 @@ export default async function Etude() {
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqLd(faq))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbLd([{ name: "Accueil", url: SITE }, { name: "Étude 2026", url: `${SITE}/etude-idees-business-2026` }]))} />
       <header className="nav"><div className="wrap nav-in">
-        <a className="brand" href="/"><span className="mk">IF</span> IdeaForge</a>
-        <a className="btn" href="/idees">Idées par thème</a>
-        <a className="btn dark" href="/#pricing">Tarifs</a>
+        <a className="brand" href="/"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</a>
+        <a className="btn" href="/idees">{_("Idées par thème")}</a>
+        <a className="btn dark" href="/#pricing">{_("Tarifs")}</a>
       </div></header>
       <main className="wrap coll">
-        <nav className="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>Étude 2026</span></nav>
-        <h1>Étude 2026 : combien coûte et rapporte une idée de business</h1>
-        <p className="coll-count">{n} idées analysées · mise à jour le {updated}</p>
-        <p className="coll-intro">IdeaForge analyse et chiffre chaque idée de business de son catalogue avec la même méthode : budget de départ, revenus projetés sur 24 mois, nombre de clients nécessaires, délai de lancement et concurrents. Cette étude rassemble ces données pour répondre à une question simple : combien faut-il pour se lancer, et combien peut-on espérer gagner ?</p>
+        <nav className="crumbs" aria-label={_("Fil d'Ariane")}><a href="/">{_("Accueil")}</a> › <span>{_("Étude 2026")}</span></nav>
+        <h1>{_("Étude 2026 : combien coûte et rapporte une idée de business")}</h1>
+        <p className="coll-count">{n} {_("idées analysées · mise à jour le")} {updated}</p>
+        <p className="coll-intro">{_("IdeaForge analyse et chiffre chaque idée de business de son catalogue avec la même méthode : budget de départ, revenus projetés sur 24 mois, nombre de clients nécessaires, délai de lancement et concurrents. Cette étude rassemble ces données pour répondre à une question simple : combien faut-il pour se lancer, et combien peut-on espérer gagner ?")}</p>
 
-        <h2 className="coll-q">Les chiffres clés</h2>
-        <ul className="etude-key">{key.map((k) => <li key={k}>{k}</li>)}</ul>
+        <h2 className="coll-q">{_("Les chiffres clés")}</h2>
+        <ul className="etude-key">{key.map((k) => <li key={k}>{_(k)}</li>)}</ul>
 
-        <h2 className="coll-q">Par secteur</h2>
+        <h2 className="coll-q">{_("Par secteur")}</h2>
         <div className="tablewrap"><table>
-          <thead><tr><th>Secteur</th><th>Idées</th><th>Budget de départ médian</th><th>Revenu mensuel médian à 12 mois</th><th>Score médian</th></tr></thead>
-          <tbody>{sectors.map((s) => <tr key={s.k}><td>{s.k}</td><td>{s.n}</td><td>{eur(s.budget)}</td><td>{eur(s.mrr)}</td><td>{s.score}/100</td></tr>)}</tbody>
+          <thead><tr><th>{_("Secteur")}</th><th>{_("Idées")}</th><th>{_("Budget de départ médian")}</th><th>{_("Revenu mensuel médian à 12 mois")}</th><th>{_("Score médian")}</th></tr></thead>
+          <tbody>{sectors.map((s) => <tr key={s.k}><td>{_(s.k)}</td><td>{s.n}</td><td>{eur(s.budget)}</td><td>{eur(s.mrr)}</td><td>{s.score}/100</td></tr>)}</tbody>
         </table></div>
 
-        <h2 className="coll-q">Les 10 idées les mieux notées</h2>
+        <h2 className="coll-q">{_("Les 10 idées les mieux notées")}</h2>
         <div className="tablewrap"><table>
-          <thead><tr><th>Idée</th><th>Secteur</th><th>Budget</th><th>Revenus</th><th>Score</th></tr></thead>
-          <tbody>{top.map((x) => <tr key={x.it.id}><td><a href={`/idea/${x.it.id}`}>{x.it.title}</a></td><td>{x.it.sector}</td><td>{x.it.budget || x.f.budget}</td><td>{x.it.revenue || x.f.mrr12Txt}</td><td>{x.s}/100</td></tr>)}</tbody>
+          <thead><tr><th>{_("Idée")}</th><th>{_("Secteur")}</th><th>{_("Budget")}</th><th>{_("Revenus")}</th><th>{_("Score")}</th></tr></thead>
+          <tbody>{top.map((x) => <tr key={x.it.id}><td><a href={`/idea/${x.it.id}`}>{_(x.it.title)}</a></td><td>{_(x.it.sector)}</td><td>{_(x.it.budget || x.f.budget)}</td><td>{x.it.revenue || x.f.mrr12Txt}</td><td>{x.s}/100</td></tr>)}</tbody>
         </table></div>
 
-        <h2 className="coll-q">Ce qu'il faut retenir</h2>
-        <p className="coll-intro">Le budget n'est plus la barrière principale : une grande partie des idées démarrent avec moins de 1 000 €, grâce aux outils d'IA et aux services en ligne qui remplacent une équipe technique. La différence se fait sur le choix de l'idée : une demande réelle, des concurrents qui prouvent que des clients paient déjà, et un prix qui couvre le coût d'acquisition.</p>
-        <p className="coll-intro">Les idées qui atteignent l'équilibre le plus vite ont presque toujours trois points communs : une cible précise (une profession, une obligation légale), un prix mensuel qui rend chaque client rentable rapidement, et un lancement possible en quelques semaines avec une première version simple.</p>
+        <h2 className="coll-q">{_("Ce qu'il faut retenir")}</h2>
+        <p className="coll-intro">{_("Le budget n'est plus la barrière principale : une grande partie des idées démarrent avec moins de 1 000 €, grâce aux outils d'IA et aux services en ligne qui remplacent une équipe technique. La différence se fait sur le choix de l'idée : une demande réelle, des concurrents qui prouvent que des clients paient déjà, et un prix qui couvre le coût d'acquisition.")}</p>
+        <p className="coll-intro">{_("Les idées qui atteignent l'équilibre le plus vite ont presque toujours trois points communs : une cible précise (une profession, une obligation légale), un prix mensuel qui rend chaque client rentable rapidement, et un lancement possible en quelques semaines avec une première version simple.")}</p>
 
-        <h2 className="coll-q">Méthode</h2>
-        <p className="coll-intro">Chaque idée est chiffrée avec un modèle identique : budget de départ (fourchette basse retenue), prix moyen par client, croissance du nombre de clients, désabonnement et coûts fixes, sur trois scénarios (prudent, réaliste, ambitieux). Les chiffres de cette page utilisent le scénario réaliste à 12 mois. Le score sur 100 combine la demande, la concurrence, la marge et la vitesse de lancement. Ce sont des projections, pas des promesses : les hypothèses sont détaillées dans chaque fiche.</p>
+        <h2 className="coll-q">{_("Méthode")}</h2>
+        <p className="coll-intro">{_("Chaque idée est chiffrée avec un modèle identique : budget de départ (fourchette basse retenue), prix moyen par client, croissance du nombre de clients, désabonnement et coûts fixes, sur trois scénarios (prudent, réaliste, ambitieux). Les chiffres de cette page utilisent le scénario réaliste à 12 mois. Le score sur 100 combine la demande, la concurrence, la marge et la vitesse de lancement. Ce sont des projections, pas des promesses : les hypothèses sont détaillées dans chaque fiche.")}</p>
 
         <section className="coll-faq">
-          <h2 className="coll-q">Questions fréquentes</h2>
-          {faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          <h2 className="coll-q">{_("Questions fréquentes")}</h2>
+          {faq.map((f) => <details key={f.q}><summary>{_(f.q)}</summary><p>{_(f.a)}</p></details>)}
         </section>
         <section className="coll-more">
-          <h2 className="coll-q">Explorer les idées</h2>
-          <div className="coll-chips"><a href="/idees">Toutes les idées par thème</a><a href="/quiz">Le test : quelle idée pour moi ?</a><a href="/validate">Valider mon idée</a></div>
+          <h2 className="coll-q">{_("Explorer les idées")}</h2>
+          <div className="coll-chips"><a href="/idees">{_("Toutes les idées par thème")}</a><a href="/quiz">{_("Le test : quelle idée pour moi ?")}</a><a href="/validate">{_("Valider mon idée")}</a></div>
         </section>
       </main>
       <LegalFooter />

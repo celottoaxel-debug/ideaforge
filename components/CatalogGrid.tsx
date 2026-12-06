@@ -1,5 +1,6 @@
 "use client";
 
+import { useTx } from "@/components/I18n";
 import { useMemo, useState } from "react";
 import type { Idea } from "@/lib/types";
 import { scoreIdea } from "@/lib/score";
@@ -21,7 +22,7 @@ type Sort = "feat" | "score" | "ticket" | "new";
 
 /** Délai de lancement en semaines (lit « 2–6 semaines », « 3 mois »…). */
 function weeksOf(it: Idea) {
-  const d = (it.delai || "").toLowerCase();
+  const d = ((it as { delai_src?: string }).delai_src || it.delai || "").toLowerCase();
   const n = d.match(/(\d+)\+?\s*(?:–|-|à)?\s*(\d+)?\s*(sem|mois)/);
   if (!n) return 99;
   const v = Number(n[2] || n[1]);
@@ -30,6 +31,7 @@ function weeksOf(it: Idea) {
 const isAI = (i: Idea) => /\bIA\b|\bAI\b|agent|GPT|LLM|intelligence artificielle/i.test([i.title, i.pitch, i.sector, ...(i.tags || [])].join(" "));
 
 export default function CatalogGrid({ ideas, favIds, t }: { ideas: Idea[]; favIds: string[]; t: D }) {
+  const _ = useTx();
   const [q, setQ] = useState("");
   const [sector, setSector] = useState("");
   const [diffF, setDiffF] = useState(0);
@@ -42,7 +44,7 @@ export default function CatalogGrid({ ideas, favIds, t }: { ideas: Idea[]; favId
 
   const favSet = new Set(favIds);
   const diffLabel: Record<number, string> = { 1: t.diff1, 2: t.diff2, 3: t.diff3 };
-  const scores = useMemo(() => Object.fromEntries(ideas.map((i) => [i.id, scoreIdea(i).score])), [ideas]);
+  const scores = useMemo(() => Object.fromEntries(ideas.map((i) => [i.id, (i as { score_src?: number }).score_src ?? scoreIdea(i).score])), [ideas]);
   const sectors = useMemo(() => Array.from(new Set(ideas.map((i) => i.sector))).sort(), [ideas]);
 
   const QUICK: { k: Quick; ic: string; label: string; test: (i: Idea) => boolean }[] = [
@@ -102,7 +104,7 @@ export default function CatalogGrid({ ideas, favIds, t }: { ideas: Idea[]; favId
 
   return (
     <>
-      <div className="qf" role="group" aria-label="Filtres rapides">
+      <div className="qf" role="group" aria-label={_("Filtres rapides")}>
         {QUICK.map((f) => {
           const on = quick.includes(f.k);
           return (
@@ -137,7 +139,7 @@ export default function CatalogGrid({ ideas, favIds, t }: { ideas: Idea[]; favId
           <option value={70}>{t.f_score_min} 70+</option>
           <option value={80}>{t.f_score_min} 80+</option>
         </select>
-        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Tri">
+        <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label={_("Tri")}>
           <option value="feat">{t.sort_feat}</option>
           <option value="score">{t.sort_score}</option>
           <option value="ticket">{t.sort_ticket}</option>

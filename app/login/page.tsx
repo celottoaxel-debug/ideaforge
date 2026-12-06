@@ -1,5 +1,6 @@
 "use client";
 
+import { useTx } from "@/components/I18n";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -16,6 +17,7 @@ function readLocale(): string {
 }
 
 export default function LoginPage() {
+  const _ = useTx();
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [msg, setMsg] = useState("");
@@ -50,7 +52,7 @@ export default function LoginPage() {
   return (
     <main className="auth-wrap">
       <div className="auth-card">
-        <div className="brand"><span className="mk">IF</span> IdeaForge</div>
+        <div className="brand"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</div>
         <h1>{t.title}</h1>
         <p className="sub">{t.sub}</p>
         <button className="prov google" onClick={() => oauth("google")}>{t.google}</button>

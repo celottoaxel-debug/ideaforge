@@ -1,3 +1,4 @@
+import { _ } from "@/lib/tr";
 import type { Idea } from "@/lib/types";
 import { ideaFacts } from "@/lib/seo";
 import { scoreIdea } from "@/lib/score";
@@ -8,14 +9,14 @@ export default function IdeaRow({ it, showSector = true }: { it: Idea; showSecto
   return (
     <a className="irow" href={`/idea/${it.id}`}>
       <div className="irow-main">
-        {showSector && <span className="sector">{it.sector}</span>}
-        <h3>{it.title}</h3>
-        {it.pitch && <p>{it.pitch}</p>}
+        {showSector && <span className="sector">{_(it.sector)}</span>}
+        <h3>{_(it.title)}</h3>
+        {it.pitch && <p>{_(it.pitch)}</p>}
       </div>
       <div className="irow-stats">
-        <span><b className="mono">{f.budget}</b><i>mise de départ</i></span>
-        <span><b className="mono">{f.mrr12Txt}</b><i>CA mensuel, an 1*</i></span>
-        <span><b className="mono">{scoreIdea(it).score}/100</b><i>score</i></span>
+        <span><b className="mono">{_(f.budget)}</b><i>{_("mise de départ")}</i></span>
+        <span><b className="mono">{f.mrr12Txt}</b><i>{_("CA mensuel, an 1*")}</i></span>
+        <span><b className="mono">{scoreIdea(it).score}/100</b><i>{_("score")}</i></span>
       </div>
     </a>
   );

@@ -34,5 +34,5 @@ export async function listAll(): Promise<Post[]> {
   return (data as Post[]) ?? [];
 }
 
-export const fmtDate = (s: string | null) =>
-  s ? new Date(s).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+export const fmtDate = (s: string | null, tag = "fr-FR") =>
+  s ? new Date(s).toLocaleDateString(tag, { day: "numeric", month: "long", year: "numeric" }) : "";

@@ -1,3 +1,4 @@
+import { _, localeTag } from "@/lib/tr";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ensureRefCode, maskEmail, TIERS } from "@/lib/referral";
@@ -13,7 +14,7 @@ export const metadata = {
 };
 
 type Row = { referred_id: string; status: string; created_at: string; paid_at: string | null };
-const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "");
+const fmt = (d: string | null) => (d ? new Date(d).toLocaleDateString(localeTag(), { day: "numeric", month: "short", year: "numeric" }) : "");
 
 export default async function Parrainage() {
   const { data: { user } } = await createClient().auth.getUser();
@@ -55,37 +56,37 @@ export default async function Parrainage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbLd([{ name: "Accueil", url: SITE }, { name: "Parrainage", url: `${SITE}/parrainage` }]))} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqLd(FAQ))} />
       <header className="nav"><div className="wrap nav-in">
-        <a className="brand" href="/"><span className="mk">IF</span> IdeaForge</a>
-        <a className="btn" href="/#catalogue">Catalogue</a>
-        {user ? <a className="btn" href="/compte">Mon compte</a> : <a className="btn dark" href="/login?next=/parrainage">Se connecter</a>}
+        <a className="brand" href="/"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</a>
+        <a className="btn" href="/#catalogue">{_("Catalogue")}</a>
+        {user ? <a className="btn" href="/compte">{_("Mon compte")}</a> : <a className="btn dark" href="/login?next=/parrainage">{_("Se connecter")}</a>}
       </div></header>
 
       <main className="wrap ref">
         <section className="ref-hero">
-          <span className="eyebrow">Parrainage</span>
-          <h1>Invite tes amis.<br /><em>Gagne l&apos;accès à vie.</em></h1>
-          <p>Tes amis ont <b>-20 %</b> sur leur accès IdeaForge. Toi, tu débloques une récompense à chaque palier. Seuls les amis qui prennent un accès payant comptent.</p>
+          <span className="eyebrow">{_("Parrainage")}</span>
+          <h1>{_("Invite tes amis.")}<br /><em>{_("Gagne l'accès à vie.")}</em></h1>
+          <p>{_("Tes amis ont")} <b>-20 %</b> {_("sur leur accès IdeaForge. Toi, tu débloques une récompense à chaque palier. Seuls les amis qui prennent un accès payant comptent.")}</p>
         </section>
 
-        <section className="ref-tiers" aria-label="Les 3 récompenses">
+        <section className="ref-tiers" aria-label={_("Les 3 récompenses")}>
           {TIERS.map((t) => {
             const r = rewardOf(t.tier);
             const reached = paid >= t.need;
             return (
               <article key={t.tier} className={`ref-tier ${reached ? "on" : ""} t${t.tier}`}>
-                <span className="ref-need mono">{t.need} ami{t.need > 1 ? "s" : ""}</span>
+                <span className="ref-need mono">{t.need > 1 ? _("{n} amis", { n: t.need }) : _("{n} ami", { n: t.need })}</span>
                 <span className="ref-emoji" aria-hidden="true">{t.emoji}</span>
-                <h2>{t.name}</h2>
+                <h2>{_(t.name)}</h2>
                 <p>
-                  {t.tier === 1 && "30 jours d'accès complet à toutes les fiches, aux dossiers chiffrés et aux prompts."}
-                  {t.tier === 2 && "Tout IdeaForge pour toujours : les fiches, les nouvelles idées chaque semaine, le pack de 50 prompts."}
-                  {t.tier === 3 && "On code ton SaaS en priorité, avec 30 % de réduction sur le devis."}
+                  {t.tier === 1 && _("30 jours d'accès complet à toutes les fiches, aux dossiers chiffrés et aux prompts.")}
+                  {t.tier === 2 && _("Tout IdeaForge pour toujours : les fiches, les nouvelles idées chaque semaine, le pack de 50 prompts.")}
+                  {t.tier === 3 && _("On code ton SaaS en priorité, avec 30 % de réduction sur le devis.")}
                 </p>
                 <span className="ref-state">
-                  {!reached ? `Encore ${t.need - paid} ami${t.need - paid > 1 ? "s" : ""}` :
-                    r?.status === "included" ? "Débloqué (déjà inclus dans ton accès)" :
-                    r?.status === "pending" ? "Débloqué : on te contacte" :
-                    r?.status === "delivered" ? "Débloqué et livré ✓" : "Débloqué ✓"}
+                  {!reached ? (t.need - paid > 1 ? _("Encore {n} amis", { n: t.need - paid }) : _("Encore {n} ami", { n: t.need - paid })) :
+                    r?.status === "included" ? _("Débloqué (déjà inclus dans ton accès)") :
+                    r?.status === "pending" ? _("Débloqué : on te contacte") :
+                    r?.status === "delivered" ? _("Débloqué et livré ✓") : _("Débloqué ✓")}
                 </span>
               </article>
             );
@@ -94,41 +95,41 @@ export default async function Parrainage() {
 
         {!user ? (
           <section className="ref-box">
-            <h2>Obtiens ton lien en 10 secondes</h2>
-            <p>Connecte-toi (gratuit) et ton lien personnel s&apos;affiche ici, prêt à partager.</p>
-            <a className="btn primary lg" href="/login?next=/parrainage">Obtenir mon lien</a>
+            <h2>{_("Obtiens ton lien en 10 secondes")}</h2>
+            <p>{_("Connecte-toi (gratuit) et ton lien personnel s'affiche ici, prêt à partager.")}</p>
+            <a className="btn primary lg" href="/login?next=/parrainage">{_("Obtenir mon lien")}</a>
           </section>
         ) : err ? (
-          <section className="ref-box"><p className="msg err">Le parrainage est momentanément indisponible. Réessaie dans quelques minutes.</p></section>
+          <section className="ref-box"><p className="msg err">{_("Le parrainage est momentanément indisponible. Réessaie dans quelques minutes.")}</p></section>
         ) : (
           <>
             <section className="ref-box">
-              <h2>Ton lien de parrainage</h2>
-              <p>Ton ami clique, s&apos;inscrit dans les 30 jours, et sa réduction de 20 % s&apos;applique toute seule au paiement.</p>
-              <ShareLink url={link} message="Je t'invite sur IdeaForge : plus de 100 idées de business déjà chiffrées. Avec mon lien, tu as -20 % :" />
-              {bonusUntil && new Date(bonusUntil) > new Date() && <p className="ref-bonus">✨ Ton mois offert est actif jusqu&apos;au {fmt(bonusUntil)}.</p>}
+              <h2>{_("Ton lien de parrainage")}</h2>
+              <p>{_("Ton ami clique, s'inscrit dans les 30 jours, et sa réduction de 20 % s'applique toute seule au paiement.")}</p>
+              <ShareLink url={link} message={_("Je t'invite sur IdeaForge : plus de 100 idées de business déjà chiffrées. Avec mon lien, tu as -20 % :")} />
+              {bonusUntil && new Date(bonusUntil) > new Date() && <p className="ref-bonus">{_("✨ Ton mois offert est actif jusqu'au")} {fmt(bonusUntil)}.</p>}
             </section>
 
             <section className="ref-box">
               <div className="ref-progress-h">
-                <h2>Ta progression</h2>
-                <span className="mono"><b>{paid}</b> ami{paid > 1 ? "s" : ""} payant{paid > 1 ? "s" : ""} · {rows.length} inscrit{rows.length > 1 ? "s" : ""}</span>
+                <h2>{_("Ta progression")}</h2>
+                <span className="mono">{paid > 1 ? _("{n} amis payants", { n: paid }) : _("{n} ami payant", { n: paid })} · {rows.length > 1 ? _("{n} inscrits", { n: rows.length }) : _("{n} inscrit", { n: rows.length })}</span>
               </div>
               <div className="ref-track" role="progressbar" aria-valuemin={0} aria-valuemax={10} aria-valuenow={Math.min(paid, 10)}>
                 <i style={{ width: `${pct}%` }} />
                 {TIERS.map((t, i) => <span key={t.tier} className={`ref-dot ${paid >= t.need ? "on" : ""}`} style={{ left: `${[33.3, 66.6, 100][i]}%` }}><b className="mono">{t.need}</b></span>)}
               </div>
 
-              <h3 className="ref-sub">Tes filleuls</h3>
+              <h3 className="ref-sub">{_("Tes filleuls")}</h3>
               {rows.length === 0 ? (
-                <p className="ref-empty">Personne pour l&apos;instant. Partage ton lien à un ami qui veut se lancer : c&apos;est souvent le premier message qui marche.</p>
+                <p className="ref-empty">{_("Personne pour l'instant. Partage ton lien à un ami qui veut se lancer : c'est souvent le premier message qui marche.")}</p>
               ) : (
                 <ul className="ref-list">
                   {rows.map((r) => (
                     <li key={r.referred_id}>
                       <span className="mono">{maskEmail(r.email)}</span>
-                      <span className={`ref-pill ${r.status}`}>{r.status === "paid" ? "A payé ✓" : "Inscrit"}</span>
-                      <span className="ref-date">{r.status === "paid" ? `le ${fmt(r.paid_at)}` : `le ${fmt(r.created_at)}`}</span>
+                      <span className={`ref-pill ${r.status}`}>{r.status === "paid" ? _("A payé ✓") : _("Inscrit")}</span>
+                      <span className="ref-date">{_("le {d}", { d: fmt(r.status === "paid" ? r.paid_at : r.created_at) })}</span>
                     </li>
                   ))}
                 </ul>
@@ -138,11 +139,11 @@ export default async function Parrainage() {
         )}
 
         <section className="coll-faq" style={{ maxWidth: 760, margin: "40px auto 0" }}>
-          <h2>Questions fréquentes</h2>
-          <details><summary>Qui compte comme ami parrainé ?</summary><p>Une personne qui clique sur ton lien, crée son compte dans les 30 jours, puis prend un accès payant (abonnement ou accès à vie). Les inscriptions gratuites s&apos;affichent dans ta liste, mais ne comptent pas encore pour les paliers.</p></details>
-          <details><summary>Et si je suis déjà membre à vie ?</summary><p>Les deux premiers paliers sont déjà inclus dans ton accès. Le palier 3, ton SaaS codé en priorité avec -30 % sur le devis, reste à gagner.</p></details>
-          <details><summary>Je suis abonné au mois et je débloque l&apos;accès à vie : je paie encore ?</summary><p>Non. Dès que tu passes à vie, ton abonnement mensuel est arrêté automatiquement.</p></details>
-          <details><summary>Je peux me parrainer moi-même ?</summary><p>Non, ton propre lien ne compte pas pour ton compte. Chaque ami ne peut avoir qu&apos;un seul parrain.</p></details>
+          <h2>{_("Questions fréquentes")}</h2>
+          <details><summary>{_("Qui compte comme ami parrainé ?")}</summary><p>{_("Une personne qui clique sur ton lien, crée son compte dans les 30 jours, puis prend un accès payant (abonnement ou accès à vie). Les inscriptions gratuites s'affichent dans ta liste, mais ne comptent pas encore pour les paliers.")}</p></details>
+          <details><summary>{_("Et si je suis déjà membre à vie ?")}</summary><p>{_("Les deux premiers paliers sont déjà inclus dans ton accès. Le palier 3, ton SaaS codé en priorité avec -30 % sur le devis, reste à gagner.")}</p></details>
+          <details><summary>{_("Je suis abonné au mois et je débloque l'accès à vie : je paie encore ?")}</summary><p>{_("Non. Dès que tu passes à vie, ton abonnement mensuel est arrêté automatiquement.")}</p></details>
+          <details><summary>{_("Je peux me parrainer moi-même ?")}</summary><p>{_("Non, ton propre lien ne compte pas pour ton compte. Chaque ami ne peut avoir qu'un seul parrain.")}</p></details>
         </section>
       </main>
       <LegalFooter />

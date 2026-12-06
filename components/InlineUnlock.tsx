@@ -1,5 +1,6 @@
 "use client";
 
+import { useTx } from "@/components/I18n";
 import { useState } from "react";
 
 const L = {
@@ -13,6 +14,7 @@ const L = {
  * Le lien reçu crée le compte puis revient sur cette fiche avec ?unlock=1, qui la débloque.
  */
 export default function InlineUnlock({ id, locale = "fr" }: { id: string; locale?: string }) {
+  const _ = useTx();
   const t = L[locale as keyof typeof L] ?? L.fr;
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "ok" | "err">("idle");
@@ -36,7 +38,7 @@ export default function InlineUnlock({ id, locale = "fr" }: { id: string; locale
     <div className="iu">
       <style>{`.iu{display:grid;gap:8px;width:100%;max-width:440px;margin:6px auto 0}.iu form{display:flex;gap:8px;flex-wrap:wrap}.iu input{flex:1 1 200px;min-width:0;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line-strong,#c3c8bf);font:inherit;font-size:16px;background:#fff}.iu input:focus{outline:none;border-color:var(--green)}.iu small{color:var(--ink-3);font-size:13px}.iu a{font-size:14px;color:var(--ink-2)}.iu-ok{background:var(--green-wash);color:var(--ink);padding:12px 14px;border-radius:12px;font-size:15px;max-width:440px;margin:6px auto 0}`}</style>
       <form onSubmit={send}>
-        <label className="sr-only" htmlFor={`iu-${id}`}>E-mail</label>
+        <label className="sr-only" htmlFor={`iu-${id}`}>{_("E-mail")}</label>
         <input id={`iu-${id}`} type="email" required autoComplete="email" placeholder={t.ph} value={email} onChange={(e) => setEmail(e.target.value)} />
         <button className="btn primary" type="submit" disabled={state === "busy"}>{state === "busy" ? t.busy : t.btn}</button>
       </form>

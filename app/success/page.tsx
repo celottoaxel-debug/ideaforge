@@ -1,3 +1,4 @@
+import { _ } from "@/lib/tr";
 import { getLocale, dict } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/server";
 import { grantFromCheckoutSession } from "@/lib/grant";
@@ -30,7 +31,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
       else if (!searchParams.c) needClaim = true;
       else if (searchParams.mail) {
         const done = { fr: ["Paiement reçu, merci !", "Ton accès est activé. On vient de t'envoyer un lien de connexion par e-mail : clique dessus pour ouvrir ton compte."], en: ["Payment received, thank you!", "Your access is active. We just emailed you a sign-in link: click it to open your account."], es: ["¡Pago recibido, gracias!", "Tu acceso está activado. Te enviamos un enlace de conexión por correo."] }[locale as "fr" | "en" | "es"] ?? ["Paiement reçu, merci !", "Ton accès est activé. Regarde ta boîte mail pour te connecter."];
-        return (<main className="auth-wrap"><div className="auth-card"><div className="brand"><span className="mk">IF</span> IdeaForge</div><h1>{done[0]}</h1><p className="sub">{done[1]}</p></div></main>);
+        return (<main className="auth-wrap"><div className="auth-card"><div className="brand"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</div><h1>{done[0]}</h1><p className="sub">{done[1]}</p></div></main>);
       }
     } catch (e) {
       console.error("[success] déblocage impossible :", e instanceof Error ? e.message : e);
@@ -44,7 +45,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
     return (
       <main className="auth-wrap">
         <div className="auth-card">
-          <div className="brand"><span className="mk">IF</span> IdeaForge</div>
+          <div className="brand"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</div>
           <h1>{p.title}</h1>
           <p className="sub">{p.sub}</p>
           <a className="prov primary" href={sessionId ? `/success?session_id=${encodeURIComponent(sessionId)}` : "/"}>{p.cta}</a>
@@ -56,7 +57,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: { se
   return (
     <main className="auth-wrap">
       <div className="auth-card">
-        <div className="brand"><span className="mk">IF</span> IdeaForge</div>
+        <div className="brand"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</div>
         <h1>{t.success_title}</h1>
         <p className="sub">{t.success_sub}</p>
         <a className="prov primary" href="/">{t.success_cta}</a>

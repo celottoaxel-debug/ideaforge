@@ -1,3 +1,4 @@
+import { _, localeTag } from "@/lib/tr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -33,7 +34,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
   const p = await getPostBySlug(params.slug, admin);
   if (!p) notFound();
 
-  const { html, headings } = renderMarkdown(p.content_md);
+  const { html, headings } = renderMarkdown(p.content_md.split(/\n{2,}/).map((b) => _(b)).join("\n\n"));
   const related = (await listPublished(20)).filter((x) => x.id !== p.id).slice(0, 3);
   const url = `${SITE}/blog/${p.slug}`;
 
@@ -52,34 +53,34 @@ export default async function PostPage({ params }: { params: { slug: string } })
         </>
       )}
       <header className="nav"><div className="wrap nav-in">
-        <a className="brand" href="/"><span className="mk">IF</span> IdeaForge</a>
-        <a className="btn" href="/blog">Blog</a>
-        <a className="btn dark" href="/#catalogue">Voir les idées</a>
+        <a className="brand" href="/"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</a>
+        <a className="btn" href="/blog">{_("Blog")}</a>
+        <a className="btn dark" href="/#catalogue">{_("Voir les idées")}</a>
       </div></header>
       <main className="wrap post">
-        {p.status === "draft" && <div className="admin-warn">Brouillon : visible uniquement par toi. Valide-le depuis le panel admin pour le publier.</div>}
-        <nav className="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/blog">Blog</a> › <span>{p.title}</span></nav>
-        <h1>{p.title}</h1>
-        <p className="post-meta">{p.published_at ? fmtDate(p.published_at) : "Non publié"} · {readingTime(p.content_md)} min de lecture</p>
-        {p.description && <p className="post-lede">{p.description}</p>}
+        {p.status === "draft" && <div className="admin-warn">{_("Brouillon : visible uniquement par toi. Valide-le depuis le panel admin pour le publier.")}</div>}
+        <nav className="crumbs" aria-label={_("Fil d'Ariane")}><a href="/">{_("Accueil")}</a> › <a href="/blog">{_("Blog")}</a> › <span>{_(p.title)}</span></nav>
+        <h1>{_(p.title)}</h1>
+        <p className="post-meta">{p.published_at ? fmtDate(p.published_at, localeTag()) : _("Non publié")} · {readingTime(p.content_md)} {_("min de lecture")}</p>
+        {p.description && <p className="post-lede">{_(p.description)}</p>}
         {headings.length > 3 && (
-          <nav className="post-toc" aria-label="Sommaire">
-            <b>Sommaire</b>
+          <nav className="post-toc" aria-label={_("Sommaire")}>
+            <b>{_("Sommaire")}</b>
             <ol>{headings.filter((h) => h.level === 2).map((h) => <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
           </nav>
         )}
         <article className="post-body" dangerouslySetInnerHTML={{ __html: html }} />
 
         <aside className="post-cta">
-          <b>Trouve ton idée, chiffrée de A à Z</b>
-          <p>Plus de 90 idées de business avec budget, revenus projetés sur 24 mois, concurrents et plan de lancement.</p>
-          <a className="btn primary" href="/idees">Explorer les idées par thème</a>
+          <b>{_("Trouve ton idée, chiffrée de A à Z")}</b>
+          <p>{_("Plus de 90 idées de business avec budget, revenus projetés sur 24 mois, concurrents et plan de lancement.")}</p>
+          <a className="btn primary" href="/idees">{_("Explorer les idées par thème")}</a>
         </aside>
 
         {related.length > 0 && (
           <section className="coll-more">
-            <h2>À lire aussi</h2>
-            <div className="post-list">{related.map((r) => <a key={r.id} href={`/blog/${r.slug}`} className="card post-card"><h2 style={{ fontSize: 17 }}>{r.title}</h2></a>)}</div>
+            <h2>{_("À lire aussi")}</h2>
+            <div className="post-list">{related.map((r) => <a key={r.id} href={`/blog/${r.slug}`} className="card post-card"><h2 style={{ fontSize: 17 }}>{_(r.title)}</h2></a>)}</div>
           </section>
         )}
       </main>

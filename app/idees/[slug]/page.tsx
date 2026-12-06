@@ -1,3 +1,6 @@
+import LangSwitcher from "@/components/LangSwitcher";
+import { getLocale } from "@/lib/i18n";
+import { _ } from "@/lib/tr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COLLECTIONS, findCollection } from "@/lib/collections";
@@ -5,7 +8,7 @@ import { allIdeas, SITE, ldJson, breadcrumbLd, faqLd, ideaFacts } from "@/lib/se
 import IdeaRow from "@/components/IdeaRow";
 import { LegalFooter } from "@/components/LegalPage";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export function generateStaticParams() {
   return COLLECTIONS.map((c) => ({ slug: c.slug }));
@@ -47,32 +50,33 @@ export default async function CollectionPage({ params }: { params: { slug: strin
       {c.faq.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqLd(c.faq))} />}
 
       <header className="nav"><div className="wrap nav-in">
-        <a className="brand" href="/"><span className="mk">IF</span> IdeaForge</a>
-        <a className="btn" href="/idees">Idées par thème</a>
-        <a className="btn dark" href="/#pricing">Tarifs</a>
+        <a className="brand" href="/"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</a>
+        <a className="btn" href="/idees">{_("Idées par thème")}</a>
+        <LangSwitcher current={getLocale()} />
+        <a className="btn dark" href="/#pricing">{_("Tarifs")}</a>
       </div></header>
 
       <main className="wrap coll">
-        <nav className="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <a href="/idees">Idées par thème</a> › <span>{c.h1}</span></nav>
-        <h1>{c.h1}</h1>
-        <p className="coll-count">{ideas.length} fiches analysées et chiffrées</p>
-        {c.intro.map((p, i) => <p key={i} className="coll-intro">{p}</p>)}
+        <nav className="crumbs" aria-label={_("Fil d'Ariane")}><a href="/">{_("Accueil")}</a> › <a href="/idees">{_("Idées par thème")}</a> › <span>{_(c.h1)}</span></nav>
+        <h1>{_(c.h1)}</h1>
+        <p className="coll-count">{_("{n} fiches analysées et chiffrées", { n: ideas.length })}</p>
+        {c.intro.map((p, i) => <p key={i} className="coll-intro">{_(p)}</p>)}
 
-        <h2 className="coll-q">{c.question}</h2>
-        <p className="coll-intro">Les {ideas.length} pistes ci-dessous sont classées du revenu projeté le plus élevé au plus faible. Ouvre une fiche pour voir le budget détaillé, les concurrents et le plan de lancement.</p>
+        <h2 className="coll-q">{_(c.question)}</h2>
+        <p className="coll-intro">{_("Les {n} pistes ci-dessous sont classées du revenu projeté le plus élevé au plus faible. Ouvre une fiche pour voir le budget détaillé, les concurrents et le plan de lancement.", { n: ideas.length })}</p>
         <div className="irows">{ideas.map((it) => <IdeaRow key={it.id} it={it} showSector={false} />)}</div>
-        <p className="coll-note">* Revenu mensuel projeté à la fin de la première année, dans le scénario réaliste du dossier de chaque idée : une estimation, pas une promesse.</p>
+        <p className="coll-note">{_("* Revenu mensuel projeté à la fin de la première année, dans le scénario réaliste du dossier de chaque idée : une estimation, pas une promesse.")}</p>
 
         {c.faq.length > 0 && (
           <section className="coll-faq">
-            <h2>Questions fréquentes : {c.label.toLowerCase()}</h2>
-            {c.faq.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+            <h2>{_("Questions fréquentes :")} {_(c.label).toLowerCase()}</h2>
+            {c.faq.map((f) => <details key={f.q}><summary>{_(f.q)}</summary><p>{_(f.a)}</p></details>)}
           </section>
         )}
 
         <section className="coll-more">
-          <h2>Quels autres thèmes explorer ?</h2>
-          <div className="coll-chips">{others.map((o) => <a key={o.slug} href={`/idees/${o.slug}`}>{o.label}</a>)}</div>
+          <h2>{_("Quels autres thèmes explorer ?")}</h2>
+          <div className="coll-chips">{others.map((o) => <a key={o.slug} href={`/idees/${o.slug}`}>{_(o.label)}</a>)}</div>
         </section>
       </main>
       <LegalFooter />

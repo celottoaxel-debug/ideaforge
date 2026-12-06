@@ -4,14 +4,17 @@ export const LOCALES = ["fr", "en", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export function getLocale(): Locale {
+  // Les erreurs « rendu dynamique » de Next doivent remonter : sinon une page serait figée
+  // (mise en cache) dans la langue du premier visiteur.
+  const dyn = (e: unknown) => { const x = e as { digest?: string; message?: string }; if (x?.digest === "DYNAMIC_SERVER_USAGE" || /Dynamic server usage/i.test(x?.message ?? "")) throw e; };
   try {
     const c = cookies().get("locale")?.value as Locale | undefined;
     if (c && LOCALES.includes(c)) return c;
-  } catch {}
+  } catch (e) { dyn(e); }
   try {
     const al = headers().get("accept-language")?.slice(0, 2).toLowerCase();
     if (al === "en" || al === "es") return al;
-  } catch {}
+  } catch (e) { dyn(e); }
   return "fr";
 }
 
