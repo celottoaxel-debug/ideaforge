@@ -1,4 +1,4 @@
-import { _ } from "@/lib/tr";
+import { _, tm } from "@/lib/tr";
 import { locIdea, locIdeas } from "@/lib/tr-content";
 import { createClient } from "@/lib/supabase/server";
 import { getPlan, isMember } from "@/lib/plan";
@@ -30,7 +30,7 @@ const homeFaq = (lifetime: number) => [
 ];
 
 export const dynamic = "force-dynamic";
-export const metadata = { alternates: { canonical: "/" } };
+const metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const locale = getLocale();
@@ -330,3 +330,5 @@ function Trace({ d, nodes }: { d: string; nodes: [number, number][] }) {
     </svg>
   );
 }
+
+export const generateMetadata = () => tm(metadata);

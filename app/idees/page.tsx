@@ -1,13 +1,13 @@
 import LangSwitcher from "@/components/LangSwitcher";
 import { getLocale } from "@/lib/i18n";
-import { _ } from "@/lib/tr";
+import { _, tm } from "@/lib/tr";
 import type { Metadata } from "next";
 import { COLLECTIONS } from "@/lib/collections";
 import { allIdeas, SITE, ldJson, breadcrumbLd } from "@/lib/seo";
 import { LegalFooter } from "@/components/LegalPage";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Idées de business par thème : IA, SaaS, local",
   description: "Les fiches IdeaForge classées par thème : intelligence artificielle, micro-SaaS, SaaS B2B, petit budget, lancement rapide, local, Espagne, États-Unis.",
   alternates: { canonical: "/idees" },
@@ -48,3 +48,5 @@ export default async function IdeesIndex() {
     </>
   );
 }
+
+export const generateMetadata = () => tm(metadata);

@@ -1,4 +1,4 @@
-import { _, pack } from "@/lib/tr";
+import { _, pack, tm } from "@/lib/tr";
 import { IDEAS } from "@/lib/ideas";
 import { getLocale, dict } from "@/lib/i18n";
 import LangSwitcher from "@/components/LangSwitcher";
@@ -8,7 +8,7 @@ import { LegalFooter } from "@/components/LegalPage";
 import { SITE, ldJson, breadcrumbLd, webPageLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata = {
+const metadata = {
   title: "Valider son idée de business gratuitement",
   description: "Colle ton idée de business ou de SaaS : score sur 100, preuves de demande en direct, stack technique, prompt de création et plan sur 30 jours.",
   alternates: { canonical: "/validate" },
@@ -67,3 +67,5 @@ export default function ValidatePage() {
     </>
   );
 }
+
+export const generateMetadata = () => tm(metadata);

@@ -1,6 +1,6 @@
 import LangSwitcher from "@/components/LangSwitcher";
 import { getLocale } from "@/lib/i18n";
-import { _ } from "@/lib/tr";
+import { _, tm } from "@/lib/tr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { COLLECTIONS, findCollection } from "@/lib/collections";
@@ -17,12 +17,12 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const c = findCollection(params.slug);
   if (!c) return {};
-  return {
+  return tm({
     title: c.title,
     description: c.description,
     alternates: { canonical: `/idees/${c.slug}` },
     openGraph: { title: c.title, description: c.description, url: `/idees/${c.slug}`, type: "website" },
-  };
+  });
 }
 
 export default async function CollectionPage({ params }: { params: { slug: string } }) {

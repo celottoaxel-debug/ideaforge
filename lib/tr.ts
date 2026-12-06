@@ -120,3 +120,20 @@ export function pack(locale: Locale, list: readonly string[]): Record<string, st
 
 const LOCALE_TAG: Record<Locale, string> = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
 export const localeTag = (l: Locale = getLocale()) => LOCALE_TAG[l];
+
+/** Métadonnées (onglet du navigateur, partage) dans la langue du visiteur. Google, sans cookie, garde le français. */
+export async function tm<M extends object>(meta: M): Promise<M> {
+  const locale = getLocale();
+  if (locale === "fr") return meta;
+  await trReady(locale);
+  const t = (v: unknown): unknown => {
+    if (typeof v === "string") return translate(locale, v);
+    if (v && typeof v === "object" && !Array.isArray(v) && !(v instanceof URL)) {
+      const o: Record<string, unknown> = {};
+      for (const [k, x] of Object.entries(v)) o[k] = ["title", "description", "default", "absolute", "openGraph", "twitter"].includes(k) ? t(x) : x;
+      return o;
+    }
+    return v;
+  };
+  return t(meta) as M;
+}

@@ -1,10 +1,10 @@
-import { _ } from "@/lib/tr";
+import { _, tm } from "@/lib/tr";
 import { LegalPage, V } from "@/components/LegalPage";
 import { legal } from "@/lib/legal";
 import { PRICE_MONTHLY, PRICE_LIFETIME } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Conditions générales d’utilisation et de vente", description: "CGU et CGV d’IdeaForge : abonnement mensuel, accès à vie, garantie 14 jours satisfait ou remboursé, résiliation.", alternates: { canonical: "/cgv" } };
+const metadata = { title: "Conditions générales d’utilisation et de vente", description: "CGU et CGV d’IdeaForge : abonnement mensuel, accès à vie, garantie 14 jours satisfait ou remboursé, résiliation.", alternates: { canonical: "/cgv" } };
 
 export default function CGV() {
   const b = legal.brand;
@@ -67,3 +67,5 @@ export default function CGV() {
     </LegalPage>
   );
 }
+
+export const generateMetadata = () => tm(metadata);

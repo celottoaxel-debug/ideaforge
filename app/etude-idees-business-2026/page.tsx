@@ -1,4 +1,4 @@
-import { _, localeTag } from "@/lib/tr";
+import { _, localeTag, tm } from "@/lib/tr";
 import type { Metadata } from "next";
 import { allIdeas, ideaFacts, SITE, ldJson, breadcrumbLd, faqLd } from "@/lib/seo";
 import { scoreIdea } from "@/lib/score";
@@ -8,7 +8,7 @@ import type { Idea } from "@/lib/types";
 // Étude originale calculée sur tout le catalogue : des chiffres que Google, les IA et les journalistes peuvent citer.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: { absolute: "Étude 2026 : combien coûte et rapporte une idée de business" },
   description: "Étude IdeaForge sur plus de 140 idées de business chiffrées : budget de départ médian, revenus à 12 mois, délai de lancement, part de l'IA, secteurs. Données mises à jour.",
   alternates: { canonical: "/etude-idees-business-2026" },
@@ -117,3 +117,5 @@ export default async function Etude() {
     </>
   );
 }
+
+export const generateMetadata = () => tm(metadata);

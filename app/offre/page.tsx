@@ -1,4 +1,4 @@
-import { _ } from "@/lib/tr";
+import { _, tm } from "@/lib/tr";
 import { cookies } from "next/headers";
 import { readOffer, OFFER_COOKIE } from "@/lib/offer";
 import { PRICE_LIFETIME } from "@/lib/admin";
@@ -6,7 +6,7 @@ import CheckoutButton from "@/components/CheckoutButton";
 import OfferCountdown from "@/components/OfferCountdown";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Ton offre personnelle", robots: { index: false } };
+const metadata = { title: "Ton offre personnelle", robots: { index: false } };
 
 export default function OffrePage() {
   const raw = cookies().get(OFFER_COOKIE)?.value;
@@ -42,3 +42,5 @@ export default function OffrePage() {
     </main>
   );
 }
+
+export const generateMetadata = () => tm(metadata);

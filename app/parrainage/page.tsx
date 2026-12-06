@@ -1,4 +1,4 @@
-import { _, localeTag } from "@/lib/tr";
+import { _, localeTag, tm } from "@/lib/tr";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { ensureRefCode, maskEmail, TIERS } from "@/lib/referral";
@@ -7,7 +7,7 @@ import ShareLink from "@/components/ShareLink";
 import { LegalFooter } from "@/components/LegalPage";
 
 export const dynamic = "force-dynamic";
-export const metadata = {
+const metadata = {
   title: "Parrainage : gagne l'accès à vie",
   description: "Partage ton lien IdeaForge : tes amis ont -20 % sur leur accès, et tu gagnes 1 mois offert, puis l'accès à vie, puis ton SaaS codé en priorité.",
   alternates: { canonical: "/parrainage" },
@@ -150,3 +150,5 @@ export default async function Parrainage() {
     </>
   );
 }
+
+export const generateMetadata = () => tm(metadata);

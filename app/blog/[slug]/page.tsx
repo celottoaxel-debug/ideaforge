@@ -1,4 +1,4 @@
-import { _, localeTag } from "@/lib/tr";
+import { _, localeTag, tm } from "@/lib/tr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -16,12 +16,12 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   // Titre complet sans « · IdeaForge » plutôt qu'un titre coupé par « … »
   const title = (p.title + " · IdeaForge").length <= 60 ? `${p.title} · IdeaForge` : p.title.length <= 68 ? p.title : fitTitle(p.title.split(" : ")[0], p.title);
   const description = p.description ? clip(p.description) : undefined;
-  return {
+  return tm({
     title: { absolute: title },
     description,
     alternates: { canonical: `/blog/${p.slug}` },
     openGraph: { type: "article", title, description, url: `/blog/${p.slug}`, publishedTime: p.published_at ?? undefined, modifiedTime: p.updated_at },
-  };
+  });
 }
 
 export default async function PostPage({ params }: { params: { slug: string } }) {

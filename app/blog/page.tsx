@@ -1,4 +1,4 @@
-import { _, localeTag } from "@/lib/tr";
+import { _, localeTag, tm } from "@/lib/tr";
 import type { Metadata } from "next";
 import { listPublished, fmtDate } from "@/lib/blog/posts";
 import { readingTime } from "@/lib/blog/markdown";
@@ -6,7 +6,7 @@ import { SITE, ldJson, breadcrumbLd } from "@/lib/seo";
 import { LegalFooter } from "@/components/LegalPage";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
+const metadata: Metadata = {
   title: "Blog : trouver et lancer une idée de business",
   description: "Guides pratiques pour entrepreneurs : trouver une idée rentable, la valider, construire un MVP avec l'IA, fixer ses prix et trouver ses premiers clients.",
   alternates: { canonical: "/blog", types: { "application/rss+xml": "/blog/rss.xml" } },
@@ -48,3 +48,5 @@ export default async function BlogIndex() {
     </>
   );
 }
+
+export const generateMetadata = () => tm(metadata);

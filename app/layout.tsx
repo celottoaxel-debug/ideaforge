@@ -7,7 +7,7 @@ import { getLocale } from "@/lib/i18n";
 import Tracker from "@/components/Tracker";
 import AdventCalendar from "@/components/AdventCalendar";
 import { I18nProvider } from "@/components/I18n";
-import { trReady, pack } from "@/lib/tr";
+import { trReady, pack, tm } from "@/lib/tr";
 import { clientStrings } from "@/lib/i18n-strings";
 import "./globals.css";
 
@@ -15,7 +15,7 @@ export const viewport: Viewport = { themeColor: "#f2f3ef", colorScheme: "light" 
 
 const site = process.env.NEXT_PUBLIC_SITE_URL || "https://ideaforges.io";
 
-export const metadata: Metadata = {
+const metadata: Metadata = {
   metadataBase: new URL(site),
   title: {
     default: "IdeaForge : 100+ idées de business chiffrées",
@@ -54,3 +54,5 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     </html>
   );
 }
+
+export const generateMetadata = () => tm(metadata);

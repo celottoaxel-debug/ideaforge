@@ -1,10 +1,10 @@
-import { _ } from "@/lib/tr";
+import { _, tm } from "@/lib/tr";
 import { createClient } from "@/lib/supabase/server";
 import { getPlan } from "@/lib/plan";
 import { LegalFooter } from "@/components/LegalPage";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Mon compte", robots: { index: false, follow: false } };
+const metadata = { title: "Mon compte", robots: { index: false, follow: false } };
 
 const PLAN_LABEL: Record<string, string> = { lifetime: "Accès à vie", monthly: "Abonnement mensuel (39 €/mois)", free: "Compte gratuit", bonus: "Mois membre offert (parrainage)" };
 
@@ -53,3 +53,5 @@ export default async function Compte({ searchParams }: { searchParams: { billing
     </>
   );
 }
+
+export const generateMetadata = () => tm(metadata);
