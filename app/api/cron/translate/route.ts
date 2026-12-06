@@ -50,14 +50,15 @@ export async function GET(request: Request) {
   };
 
   while (Date.now() - started < 200_000) {
-    const { data } = await db.from("translations").select("hash, locale, src, tries").is("text", null).lt("tries", 3).order("created_at").limit(500);
-    const rows = (data ?? []) as Row[];
+    // Chaque langue a sa propre file : l'une n'attend jamais la fin de l'autre.
+    const per = await Promise.all((["en", "es"] as const).map((l) => db.from("translations").select("hash, locale, src, tries").eq("locale", l).is("text", null).lt("tries", 3).order("created_at").limit(250)));
+    const rows = per.flatMap((r) => (r.data ?? []) as Row[]);
     if (!rows.length) break;
-    // Jusqu'à 4 lots en parallèle ; un lot = une langue, ~7 000 caractères max ou un seul long texte.
+    // Jusqu'à 6 lots en parallèle ; un lot = une langue, ~7 000 caractères max ou un seul long texte.
     const jobs: Promise<void>[] = [];
     const used = new Set<string>();
     for (const loc of ["en", "es"] as const) {
-      for (let k = 0; k < 2; k++) {
+      for (let k = 0; k < 3; k++) {
         const batch: Row[] = [];
         let size = 0;
         for (const r of rows) {

@@ -241,7 +241,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
         {!member && <ExitOffer locale={locale} />}
         <section className="coll-faq">
           <h2>{_("Questions fréquentes sur")} {shortName(L.title)}</h2>
-          {faq.map((f) => <details key={f.q}><summary>{_(f.q)}</summary><p>{_(f.a)}</p></details>)}
+          {faq.map((f) => <details key={f.q}><summary>{_(f.q).replace(it!.title, L.title)}</summary><p>{_(f.a).replace(it!.title, L.title)}</p></details>)}
         </section>
 
         {similar.length > 0 && (
