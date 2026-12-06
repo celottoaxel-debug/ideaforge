@@ -94,7 +94,7 @@ export default async function Etude() {
         <h2 className="coll-q">{_("Les 10 idées les mieux notées")}</h2>
         <div className="tablewrap"><table>
           <thead><tr><th>{_("Idée")}</th><th>{_("Secteur")}</th><th>{_("Budget")}</th><th>{_("Revenus")}</th><th>{_("Score")}</th></tr></thead>
-          <tbody>{top.map((x) => <tr key={x.it.id}><td><a href={`/idea/${x.it.id}`}>{_(x.it.title)}</a></td><td>{_(x.it.sector)}</td><td>{_(x.it.budget || x.f.budget)}</td><td>{x.it.revenue || x.f.mrr12Txt}</td><td>{x.s}/100</td></tr>)}</tbody>
+          <tbody>{top.map((x) => <tr key={x.it.id}><td><a href={`/idea/${x.it.id}`}>{_(x.it.title)}</a></td><td>{_(x.it.sector)}</td><td>{_(x.it.budget || x.f.budget)}</td><td>{_(x.it.revenue || x.f.mrr12Txt)}</td><td>{x.s}/100</td></tr>)}</tbody>
         </table></div>
 
         <h2 className="coll-q">{_("Ce qu'il faut retenir")}</h2>

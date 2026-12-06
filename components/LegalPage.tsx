@@ -39,7 +39,7 @@ export function LegalPage({ title, updated, current, children }: { title: string
 
 // Valeur de la configuration légale : surlignée si elle reste à compléter.
 export function V({ children }: { children: string }) {
-  return isPlaceholder(children) ? <mark className="legal-todo">{children}</mark> : <>{children}</>;
+  return isPlaceholder(children) ? <mark className="legal-todo">{children}</mark> : <>{_(children)}</>;
 }
 
 export function LegalFooter() {

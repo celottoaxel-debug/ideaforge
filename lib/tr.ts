@@ -94,7 +94,8 @@ function fill(s: string, vars?: Vars) {
 /** Traduit un texte français dans une langue donnée (repli : le français). */
 export function translate(locale: Locale, s: string | null | undefined, vars?: Vars): string {
   if (s == null) return "";
-  if (locale === "fr" || !HAS_LETTERS.test(s)) return fill(s, vars);
+  if (locale === "fr") return fill(s, vars);
+  if (!HAS_LETTERS.test(s)) return fill(locale === "en" ? s.replace(/ à /g, " to ") : s.replace(/ à /g, " a "), vars);
   const core = s.trim();
   if (!core) return s;
   const lead = s.slice(0, s.indexOf(core[0]));

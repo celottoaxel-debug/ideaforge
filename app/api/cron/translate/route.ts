@@ -8,6 +8,9 @@ export const maxDuration = 300;
 // Toutes les 5 minutes : traduit en anglais et en espagnol les textes du site notés « à traduire »
 // par lib/tr.ts. Lots de textes courts, ou un texte long à la fois.
 const LANG = { en: "English (UK spelling not required, natural international English)", es: "Spanish (Spain)" } as const;
+// Texte manifestement resté en français (le modèle l'a parfois renvoyé tel quel).
+const FR_WORDS = /\b(le|la|les|des|du|une|et|pour|avec|dans|sur|ton|tes|tu|est|sont|aux|qui|que)\b/gi;
+const stillFrench = (src: string, out: string) => out === src && (/[éèêàçùâîôûœ]/i.test(src) || (src.match(FR_WORDS) || []).length >= 2);
 type Row = { hash: string; locale: "en" | "es"; src: string; tries: number };
 
 const prompt = (locale: Row["locale"], list: string[]) => `You translate the French website IdeaForge (a catalogue of costed business ideas, for would-be entrepreneurs) into ${LANG[locale]}.
@@ -38,6 +41,7 @@ export async function GET(request: Request) {
       await Promise.all(batch.map((r, i) => {
         const t = typeof out[i] === "string" ? (out[i] as string).trim() : "";
         if (!t) return null;
+        if (stillFrench(r.src, t)) { failed++; return db.from("translations").update({ tries: r.tries + 1 }).eq("hash", r.hash).eq("locale", loc); }
         done++;
         return db.from("translations").update({ text: t, translated_at: now }).eq("hash", r.hash).eq("locale", loc);
       }));
