@@ -35,7 +35,9 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   const concept = (it.title.split(/\s[–—]\s/)[1] || it.title).replace(/^l['’]/i, "").replace(/^./, (c) => c.toUpperCase());
   const short = concept.split(/,|\s(?:à partir|depuis|grâce|avec|via|en moins)\b/)[0].trim();
   const title = fitTitle(`${concept} : idée de business chiffrée`, `${short} : idée de business chiffrée`, `${short} : idée de business`, `Idée de business : ${short}`, short, `${name} : budget, revenus et plan`, name);
-  const description = clip(`Idée de business : ${short.charAt(0).toLowerCase() + short.slice(1)}. Budget ${f.budget}, ~${f.mrr12Txt} par mois à 12 mois${it.delai ? `, lancement en ${it.delai.split(" pour")[0]}` : ""}. Marché, concurrents et plan de lancement.`);
+  const delai = it.delai ? it.delai.split(" pour")[0].replace(/\.+$/, "") : "";
+  const lead = `Idée de business : ${short.charAt(0).toLowerCase() + short.slice(1)}. Budget ${f.budget}, ~${f.mrr12Txt}/mois à 12 mois${delai ? `, lancement en ${delai}` : ""}.`;
+  const description = [`${lead} Concurrents et plan de lancement inclus.`, `${lead} Plan de lancement inclus.`, lead].find((d) => d.length <= 155) ?? clip(lead);
   return {
     title: { absolute: title },
     description,
