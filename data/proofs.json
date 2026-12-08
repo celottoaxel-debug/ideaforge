@@ -1,0 +1,1516 @@
+{
+ "t-affil": {
+  "earners": [
+   {
+    "name": "Refgrow",
+    "slug": "refgrow",
+    "url": "https://trustmrr.com/startup/refgrow",
+    "amount": 2506,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/SaaS",
+    "title": "Affiliate program for a Saas: yes or no?",
+    "quote": "Im not sure if i want an affiliate program or not. Does anyone here have any experience with any specific platform?",
+    "url": "https://www.reddit.com/r/SaaS/comments/1q4sg4d/affiliate_program_for_a_saas_yes_or_no/",
+    "score": 1,
+    "comments": 20,
+    "year": 2026
+   }
+  ]
+ },
+ "us-linkbio": {
+  "earners": [
+   {
+    "name": "Liinks",
+    "slug": "liinks",
+    "url": "https://trustmrr.com/startup/liinks",
+    "amount": 32210,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Stan",
+    "slug": "stan",
+    "url": "https://trustmrr.com/startup/stan",
+    "amount": 3569654,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/socialmedia",
+    "title": "The Linktree price is going up. Alternatives?",
+    "quote": "It’s going up by quite a bit and i don’t think the product is worth it anymore.",
+    "url": "https://www.reddit.com/r/socialmedia/comments/1rcwus7/the_linktree_price_is_going_up_alternatives/",
+    "score": 11,
+    "comments": 78,
+    "year": 2026
+   }
+  ]
+ },
+ "x-vertical": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/legaltech",
+    "title": "Getting pitched AI for contract review. How do I stress-test this thing so I don't get sued?",
+    "quote": "My legal bills are insane, so I'm actually considering these AI agents for basic NDAs/contracts.",
+    "url": "https://www.reddit.com/r/legaltech/comments/1qop0f3/getting_pitched_ai_for_contract_review_how_do_i/",
+    "score": 9,
+    "comments": 56,
+    "year": 2026
+   }
+  ]
+ },
+ "t-backlink": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/linkbuilding",
+    "title": "I lost over 200 backlinks in 3 months before I fixed my monitoring process. Here's what actually works.",
+    "quote": "We didn't catch any of it because we were checking spreadsheets once a month like idiots.",
+    "url": "https://www.reddit.com/r/linkbuilding/comments/1sgfu18/i_lost_over_200_backlinks_in_3_months_before_i/",
+    "score": 1,
+    "comments": 18,
+    "year": 2026
+   }
+  ]
+ },
+ "us-screenshot": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/automation",
+    "title": "Tips to automate taking screenshots of website homepage",
+    "quote": "I’d love it if I dont have to manually take 20 screenshots each time I write content.",
+    "url": "https://www.reddit.com/r/automation/comments/1qiufpt/tips_to_automate_taking_screenshots_of_website/",
+    "score": 11,
+    "comments": 32,
+    "year": 2026
+   }
+  ]
+ },
+ "us-warmup": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/EmailOutreach",
+    "title": "My cold emails are landing in spam no matter what I try what am I doing wrong?",
+    "quote": "warmed it up for 3 weeks manually. Still getting like 40% of my emails going to spam.",
+    "url": "https://www.reddit.com/r/EmailOutreach/comments/1ucihk3/my_cold_emails_are_landing_in_spam_no_matter_what/",
+    "score": 3,
+    "comments": 17,
+    "year": 2026
+   }
+  ]
+ },
+ "vc-crm": {
+  "earners": [
+   {
+    "name": "Calendesk",
+    "slug": "calendesk",
+    "url": "https://trustmrr.com/startup/calendesk",
+    "amount": 21379,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/MassageTherapists",
+    "title": "Help! Looking for best management software",
+    "quote": "I've been doing paper intakes, client notes, and managing my own booking calendar.",
+    "url": "https://www.reddit.com/r/MassageTherapists/comments/1cc2r0e/help_looking_for_best_management_software/",
+    "score": 7,
+    "comments": 35,
+    "year": 2024
+   }
+  ]
+ },
+ "x-compliance": {
+  "earners": [
+   {
+    "name": "Comp AI",
+    "slug": "comp-ai",
+    "url": "https://trustmrr.com/startup/comp-ai",
+    "amount": 22496,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/soc2",
+    "title": "What is actual cost Of soc2?",
+    "quote": "we are losing deals without having this so need to figure out asap.",
+    "url": "https://www.reddit.com/r/soc2/comments/1uvsku1/what_is_actual_cost_of_soc2/",
+    "score": 4,
+    "comments": 50,
+    "year": 2026
+   }
+  ]
+ },
+ "vc-seo": {
+  "earners": [
+   {
+    "name": "SEO STACK",
+    "slug": "seo-stack",
+    "url": "https://trustmrr.com/startup/seo-stack",
+    "amount": 22757,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "LocalRank.so",
+    "slug": "localrank-so",
+    "url": "https://trustmrr.com/startup/localrank-so",
+    "amount": 15518,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/smallbusiness",
+    "title": "anyone actually do google SEO themselves for their small biz?",
+    "quote": "a couple agencies are quoting me like $2000/month for SEO plus video ads and idk if that's legit or just burning money.",
+    "url": "https://www.reddit.com/r/smallbusiness/comments/1ycw7k9/anyone_actually_do_google_seo_themselves_for/",
+    "score": 35,
+    "comments": 119,
+    "year": 2026
+   }
+  ]
+ },
+ "us-changelog": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/ProductManagement",
+    "title": "Any Tips for Getting New Users to Actually NOTICE New Features?",
+    "quote": "I thought announcing a feature in the changelog or adding it to our newsletter would be enough… but for most new users",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/1pcyca4/any_tips_for_getting_new_users_to_actually_notice/",
+    "score": 16,
+    "comments": 50,
+    "year": 2025
+   }
+  ]
+ },
+ "us-habit": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/Habits",
+    "title": "What tools do you use to stay consistent with your habits and track your progress?",
+    "quote": "I've been trying to find a good tool or app that makes building habits and sticking to daily routines easier.",
+    "url": "https://www.reddit.com/r/Habits/comments/1ye2ymz/what_tools_do_you_use_to_stay_consistent_with/",
+    "score": 36,
+    "comments": 27,
+    "year": 2026
+   }
+  ]
+ },
+ "vc-relance": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/smallbusiness",
+    "title": "Client owes me $3k and is 45 days late. How much time do you guys waste chasing unpaid invoices?",
+    "quote": "It feels like i'm spending my entire friday afternoon just sending follow-up emails and texts instead of working.",
+    "url": "https://www.reddit.com/r/smallbusiness/comments/1t4hryr/client_owes_me_3k_and_is_45_days_late_how_much/",
+    "score": 77,
+    "comments": 149,
+    "year": 2026
+   }
+  ]
+ },
+ "vc-chatbot": {
+  "earners": [
+   {
+    "name": "Chat Data",
+    "slug": "chat-data-llc",
+    "url": "https://trustmrr.com/startup/chat-data-llc",
+    "amount": 18078,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Chatwith",
+    "slug": "chatwith",
+    "url": "https://trustmrr.com/startup/chatwith",
+    "amount": 3754,
+    "period": "mrr",
+    "provider": "Paddle",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "OpenAssistantGPT",
+    "slug": "openassistantgpt",
+    "url": "https://trustmrr.com/startup/openassistantgpt",
+    "amount": 1693,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/smallbusiness",
+    "title": "How do you handle answering the same customer questions over and over without losing time?",
+    "quote": "Customers are asking things that are already on the website.",
+    "url": "https://www.reddit.com/r/smallbusiness/comments/1r4hcr2/how_do_you_handle_answering_the_same_customer/",
+    "score": 10,
+    "comments": 48,
+    "year": 2026
+   }
+  ]
+ },
+ "t-onepage": {
+  "earners": [
+   {
+    "name": "SiteJourney",
+    "slug": "sitejourney",
+    "url": "https://trustmrr.com/startup/sitejourney",
+    "amount": 8487,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Landy AI",
+    "slug": "landy",
+    "url": "https://trustmrr.com/startup/landy",
+    "amount": 7459,
+    "period": "mrr",
+    "provider": "Polar",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/webdesign",
+    "title": "Best, cheapest way to host a one page site that is literally a homepage and a downloadable pdf?",
+    "quote": "I don't know if I need all the features that Squarespace and Wix offers to justify the annual hosting costs.",
+    "url": "https://www.reddit.com/r/webdesign/comments/1q3sazq/best_cheapest_way_to_host_a_one_page_site_that_is/",
+    "score": 5,
+    "comments": 33,
+    "year": 2026
+   }
+  ]
+ },
+ "t-social": {
+  "earners": [
+   {
+    "name": "Postiz",
+    "slug": "postiz",
+    "url": "https://trustmrr.com/startup/postiz",
+    "amount": 525830,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Podawaa",
+    "slug": "podawaa",
+    "url": "https://trustmrr.com/startup/podawaa",
+    "amount": 58711,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "POST BRIDGE",
+    "slug": "post-bridge",
+    "url": "https://trustmrr.com/startup/post-bridge",
+    "amount": 50923,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/socialmedia",
+    "title": "How do you keep up a consistent LinkedIn posting schedule without burning out?",
+    "quote": "it is so incredibly hard to keep up with consistency especially since I don't get time during the week.",
+    "url": "https://www.reddit.com/r/socialmedia/comments/1mmzko0/how_do_you_keep_up_a_consistent_linkedin_posting/",
+    "score": 14,
+    "comments": 35,
+    "year": 2025
+   }
+  ]
+ },
+ "us-feedback": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/ProductManagement",
+    "title": "How do you track feature requests without going insane?",
+    "quote": "We’re getting the same request worded 5 different ways.",
+    "url": "https://www.reddit.com/r/ProductManagement/comments/1lbv750/how_do_you_track_feature_requests_without_going/",
+    "score": 32,
+    "comments": 55,
+    "year": 2025
+   }
+  ]
+ },
+ "t-photoai": {
+  "earners": [
+   {
+    "name": "AI SuitUp",
+    "slug": "ai-suitup",
+    "url": "https://trustmrr.com/startup/ai-suitup",
+    "amount": 818,
+    "period": "30d",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/aipicturegenerator",
+    "title": "anyone tried ai headshots for linkedin?",
+    "quote": "i was thinking about just booking a normal photographer but it’s expensive, and these ai tools look way cheaper.",
+    "url": "https://www.reddit.com/r/aipicturegenerator/comments/1naql9o/anyone_tried_ai_headshots_for_linkedin/",
+    "score": 12,
+    "comments": 42,
+    "year": 2025
+   }
+  ]
+ },
+ "t-forms": {
+  "earners": [
+   {
+    "name": "Web3Forms",
+    "slug": "web3forms",
+    "url": "https://trustmrr.com/startup/web3forms",
+    "amount": 44757,
+    "period": "mrr",
+    "provider": "Paddle",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Formflow",
+    "slug": "formflow",
+    "url": "https://trustmrr.com/startup/formflow",
+    "amount": 4794,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/Entrepreneur",
+    "title": "Typeform Alternative",
+    "quote": "Typeform looks like the industry standard but at $60 a month plus the devices and phone plans i'm trying to keep costs down.",
+    "url": "https://www.reddit.com/r/Entrepreneur/comments/vyf9yd/typeform_alternative/",
+    "score": 32,
+    "comments": 211,
+    "year": 2022
+   }
+  ]
+ },
+ "t-imgapi": {
+  "earners": [
+   {
+    "name": "Image-Charts",
+    "slug": "image-charts",
+    "url": "https://trustmrr.com/startup/image-charts",
+    "amount": 6041,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Pika.style",
+    "slug": "pika-style",
+    "url": "https://trustmrr.com/startup/pika-style",
+    "amount": 418,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/automation",
+    "title": "Has anyone figured out a way to generate social media graphics in bulk with n8n?",
+    "quote": "I’ve got 30 posts planned in a spreadsheet. Captions and topics are done and I need a graphic or carousel for each one",
+    "url": "https://www.reddit.com/r/automation/comments/1xpcoed/has_anyone_figured_out_a_way_to_generate_social/",
+    "score": 14,
+    "comments": 24,
+    "year": 2026
+   }
+  ]
+ },
+ "vc-avis": {
+  "earners": [
+   {
+    "name": "MyFrank",
+    "slug": "myfrank",
+    "url": "https://trustmrr.com/startup/myfrank",
+    "amount": 10908,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/SEO",
+    "title": "How to remove fake 1 star Google reviews? Has anyone actually had success?",
+    "quote": "Over the past two weeks we've been getting random 1 star Google reviews from people we've never dealt with.",
+    "url": "https://www.reddit.com/r/SEO/comments/1x3cxek/how_to_remove_fake_1_star_google_reviews_has/",
+    "score": 69,
+    "comments": 300,
+    "year": 2026
+   }
+  ]
+ },
+ "x-medscribe": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/nursing",
+    "title": "How much time do you spend on documenting during a shift?",
+    "quote": "I always was taught accurate and thorough documentation was crucial for care of the patient but i feel like it just consumes so much time.",
+    "url": "https://www.reddit.com/r/nursing/comments/1dz2wvn/how_much_time_do_you_spend_on_documenting_during/",
+    "score": 91,
+    "comments": 200,
+    "year": 2024
+   }
+  ]
+ },
+ "x-support": {
+  "earners": [
+   {
+    "name": "Chat Data",
+    "slug": "chat-data-llc",
+    "url": "https://trustmrr.com/startup/chat-data-llc",
+    "amount": 18078,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Chatwith",
+    "slug": "chatwith",
+    "url": "https://trustmrr.com/startup/chatwith",
+    "amount": 3754,
+    "period": "mrr",
+    "provider": "Paddle",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": []
+ },
+ "x-appbuilder": {
+  "earners": [
+   {
+    "name": "RapidNative",
+    "slug": "shaper-studio-inc",
+    "url": "https://trustmrr.com/startup/shaper-studio-inc",
+    "amount": 5079,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "SiteJourney",
+    "slug": "sitejourney",
+    "url": "https://trustmrr.com/startup/sitejourney",
+    "amount": 8487,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Chatium",
+    "slug": "chatium",
+    "url": "https://trustmrr.com/startup/chatium",
+    "amount": 1872,
+    "period": "30d",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/startups",
+    "title": "Frustration Level 3000: Trying to Build an App as a Non-Technical Guy. I will not promote.",
+    "quote": "Oh man, was it frustrating, it was almost impossible to tell them exaclty what I need.",
+    "url": "https://www.reddit.com/r/startups/comments/1i7fimp/frustration_level_3000_trying_to_build_an_app_as/",
+    "score": 30,
+    "comments": 73,
+    "year": 2025
+   }
+  ]
+ },
+ "vc-fiches": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/ecommerce",
+    "title": "Do shopify product descriptions actually affect conversions or just look better?",
+    "quote": "writing product descriptions is the one thing I keep procrastinating.",
+    "url": "https://www.reddit.com/r/ecommerce/comments/1orwe9x/do_shopify_product_descriptions_actually_affect/",
+    "score": 4,
+    "comments": 23,
+    "year": 2025
+   }
+  ]
+ },
+ "vc-portail": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/agency",
+    "title": "What's the best way to share files with clients?",
+    "quote": "we frequently run into issues with clients not having Gmail accounts or Gmail connected work emails and having them set that up is annoying",
+    "url": "https://www.reddit.com/r/agency/comments/1ohpnsv/whats_the_best_way_to_share_files_with_clients/",
+    "score": 24,
+    "comments": 67,
+    "year": 2025
+   }
+  ]
+ },
+ "t-chatbotnc": {
+  "earners": [
+   {
+    "name": "Chatwith",
+    "slug": "chatwith",
+    "url": "https://trustmrr.com/startup/chatwith",
+    "amount": 3754,
+    "period": "mrr",
+    "provider": "Paddle",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "OpenAssistantGPT",
+    "slug": "openassistantgpt",
+    "url": "https://trustmrr.com/startup/openassistantgpt",
+    "amount": 1693,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/Chatbots",
+    "title": "Best no-code chatbot builder in 2026?  (Non technical founder)",
+    "quote": "customer messages have become the thing that eats my entire day.",
+    "url": "https://www.reddit.com/r/Chatbots/comments/1toz3os/best_nocode_chatbot_builder_in_2026_non_technical/",
+    "score": 17,
+    "comments": 44,
+    "year": 2026
+   }
+  ]
+ },
+ "t-hr": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/humanresources",
+    "title": "HR tools are SO expensive [N/A]",
+    "quote": "I am SO overwhelmed and need support from a tool.",
+    "url": "https://www.reddit.com/r/humanresources/comments/1fw2jep/hr_tools_are_so_expensive_na/",
+    "score": 36,
+    "comments": 93,
+    "year": 2024
+   }
+  ]
+ },
+ "t-interactif": {
+  "earners": [
+   {
+    "name": "MagicSlides",
+    "slug": "magicslides-app",
+    "url": "https://trustmrr.com/startup/magicslides-app",
+    "amount": 9030,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/WIX",
+    "title": "Quiz to qualify leads",
+    "quote": "What’s the best quiz builder you’ve seen for Wix?",
+    "url": "https://www.reddit.com/r/WIX/comments/1sajldh/quiz_to_qualify_leads/",
+    "score": 4,
+    "comments": 18,
+    "year": 2026
+   }
+  ]
+ },
+ "x-crosspost": {
+  "earners": [
+   {
+    "name": "Postiz",
+    "slug": "postiz",
+    "url": "https://trustmrr.com/startup/postiz",
+    "amount": 525830,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "POST BRIDGE",
+    "slug": "post-bridge",
+    "url": "https://trustmrr.com/startup/post-bridge",
+    "amount": 50923,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/AppBusiness",
+    "title": "Hey, does anyone know a platform where I can post content to all social networks at the same time?",
+    "quote": "it’s becoming super time-consuming to upload every video manually to each social media platform one by one.",
+    "url": "https://www.reddit.com/r/AppBusiness/comments/1pk8j0f/hey_does_anyone_know_a_platform_where_i_can_post/",
+    "score": 6,
+    "comments": 51,
+    "year": 2025
+   }
+  ]
+ },
+ "t-meeting": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/productivity",
+    "title": "Any tips for taking better notes during calls?",
+    "quote": "I spend a pretty big part of my day on calls with clients, and I keep forgetting details between calls.",
+    "url": "https://www.reddit.com/r/productivity/comments/1xfcru5/any_tips_for_taking_better_notes_during_calls/",
+    "score": 64,
+    "comments": 67,
+    "year": 2026
+   }
+  ]
+ },
+ "vc-planning": {
+  "earners": [
+   {
+    "name": "ConvertLabs",
+    "slug": "convertlabs",
+    "url": "https://trustmrr.com/startup/convertlabs",
+    "amount": 27353,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Calendesk",
+    "slug": "calendesk",
+    "url": "https://trustmrr.com/startup/calendesk",
+    "amount": 21379,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/smallbusiness",
+    "title": "Best salon software for booking, scheduling, POS, and client management?",
+    "quote": "It technically works, but the tools don’t talk to each other and it’s becoming a headache.",
+    "url": "https://www.reddit.com/r/smallbusiness/comments/1k6clsc/best_salon_software_for_booking_scheduling_pos/",
+    "score": 37,
+    "comments": 229,
+    "year": 2025
+   }
+  ]
+ },
+ "t-jobboard": {
+  "earners": [
+   {
+    "name": "RareRoles",
+    "slug": "rareroles",
+    "url": "https://trustmrr.com/startup/rareroles",
+    "amount": 2523,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Christian Tech Jobs",
+    "slug": "christian-tech-jobs",
+    "url": "https://trustmrr.com/startup/christian-tech-jobs",
+    "amount": 2395,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/jobhunting",
+    "title": "Niche Job Boards?",
+    "quote": "Does anyone know of niche job board sites that can help with finding small companies?",
+    "url": "https://www.reddit.com/r/jobhunting/comments/1kqehzj/niche_job_boards/",
+    "score": 14,
+    "comments": 28,
+    "year": 2025
+   }
+  ]
+ },
+ "x-voice": {
+  "earners": [
+   {
+    "name": "QuickVOC",
+    "slug": "quickvoc",
+    "url": "https://trustmrr.com/startup/quickvoc",
+    "amount": 1065,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Reframe",
+    "slug": "reframe-cx-inc",
+    "url": "https://trustmrr.com/startup/reframe-cx-inc",
+    "amount": 659,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/smallbusiness",
+    "title": "How many calls do you actually miss in a week, and do you know the number?",
+    "quote": "Almost all of it landed in the middle of the day, which is exactly when I'm heads down and least able to pick up.",
+    "url": "https://www.reddit.com/r/smallbusiness/comments/1wt98p8/how_many_calls_do_you_actually_miss_in_a_week_and/",
+    "score": 0,
+    "comments": 34,
+    "year": 2026
+   }
+  ]
+ },
+ "t-analytics": {
+  "earners": [
+   {
+    "name": "Simple Analytics",
+    "slug": "simple-analytics",
+    "url": "https://trustmrr.com/startup/simple-analytics",
+    "amount": 36711,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Rybbit",
+    "slug": "rybbit-analytics",
+    "url": "https://trustmrr.com/startup/rybbit-analytics",
+    "amount": 9889,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": []
+ },
+ "vc-linkedin": {
+  "earners": [
+   {
+    "name": "Supergrow",
+    "slug": "supergrow",
+    "url": "https://trustmrr.com/startup/supergrow",
+    "amount": 79479,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Podawaa",
+    "slug": "podawaa",
+    "url": "https://trustmrr.com/startup/podawaa",
+    "amount": 58711,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/personalbranding",
+    "title": "What is the best AI LinkedIn post writer? Need it asap cause writing takes too long..",
+    "quote": "I have an engaged community on LinkedIn but writing posts takes me too long.",
+    "url": "https://www.reddit.com/r/personalbranding/comments/1od85p6/what_is_the_best_ai_linkedin_post_writer_need_it/",
+    "score": 33,
+    "comments": 75,
+    "year": 2025
+   }
+  ]
+ },
+ "vc-cgv": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/webdev",
+    "title": "How does one go about drafting a privacy policy and terms and conditions?",
+    "quote": "Our app is pretty much ready to launch on all platforms and this is the main blocker to that.",
+    "url": "https://www.reddit.com/r/webdev/comments/1pwh65l/how_does_one_go_about_drafting_a_privacy_policy/",
+    "score": 12,
+    "comments": 28,
+    "year": 2025
+   }
+  ]
+ },
+ "t-notes": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/ObsidianMD",
+    "title": "I've been using Obsidian but still haven't figured out a good way to take and organise notes. Would love to see how you guys actually do it.",
+    "quote": "I still haven't figured out a note-taking workflow that really sticks.",
+    "url": "https://www.reddit.com/r/ObsidianMD/comments/1ycda6s/ive_been_using_obsidian_but_still_havent_figured/",
+    "score": 133,
+    "comments": 62,
+    "year": 2026
+   }
+  ]
+ },
+ "x-datatransform": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/dataengineering",
+    "title": "How to deal with messy Excel/CSV imports from vendors or customers?",
+    "quote": "Every time, we end up writing one-off scripts or manual cleanup logic just to get the data into a usable shape.",
+    "url": "https://www.reddit.com/r/dataengineering/comments/1pojhd1/how_to_deal_with_messy_excelcsv_imports_from/",
+    "score": 54,
+    "comments": 65,
+    "year": 2025
+   }
+  ]
+ },
+ "us-resume": {
+  "earners": [
+   {
+    "name": "SPRINTJOB",
+    "slug": "sprintjob",
+    "url": "https://trustmrr.com/startup/sprintjob",
+    "amount": 1074,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "ResuMax AI",
+    "slug": "resumax-ai",
+    "url": "https://trustmrr.com/startup/resumax-ai",
+    "amount": 835,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/jobsearchhacks",
+    "title": "Stop guessing why your resume is getting rejected and just do this instead",
+    "quote": "I was getting so burnt out applying to like 50 jobs a week and hearing absolute silence.",
+    "url": "https://www.reddit.com/r/jobsearchhacks/comments/1w40515/stop_guessing_why_your_resume_is_getting_rejected/",
+    "score": 1548,
+    "comments": 146,
+    "year": 2026
+   }
+  ]
+ },
+ "x-aeo": {
+  "earners": [
+   {
+    "name": "AEO Engine",
+    "slug": "aeo-engine",
+    "url": "https://trustmrr.com/startup/aeo-engine",
+    "amount": 190516,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Reddit Agency",
+    "slug": "reddit-agency",
+    "url": "https://trustmrr.com/startup/reddit-agency",
+    "amount": 28688,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Launch Club",
+    "slug": "launch-club",
+    "url": "https://trustmrr.com/startup/launch-club",
+    "amount": 21592,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/Entrepreneur",
+    "title": "Experts here, what is the best way to get your business mentioned on ChatGPT?",
+    "quote": "It feels like our competitors are showing up more often than us but I dont have a good grip on this",
+    "url": "https://www.reddit.com/r/Entrepreneur/comments/1xhie99/experts_here_what_is_the_best_way_to_get_your/",
+    "score": 92,
+    "comments": 141,
+    "year": 2026
+   }
+  ]
+ },
+ "t-tresorerie": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/smallbusiness",
+    "title": "Struggling with cash flow forecasting – how do you all actually do it?",
+    "quote": "Right now I build spreadsheets and try to forecast, but something always slips or changes.",
+    "url": "https://www.reddit.com/r/smallbusiness/comments/1qbf2ec/struggling_with_cash_flow_forecasting_how_do_you/",
+    "score": 7,
+    "comments": 68,
+    "year": 2026
+   }
+  ]
+ },
+ "t-podcast": {
+  "earners": [
+   {
+    "name": "CastPlus",
+    "slug": "castplus",
+    "url": "https://trustmrr.com/startup/castplus",
+    "amount": 2017,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/podcasting",
+    "title": "Best podcast hosting platforms: pros/cons",
+    "quote": "Currently I’m using Spotify but the analytics are terrible and there doesn’t seem to be much insight on growth potential~",
+    "url": "https://www.reddit.com/r/podcasting/comments/1hpta0m/best_podcast_hosting_platforms_proscons/",
+    "score": 54,
+    "comments": 111,
+    "year": 2024
+   }
+  ]
+ },
+ "us-pdfapi": {
+  "earners": [
+   {
+    "name": "PDFBolt",
+    "slug": "pdfbolt",
+    "url": "https://trustmrr.com/startup/pdfbolt",
+    "amount": 2328,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/FlutterFlow",
+    "title": "How are you guys handling PDF generation? Invoices specifically",
+    "quote": "Working on an app that needs to generate invoices. Tried a few things but nothing feels clean.",
+    "url": "https://www.reddit.com/r/FlutterFlow/comments/1pvcvwl/how_are_you_guys_handling_pdf_generation_invoices/",
+    "score": 1,
+    "comments": 19,
+    "year": 2025
+   }
+  ]
+ },
+ "vc-email": {
+  "earners": [
+   {
+    "name": "Paraphraser AI",
+    "slug": "paraphraser-ai-new",
+    "url": "https://trustmrr.com/startup/paraphraser-ai-new",
+    "amount": 873,
+    "period": "mrr",
+    "provider": "RevenueCat",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/Accounting",
+    "title": "How to get better with the \"corporate/professional lingo\" and writing emails?",
+    "quote": "It takes me forever to write an email and then I reread it a million times",
+    "url": "https://www.reddit.com/r/Accounting/comments/149tlrb/how_to_get_better_with_the_corporateprofessional/",
+    "score": 24,
+    "comments": 30,
+    "year": 2023
+   }
+  ]
+ },
+ "vc-tournois": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/googlesheets",
+    "title": "What’s the best way to publish a tournament schedule and results from Excel on the web (mobile-friendly and easy to read)?",
+    "quote": "The problem I have is how to best present the schedule and results to people on their mobile phones.",
+    "url": "https://www.reddit.com/r/googlesheets/comments/1qb0vlc/whats_the_best_way_to_publish_a_tournament/",
+    "score": 4,
+    "comments": 11,
+    "year": 2026
+   }
+  ]
+ },
+ "vc-abos": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/googleworkspace",
+    "title": "Forgot to cancel subscription, locked into 1 yr contract",
+    "quote": "Just so frustrating that I forgot to cancel my renewal 3 days ago, and now I’m stuck with a year long contract.",
+    "url": "https://www.reddit.com/r/googleworkspace/comments/1x2tge3/forgot_to_cancel_subscription_locked_into_1_yr/",
+    "score": 1,
+    "comments": 20,
+    "year": 2026
+   },
+   {
+    "sub": "r/adhdwomen",
+    "title": "Guys…guess what subscription I forgot to cancel 😭😭😭😭😭",
+    "quote": "I must have used it like twice and completely forgot about it since",
+    "url": "https://www.reddit.com/r/adhdwomen/comments/1otp3ae/guysguess_what_subscription_i_forgot_to_cancel/",
+    "score": 1727,
+    "comments": 85,
+    "year": 2025
+   }
+  ]
+ },
+ "t-coldemail": {
+  "earners": [
+   {
+    "name": "SalesRobot",
+    "slug": "salesrobot-inc",
+    "url": "https://trustmrr.com/startup/salesrobot-inc",
+    "amount": 66601,
+    "period": "30d",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "TxTo",
+    "slug": "txto",
+    "url": "https://trustmrr.com/startup/txto",
+    "amount": 539,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/Solopreneur",
+    "title": "What's a cold outreach tool you would recommend?",
+    "quote": "looking for a tool to use to find potential clients for my product and to email them.",
+    "url": "https://www.reddit.com/r/Solopreneur/comments/1rrm9x2/whats_a_cold_outreach_tool_you_would_recommend/",
+    "score": 3,
+    "comments": 26,
+    "year": 2026
+   }
+  ]
+ },
+ "x-sdr": {
+  "earners": [
+   {
+    "name": "AiSDR",
+    "slug": "aisdr-inc",
+    "url": "https://trustmrr.com/startup/aisdr-inc",
+    "amount": 161702,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "SalesRobot",
+    "slug": "salesrobot-inc",
+    "url": "https://trustmrr.com/startup/salesrobot-inc",
+    "amount": 66601,
+    "period": "30d",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/salestechniques",
+    "title": "Lead prospecting tools aren't cutting research time for our SDRs, could context enrichment be the missing piece or are we just using the wrong ones?",
+    "quote": "About 60% of their time was research: figuring out who the right person is at an account",
+    "url": "https://www.reddit.com/r/salestechniques/comments/1sslsyk/lead_prospecting_tools_arent_cutting_research/",
+    "score": 7,
+    "comments": 46,
+    "year": 2026
+   }
+  ]
+ },
+ "t-financeos": {
+  "earners": [
+   {
+    "name": "InvoiceMama",
+    "slug": "southern-east-inc-3",
+    "url": "https://trustmrr.com/startup/southern-east-inc-3",
+    "amount": 675,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Factura",
+    "slug": "factura",
+    "url": "https://trustmrr.com/startup/factura",
+    "amount": 349,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/smallbusiness",
+    "title": "Anyone else lose their mind doing bookkeeping every month?",
+    "quote": "I'm spending like 5+ hours just on the most mind-numbing stuff ,copying transactions from my bank, hunting down receipts in my email",
+    "url": "https://www.reddit.com/r/smallbusiness/comments/1noa6lt/anyone_else_lose_their_mind_doing_bookkeeping/",
+    "score": 59,
+    "comments": 146,
+    "year": 2025
+   }
+  ]
+ },
+ "t-thumb": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/PartneredYoutube",
+    "title": "Does anyone else spend a ridiculous amount of time designing thumbnails?",
+    "quote": "I spend at least 3-5 hours designing thumbnails until I reach one I like.",
+    "url": "https://www.reddit.com/r/PartneredYoutube/comments/1dpbrp4/does_anyone_else_spend_a_ridiculous_amount_of/",
+    "score": 13,
+    "comments": 44,
+    "year": 2024
+   }
+  ]
+ },
+ "t-newsletter": {
+  "earners": [
+   {
+    "name": "Astonish Email",
+    "slug": "astonish-email-limited",
+    "url": "https://trustmrr.com/startup/astonish-email-limited",
+    "amount": 2915,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Lumail",
+    "slug": "lumail",
+    "url": "https://trustmrr.com/startup/lumail",
+    "amount": 740,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": []
+ },
+ "us-uptime": {
+  "earners": [
+   {
+    "name": "exit1.dev",
+    "slug": "exit1-dev",
+    "url": "https://trustmrr.com/startup/exit1-dev",
+    "amount": 506,
+    "period": "30d",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/selfhosted",
+    "title": "How do you actually keep track of whether your sites are up? (Solo dev/no huge apps)",
+    "quote": "I've been burned a few times by downtime. I only found out about it hours later, once from the client themselves, which was embarrassing",
+    "url": "https://www.reddit.com/r/selfhosted/comments/1siq90l/how_do_you_actually_keep_track_of_whether_your/",
+    "score": 0,
+    "comments": 37,
+    "year": 2026
+   }
+  ]
+ },
+ "t-digital": {
+  "earners": [
+   {
+    "name": "Stan",
+    "slug": "stan",
+    "url": "https://trustmrr.com/startup/stan",
+    "amount": 3569654,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "easytools",
+    "slug": "easytools-sp-z-o-o",
+    "url": "https://trustmrr.com/startup/easytools-sp-z-o-o",
+    "amount": 2703570,
+    "period": "30d",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": []
+ },
+ "x-formsapi": {
+  "earners": [
+   {
+    "name": "Web3Forms",
+    "slug": "web3forms",
+    "url": "https://trustmrr.com/startup/web3forms",
+    "amount": 44757,
+    "period": "mrr",
+    "provider": "Paddle",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Static Forms",
+    "slug": "static-forms",
+    "url": "https://trustmrr.com/startup/static-forms",
+    "amount": 1092,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/webdev",
+    "title": "What is your preferred Contact Form solution for static websites?",
+    "quote": "My webhost (Cloudflare Pages) doesn't support php, so I've been struggling a bit to find a solution.",
+    "url": "https://www.reddit.com/r/webdev/comments/1arktpz/what_is_your_preferred_contact_form_solution_for/",
+    "score": 17,
+    "comments": 53,
+    "year": 2024
+   }
+  ]
+ },
+ "t-temoign": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/webdev",
+    "title": "What tool/website do you use to collect testimonials?",
+    "quote": "want to start collecting testimonials from clients to display them on my portfolio.",
+    "url": "https://www.reddit.com/r/webdev/comments/1mz3fys/what_toolwebsite_do_you_use_to_collect/",
+    "score": 4,
+    "comments": 57,
+    "year": 2025
+   }
+  ]
+ },
+ "x-revanalytics": {
+  "earners": [
+   {
+    "name": "DataFast",
+    "slug": "datafast",
+    "url": "https://trustmrr.com/startup/datafast",
+    "amount": 26011,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": []
+ },
+ "t-rdvsante": {
+  "earners": [
+   {
+    "name": "Calendesk",
+    "slug": "calendesk",
+    "url": "https://trustmrr.com/startup/calendesk",
+    "amount": 21379,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/FamilyMedicine",
+    "title": "No Shows",
+    "quote": "We are experiencing on overwhelming number of patients making appointments, no showing, then scheduling another one, then no showing AGAIN.",
+    "url": "https://www.reddit.com/r/FamilyMedicine/comments/1mwhc4o/no_shows/",
+    "score": 180,
+    "comments": 109,
+    "year": 2025
+   }
+  ]
+ },
+ "vc-soustitres": {
+  "earners": [
+   {
+    "name": "TranslateMom",
+    "slug": "translatemom",
+    "url": "https://trustmrr.com/startup/translatemom",
+    "amount": 3882,
+    "period": "mrr",
+    "provider": "Stripe + RevenueCat",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "AutoSubtitles",
+    "slug": "autosubtitles",
+    "url": "https://trustmrr.com/startup/autosubtitles",
+    "amount": 2978,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/youtubegaming",
+    "title": "Wasted 5 Hours Doing Subtitles",
+    "quote": "I looked up how to make subtitles quicker as I was spending hours upon hours on this",
+    "url": "https://www.reddit.com/r/youtubegaming/comments/1jk65s7/wasted_5_hours_doing_subtitles/",
+    "score": 25,
+    "comments": 32,
+    "year": 2025
+   }
+  ]
+ },
+ "vc-landing": {
+  "earners": [
+   {
+    "name": "SiteJourney",
+    "slug": "sitejourney",
+    "url": "https://trustmrr.com/startup/sitejourney",
+    "amount": 8487,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Landy AI",
+    "slug": "landy",
+    "url": "https://trustmrr.com/startup/landy",
+    "amount": 7459,
+    "period": "mrr",
+    "provider": "Polar",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/indianstartups",
+    "title": "From where should I create a landing page for my freelance service - for free or lowest rate?",
+    "quote": "I am low on budget, no experience in coding. Would prefer a free landing page.",
+    "url": "https://www.reddit.com/r/indianstartups/comments/1ydw710/from_where_should_i_create_a_landing_page_for_my/",
+    "score": 5,
+    "comments": 22,
+    "year": 2026
+   }
+  ]
+ },
+ "x-knowledge": {
+  "earners": [
+   {
+    "name": "Chat Data",
+    "slug": "chat-data-llc",
+    "url": "https://trustmrr.com/startup/chat-data-llc",
+    "amount": 18078,
+    "period": "mrr",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "Chatwith",
+    "slug": "chatwith",
+    "url": "https://trustmrr.com/startup/chatwith",
+    "amount": 3754,
+    "period": "mrr",
+    "provider": "Paddle",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": [
+   {
+    "sub": "r/devops",
+    "title": "How does your team manage documentation?",
+    "quote": "Documentation currently is stored within the repo, commented within the code, diagrams and walk throughs are in random SharePoint Document Libraries.",
+    "url": "https://www.reddit.com/r/devops/comments/16m1o1v/how_does_your_team_manage_documentation/",
+    "score": 42,
+    "comments": 90,
+    "year": 2023
+   }
+  ]
+ },
+ "t-aidetect": {
+  "earners": [],
+  "reddit": [
+   {
+    "sub": "r/Professors",
+    "title": "How do you handle and identify AI generated writing?",
+    "quote": "Some students very obviously use it anyway, some very obviously don't, but then there's the middle ground where it's hard for me to tell.",
+    "url": "https://www.reddit.com/r/Professors/comments/1xuvkun/how_do_you_handle_and_identify_ai_generated/",
+    "score": 4,
+    "comments": 44,
+    "year": 2026
+   }
+  ]
+ },
+ "t-boiler": {
+  "earners": [
+   {
+    "name": "TanStarter",
+    "slug": "tanstarter",
+    "url": "https://trustmrr.com/startup/tanstarter",
+    "amount": 5149,
+    "period": "30d",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "MkSaaS",
+    "slug": "mksaas",
+    "url": "https://trustmrr.com/startup/mksaas",
+    "amount": 970,
+    "period": "30d",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   },
+   {
+    "name": "ShipFast",
+    "slug": "shipfast",
+    "url": "https://trustmrr.com/startup/shipfast",
+    "amount": 548,
+    "period": "30d",
+    "provider": "Stripe",
+    "checked": "2026-12-08"
+   }
+  ],
+  "reddit": []
+ }
+}

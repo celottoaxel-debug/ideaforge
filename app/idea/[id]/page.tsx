@@ -13,6 +13,8 @@ import { collectionsOf } from "@/lib/collections";
 import IdeaRow from "@/components/IdeaRow";
 import CheckoutButton from "@/components/CheckoutButton";
 import ProofPanel from "@/components/ProofPanel";
+import MarketProof from "@/components/MarketProof";
+import { proofOf } from "@/lib/proofs";
 import PromptBox from "@/components/PromptBox";
 import Checklist from "@/components/Checklist";
 import RevenueCalc from "@/components/RevenueCalc";
@@ -95,6 +97,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
     en: { out: "🎁 Create your free account: 1 full sheet included", outBtn: "Create my account and unlock this sheet", can: "🎁 Your free full sheet is waiting", canSub: "You can unlock one sheet of your choice for free. This one?", used: "You've already used your free sheet", or: "or unlock every sheet" },
     es: { out: "🎁 Crea tu cuenta gratis: 1 ficha completa de regalo", outBtn: "Crear mi cuenta y desbloquear esta ficha", can: "🎁 Tu ficha completa gratis te espera", canSub: "Puedes desbloquear gratis una ficha a tu elección. ¿Esta?", used: "Ya usaste tu ficha gratis", or: "o desbloquea todas las fichas" },
   }[locale as "fr" | "en" | "es"] ?? null;
+  const proof = proofOf(it.id);
   const faq = ideaFaq(it);
   const L = locIdea(it!, _);
   const cols = collectionsOf(it);
@@ -152,6 +155,8 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
             <div style={{ fontFamily: "var(--mono)", fontWeight: 600 }}>📈 {L.benchmark}</div>
           </div>
         )}
+
+        {proof && <MarketProof proof={proof} locale={locale} />}
 
         {(() => {
           const sc = scoreIdea(it!);
@@ -211,6 +216,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
         ) : (
           <div className="gate-lock">
             <div style={{ fontSize: 26 }}>🔒</div>
+            {proof && locale === "fr" && <p className="gate-proof">Tu as vu la preuve. Le plan pour te lancer est dans la fiche complète.</p>}
             <h2>{t.gate_title}</h2>
             <p style={{ color: "var(--ink-2)", maxWidth: "42ch", margin: "0 auto" }}>{t.gate_sub}</p>
             {GIFT && (
