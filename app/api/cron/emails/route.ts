@@ -19,7 +19,7 @@ export async function GET(request: Request) {
   try { await createAdminClient().from("page_views").delete().lt("created_at", new Date(Date.now() - 395 * 86_400_000).toISOString()); } catch {}
 
   // Blog : tâche Vercel séparée (/api/cron/blog, 7 h UTC), voir vercel.json.
-  // Instagram : tâche Vercel séparée (/api/cron/instagram, 8 h UTC), voir vercel.json.
+  // Instagram : publication automatique désactivée le 08/12/2026 (Meta verrouillait le compte). Publication à la main depuis /admin/instagram.
 
   if (!emailEnabled()) return NextResponse.json({ skipped: true, reason: "missing RESEND_API_KEY" });
 
