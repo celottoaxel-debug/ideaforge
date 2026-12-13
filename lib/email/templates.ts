@@ -143,38 +143,118 @@ ${i.pitch ? `<div style="margin-top:8px;font-family:${FONT};font-size:15px;line-
   return done(t.s(i.title), layout({ body, preheader: t.pre, lang: l, site, unsub, marketing: true }));
 }
 
-// ---------- 2. Relances inscrits non payants (J+1, J+3, J+7) ----------
-const NURTURE = {
+// ---------- 2. Séquence des inscrits gratuits : 5 e-mails sur 10 jours (J+1, J+3, J+5, J+7, J+10) ----------
+// Valeur d'abord (J+1, J+3), puis l'offre (J+5), la garantie (J+7) et un dernier rappel honnête (J+10).
+// Aucun compte à rebours ni chiffre inventé : prix et places restantes viennent de launchStatus().
+export type NurtureCtx = {
+  now: number; // prix actuel de l'accès à vie
+  full: number; // prix normal
+  monthly: number; // prix du mensuel
+  remaining: number; // places restantes au tarif de lancement (réelles)
+  launchActive: boolean;
+  freeUsed: boolean; // fiche offerte déjà utilisée ?
+  sample: string; // chemin de la fiche exemple ouverte à tous
+  contact: string; // e-mail pour le remboursement
+  count: number; // nombre de fiches du catalogue
+};
+
+type NT = { s: string; pre: string; eb: string; h: string; body: (c: NurtureCtx, site: string) => string; cta: (c: NurtureCtx) => string; link: (c: NurtureCtx) => string; ps?: (c: NurtureCtx, site: string) => string };
+
+const a = (href: string, label: string) => `<a href="${href}" style="color:${C.greenDeep};font-weight:600">${label}</a>`;
+const small = (s: string) => p(`<span style="font-size:14px;color:${C.ink3}">${s}</span>`);
+
+const NURTURE: Record<Lang, NT[]> = {
   fr: [
-    { s: "3 idées à regarder cette semaine", pre: "Sélectionnées pour leur potentiel et leur budget de départ.", eb: "Sélection", h: "3 idées à fort potentiel", intro: "On a sélectionné pour toi trois idées avec un bon rapport budget / revenu. Jette un œil, une seule peut suffire à lancer quelque chose.", card: "Voir la fiche", cta: "Voir tout le catalogue", link: "/#catalogue" },
-    { s: "Ce que débloque l'accès à vie", pre: "Fiches complètes, prompts prêts à l'emploi, génération illimitée.", eb: "Accès à vie", h: "Passe de l'idée au lancement", intro: "Avec ton compte gratuit, tu vois l'aperçu des idées. L'accès à vie débloque tout le reste, pour un paiement unique :", items: ["Toutes les fiches complètes : marché, modèle, étapes, risques", "Les prompts « Lancer avec Claude » pour construire ton MVP", "La génération d'idées par IA, illimitée", "Toutes les mises à jour futures, sans abonnement"], price: "<b>{P} €</b> une seule fois{F}. Satisfait ou remboursé 14 jours.", cta: "Débloquer l'accès à vie", link: "/#pricing" },
-    { s: "Dernier rappel : le tarif de lancement", pre: "L'accès à vie est encore à {P} €{F}.", eb: "Dernier rappel", h: "Le tarif de lancement ne durera pas", intro: "C'est le dernier e-mail de cette série. L'accès à vie est encore au tarif de lancement : <b>{P} €</b> une fois{F}. Et si ça ne te convient pas, tu es remboursé sous 14 jours.", cta: "Profiter du tarif de lancement", link: "/#pricing", ps: "Pas le bon moment ? Aucun souci, tu gardes ton compte gratuit." },
+    { s: "Comment savoir en 2 minutes si une idée vaut le coup", pre: "Les 4 chiffres à regarder sur chaque fiche.", eb: "Méthode", h: "4 chiffres pour juger une idée",
+      body: (c, site) => p("Salut,") + p("Avant de te lancer, regarde ces 4 chiffres sur n'importe quelle fiche IdeaForge :")
+        + list(["<b>Le ticket d'entrée</b> : ce que tu dépenses avant ton premier client. Si tu débutes, vise moins de 2 000 €.", "<b>Le délai</b> : le temps avant de pouvoir vendre. Moins de 6 semaines, c'est idéal pour tester vite.", "<b>Le potentiel</b> : une fourchette réaliste de revenus par mois, pas une promesse.", "<b>La preuve</b> : des concurrents qui gagnent déjà de l'argent, et de vraies personnes qui décrivent le problème."])
+        + p("Si les 4 te conviennent, l'idée mérite une soirée de travail.") + p("Pour voir tout ça sur une vraie fiche complète, j'en ai ouvert une à tout le monde."),
+      cta: () => "Voir la fiche exemple", link: (c) => c.sample,
+      ps: (c) => (c.freeUsed ? "Axel" : "Axel<br><br>PS : ton compte te donne 1 fiche complète offerte. Choisis-la bien.") },
+    { s: "3 erreurs qui tuent une idée avant même le lancement", pre: "Et comment les éviter avec une seule fiche.", eb: "À éviter", h: "3 erreurs qui tuent une idée",
+      body: (c, site) => list(["<b>Construire avant de vérifier que des gens paient déjà pour ça.</b> La partie « La preuve » de chaque fiche sert à ça.", `<b>Choisir l'idée la plus « cool » plutôt que celle qui colle à ton budget et à ton temps.</b> Le ${a(`${site}/quiz`, "quiz de 60 secondes")} fait ce tri pour toi.`, "<b>Passer 6 mois sur le produit sans plan pour le vendre.</b> Chaque fiche complète a une feuille de route de 12 semaines."]),
+      cta: (c) => (c.freeUsed ? "Voir le catalogue" : "Choisir ma fiche offerte"), link: () => "/#catalogue",
+      ps: () => "Axel" },
+    { s: "Ce que tu obtiens avec l'accès à vie (et ce que tu n'obtiens pas)", pre: "Le détail, sans promesse en l'air.", eb: "Accès à vie", h: "Ce que tu obtiens, honnêtement",
+      body: (c) => p("L'accès à vie débloque :") + checks([`Les ${c.count} fiches complètes, plus chaque nouvelle idée, à vie`, "Pour chaque idée : revenus sur 24 mois, concurrents, risques et feuille de route de 12 semaines", "Le prompt « Lancer avec Claude » et le pack de 50 prompts"])
+        + p("<b>Ce que ce n'est pas</b> : ni un coaching, ni une promesse de revenus. Ce sont des idées analysées et un plan pour démarrer. Le travail reste le tien.")
+        + p(c.launchActive ? `<b>Prix</b> : ${c.now} € une seule fois, au lieu de ${c.full} €, tarif réservé aux 50 premiers acheteurs. Sans abonnement. Si tu préfères tester, la formule mensuelle existe à ${c.monthly} €/mois.` : `<b>Prix</b> : ${c.now} € une seule fois, sans abonnement. Si tu préfères tester, la formule mensuelle existe à ${c.monthly} €/mois.`),
+      cta: (c) => `Débloquer tout pour ${c.now} €`, link: () => "/#pricing",
+      ps: (c, site) => a(`${site}${c.sample}`, "Voir d'abord la fiche exemple") },
+    { s: "Et si ça ne te sert à rien ?", pre: "La réponse tient en une ligne : tu es remboursé.", eb: "Garantie", h: "Et si ça ne te sert à rien ?",
+      body: (c) => p("C'est la bonne question à se poser avant de payer. Ma réponse : tu es remboursé.")
+        + p(`14 jours, sur simple e-mail à <b>${esc(c.contact)}</b>, même si tu as lu toutes les fiches. Ni formulaire, ni justification.`)
+        + p("Les 3 questions qu'on me pose le plus :")
+        + checks(["<b>Je débute ?</b> Les fiches sont écrites pour ça : budget, étapes semaine par semaine, prompt prêt à coller.", "<b>Et ChatGPT ?</b> Ici, chaque chiffre suit la même méthode et renvoie vers des sources que tu peux vérifier.", "<b>Abonnement caché ?</b> Non : l'accès à vie est un paiement unique, rien n'est prélevé ensuite."]),
+      cta: () => "Essayer 14 jours sans risque", link: () => "/#pricing" },
+    { s: "Dernier e-mail de cette série", pre: "Pas de compte à rebours, juste où on en est.", eb: "Dernier rappel", h: "Dernier e-mail de cette série",
+      body: (c) => p("Je ne vais pas te relancer indéfiniment : c'est le dernier e-mail sur l'accès à vie.")
+        + p(c.launchActive ? `Où on en est, sans exagérer : le tarif à ${c.now} € est réservé aux 50 premiers acheteurs. Il reste ${c.remaining} place${c.remaining > 1 ? "s" : ""}, puis le prix passe à ${c.full} €. Pas de compte à rebours inventé.` : `Où on en est, sans exagérer : l'accès à vie est à ${c.now} €, une seule fois. Pas de compte à rebours inventé.`)
+        + p("Si ce n'est pas le moment, aucun souci : tu gardes ton compte gratuit."),
+      cta: (c) => `Débloquer tout pour ${c.now} €`, link: () => "/#pricing",
+      ps: () => "PS : une question ? Réponds à cet e-mail, je lis tout." },
   ],
   en: [
-    { s: "3 ideas worth a look this week", pre: "Picked for their potential and starting budget.", eb: "Picks", h: "3 high-potential ideas", intro: "We picked three ideas with a strong budget-to-revenue ratio. Have a look, one can be enough to start something.", card: "View the sheet", cta: "See the full catalog", link: "/#catalogue" },
-    { s: "What lifetime access unlocks", pre: "Full sheets, ready-made prompts, unlimited generation.", eb: "Lifetime access", h: "Go from idea to launch", intro: "Your free account shows idea previews. Lifetime access unlocks everything else, for a one-time payment:", items: ["Every full sheet: market, model, steps, risks", "The “Launch with Claude” prompts to build your MVP", "Unlimited AI idea generation", "All future updates, no subscription"], price: "<b>€{P}</b> once{F}. 14-day money-back guarantee.", cta: "Unlock lifetime access", link: "/#pricing" },
-    { s: "Last reminder: launch pricing", pre: "Lifetime access is still €{P}{F}.", eb: "Last reminder", h: "Launch pricing won't last", intro: "This is the last email in this series. Lifetime access is still at launch price: <b>€{P}</b> once{F}. And if it's not for you, you're refunded within 14 days.", cta: "Get launch pricing", link: "/#pricing", ps: "Not the right time? No problem, you keep your free account." },
+    { s: "How to tell in 2 minutes if an idea is worth it", pre: "The 4 numbers to check on every sheet.", eb: "Method", h: "4 numbers to judge an idea",
+      body: () => p("Hi,") + p("Before you start, check these 4 numbers on any IdeaForge sheet:")
+        + list(["<b>Starting cost</b>: what you spend before your first customer. If you're a beginner, aim for under €2,000.", "<b>Time to launch</b>: how long before you can sell. Under 6 weeks is ideal to test fast.", "<b>Potential</b>: a realistic monthly revenue range, not a promise.", "<b>Proof</b>: competitors already making money, and real people describing the problem."])
+        + p("If all 4 work for you, the idea deserves an evening of work.") + p("To see all this on a real full sheet, I opened one up to everyone."),
+      cta: () => "See the sample sheet", link: (c) => c.sample,
+      ps: (c) => (c.freeUsed ? "Axel" : "Axel<br><br>PS: your account comes with 1 free full sheet. Choose it well.") },
+    { s: "3 mistakes that kill an idea before launch", pre: "And how to avoid them with a single sheet.", eb: "Avoid this", h: "3 mistakes that kill an idea",
+      body: (c, site) => list(["<b>Building before checking people already pay for it.</b> The « Proof » part of every sheet is there for that.", `<b>Picking the « coolest » idea instead of the one that fits your budget and time.</b> The ${a(`${site}/quiz`, "60-second quiz")} sorts that for you.`, "<b>Spending 6 months on the product with no plan to sell it.</b> Every full sheet has a 12-week roadmap."]),
+      cta: (c) => (c.freeUsed ? "See the catalog" : "Choose my free sheet"), link: () => "/#catalogue", ps: () => "Axel" },
+    { s: "What you get with lifetime access (and what you don't)", pre: "The details, no empty promises.", eb: "Lifetime access", h: "What you get, honestly",
+      body: (c) => p("Lifetime access unlocks:") + checks([`All ${c.count} full sheets, plus every new idea, for life`, "For each idea: 24-month revenue, competitors, risks and a 12-week roadmap", "The « Launch with Claude » prompt and the pack of 50 prompts"])
+        + p("<b>What it isn't</b>: not coaching, not a revenue promise. It's analysed ideas and a plan to get started. The work is still yours.")
+        + p(c.launchActive ? `<b>Price</b>: €${c.now} once, instead of €${c.full}, a price reserved for the first 50 buyers. No subscription. Prefer to test first? The monthly plan is €${c.monthly}/month.` : `<b>Price</b>: €${c.now} once, no subscription. Prefer to test first? The monthly plan is €${c.monthly}/month.`),
+      cta: (c) => `Unlock everything for €${c.now}`, link: () => "/#pricing", ps: (c, site) => a(`${site}${c.sample}`, "See the sample sheet first") },
+    { s: "What if it's no use to you?", pre: "The answer fits in one line: you get a refund.", eb: "Guarantee", h: "What if it's no use to you?",
+      body: (c) => p("That's the right question to ask before paying. My answer: you get your money back.")
+        + p(`14 days, with a simple email to <b>${esc(c.contact)}</b>, even if you've read every sheet. No form, no justification.`)
+        + p("The 3 questions I get asked most:")
+        + checks(["<b>I'm a beginner?</b> The sheets are written for that: budget, week-by-week steps, ready-to-paste prompt.", "<b>What about ChatGPT?</b> Here, every number follows the same method and links to sources you can check.", "<b>Hidden subscription?</b> No: lifetime access is a one-time payment, nothing is charged afterwards."]),
+      cta: () => "Try it risk-free for 14 days", link: () => "/#pricing" },
+    { s: "Last email in this series", pre: "No countdown, just where things stand.", eb: "Last reminder", h: "Last email in this series",
+      body: (c) => p("I won't keep chasing you: this is the last email about lifetime access.")
+        + p(c.launchActive ? `Where things stand, no exaggeration: the €${c.now} price is reserved for the first 50 buyers. ${c.remaining} seat${c.remaining > 1 ? "s" : ""} left, then the price goes to €${c.full}. No made-up countdown.` : `Where things stand, no exaggeration: lifetime access is €${c.now}, once. No made-up countdown.`)
+        + p("If now isn't the time, no problem: you keep your free account."),
+      cta: (c) => `Unlock everything for €${c.now}`, link: () => "/#pricing", ps: () => "PS: a question? Reply to this email, I read everything." },
   ],
   es: [
-    { s: "3 ideas que mirar esta semana", pre: "Elegidas por su potencial y su presupuesto inicial.", eb: "Selección", h: "3 ideas con gran potencial", intro: "Hemos elegido tres ideas con buena relación presupuesto / ingresos. Échales un vistazo, con una basta para empezar.", card: "Ver la ficha", cta: "Ver todo el catálogo", link: "/#catalogue" },
-    { s: "Lo que desbloquea el acceso de por vida", pre: "Fichas completas, prompts listos, generación ilimitada.", eb: "Acceso de por vida", h: "Pasa de la idea al lanzamiento", intro: "Tu cuenta gratuita muestra un adelanto de las ideas. El acceso de por vida desbloquea todo lo demás, con un pago único:", items: ["Todas las fichas completas: mercado, modelo, pasos, riesgos", "Los prompts «Lanzar con Claude» para construir tu MVP", "Generación de ideas con IA ilimitada", "Todas las actualizaciones futuras, sin suscripción"], price: "<b>{P} €</b> una sola vez{F}. Garantía de reembolso de 14 días.", cta: "Desbloquear acceso de por vida", link: "/#pricing" },
-    { s: "Último aviso: precio de lanzamiento", pre: "El acceso de por vida sigue a {P} €{F}.", eb: "Último aviso", h: "El precio de lanzamiento no durará", intro: "Este es el último correo de la serie. El acceso de por vida sigue a precio de lanzamiento: <b>{P} €</b> una vez{F}. Y si no te convence, te reembolsamos en 14 días.", cta: "Aprovechar el precio de lanzamiento", link: "/#pricing", ps: "¿No es el momento? Sin problema, conservas tu cuenta gratuita." },
+    { s: "Cómo saber en 2 minutos si una idea vale la pena", pre: "Las 4 cifras que mirar en cada ficha.", eb: "Método", h: "4 cifras para juzgar una idea",
+      body: () => p("Hola,") + p("Antes de lanzarte, mira estas 4 cifras en cualquier ficha de IdeaForge:")
+        + list(["<b>La inversión inicial</b>: lo que gastas antes de tu primer cliente. Si empiezas, apunta a menos de 2.000 €.", "<b>El plazo</b>: el tiempo antes de poder vender. Menos de 6 semanas es ideal para probar rápido.", "<b>El potencial</b>: un rango realista de ingresos al mes, no una promesa.", "<b>La prueba</b>: competidores que ya ganan dinero y personas reales que describen el problema."])
+        + p("Si las 4 te encajan, la idea merece una tarde de trabajo.") + p("Para verlo en una ficha completa real, abrí una para todo el mundo."),
+      cta: () => "Ver la ficha de ejemplo", link: (c) => c.sample,
+      ps: (c) => (c.freeUsed ? "Axel" : "Axel<br><br>PD: tu cuenta incluye 1 ficha completa gratis. Elígela bien.") },
+    { s: "3 errores que matan una idea antes del lanzamiento", pre: "Y cómo evitarlos con una sola ficha.", eb: "A evitar", h: "3 errores que matan una idea",
+      body: (c, site) => list(["<b>Construir antes de comprobar que la gente ya paga por ello.</b> La parte «La prueba» de cada ficha sirve para eso.", `<b>Elegir la idea más «chula» en lugar de la que encaja con tu presupuesto y tu tiempo.</b> El ${a(`${site}/quiz`, "test de 60 segundos")} hace ese filtro por ti.`, "<b>Pasar 6 meses en el producto sin plan para venderlo.</b> Cada ficha completa tiene una hoja de ruta de 12 semanas."]),
+      cta: (c) => (c.freeUsed ? "Ver el catálogo" : "Elegir mi ficha gratis"), link: () => "/#catalogue", ps: () => "Axel" },
+    { s: "Lo que obtienes con el acceso de por vida (y lo que no)", pre: "El detalle, sin promesas vacías.", eb: "Acceso de por vida", h: "Lo que obtienes, con honestidad",
+      body: (c) => p("El acceso de por vida desbloquea:") + checks([`Las ${c.count} fichas completas, más cada idea nueva, de por vida`, "Para cada idea: ingresos a 24 meses, competidores, riesgos y hoja de ruta de 12 semanas", "El prompt «Lanzar con Claude» y el pack de 50 prompts"])
+        + p("<b>Lo que no es</b>: ni un coaching, ni una promesa de ingresos. Son ideas analizadas y un plan para empezar. El trabajo sigue siendo tuyo.")
+        + p(c.launchActive ? `<b>Precio</b>: ${c.now} € una sola vez, en lugar de ${c.full} €, precio reservado a los 50 primeros compradores. Sin suscripción. ¿Prefieres probar? La fórmula mensual cuesta ${c.monthly} €/mes.` : `<b>Precio</b>: ${c.now} € una sola vez, sin suscripción. ¿Prefieres probar? La fórmula mensual cuesta ${c.monthly} €/mes.`),
+      cta: (c) => `Desbloquear todo por ${c.now} €`, link: () => "/#pricing", ps: (c, site) => a(`${site}${c.sample}`, "Ver primero la ficha de ejemplo") },
+    { s: "¿Y si no te sirve de nada?", pre: "La respuesta cabe en una línea: te devolvemos el dinero.", eb: "Garantía", h: "¿Y si no te sirve de nada?",
+      body: (c) => p("Es la pregunta correcta antes de pagar. Mi respuesta: te devuelvo el dinero.")
+        + p(`14 días, con un simple correo a <b>${esc(c.contact)}</b>, aunque hayas leído todas las fichas. Sin formulario, sin justificación.`)
+        + p("Las 3 preguntas que más me hacen:")
+        + checks(["<b>¿Soy principiante?</b> Las fichas están escritas para eso: presupuesto, pasos semana a semana, prompt listo para pegar.", "<b>¿Y ChatGPT?</b> Aquí cada cifra sigue el mismo método y enlaza a fuentes que puedes comprobar.", "<b>¿Suscripción oculta?</b> No: el acceso de por vida es un pago único, no se cobra nada después."]),
+      cta: () => "Probar 14 días sin riesgo", link: () => "/#pricing" },
+    { s: "Último correo de esta serie", pre: "Sin cuenta atrás, solo cómo están las cosas.", eb: "Último aviso", h: "Último correo de esta serie",
+      body: (c) => p("No voy a insistir sin fin: este es el último correo sobre el acceso de por vida.")
+        + p(c.launchActive ? `Cómo están las cosas, sin exagerar: el precio de ${c.now} € está reservado a los 50 primeros compradores. Queda${c.remaining > 1 ? "n" : ""} ${c.remaining} plaza${c.remaining > 1 ? "s" : ""}, luego el precio pasa a ${c.full} €. Sin cuenta atrás inventada.` : `Cómo están las cosas, sin exagerar: el acceso de por vida cuesta ${c.now} €, una sola vez. Sin cuenta atrás inventada.`)
+        + p("Si no es el momento, ningún problema: conservas tu cuenta gratuita."),
+      cta: (c) => `Desbloquear todo por ${c.now} €`, link: () => "/#pricing", ps: () => "PD: ¿alguna duda? Responde a este correo, lo leo todo." },
   ],
 };
 
-// step = 1 (J+1), 2 (J+3), 3 (J+7)
-export function nurtureEmail(step: 1 | 2 | 3, l: Lang, site: string, unsub: string, ideas: MailIdea[] = [], price?: { now: number; full: number }): Rendered {
-  // Prix du moment : {P} = prix actuel, {F} = « au lieu de X € » pendant l'offre de lancement
-  const now = price?.now ?? 129, full = price?.full ?? 129;
-  const fill = (v: unknown): unknown => typeof v === "string"
-    ? v.replace(/\{P\}/g, String(now)).replace(/\{F\}/g, now < full ? (l === "en" ? `, instead of €${full}` : l === "es" ? `, en lugar de ${full} €` : `, au lieu de ${full} €`) : "")
-    : Array.isArray(v) ? v.map(fill) : v;
-  const t = Object.fromEntries(Object.entries(NURTURE[l][step - 1] as Record<string, unknown>).map(([k, v]) => [k, fill(v)])) as Record<string, any>;
-  let body = eyebrow(t.eb) + h1(t.h) + p(t.intro);
-  if (step === 1) body += ideaCards(ideas.slice(0, 3), site, t.card);
-  if (step === 2) body += checks(t.items) + p(t.price);
-  body += button(t.cta, `${site}${t.link}`);
-  if (t.ps) body += p(`<span style="font-size:14px;color:${C.ink3}">${t.ps}</span>`);
+// step = 1 (J+1) … 5 (J+10)
+export function nurtureEmail(step: 1 | 2 | 3 | 4 | 5, l: Lang, site: string, unsub: string, c: NurtureCtx): Rendered {
+  const t = NURTURE[l][step - 1];
+  let body = eyebrow(t.eb) + h1(t.h) + t.body(c, site) + button(t.cta(c), `${site}${t.link(c)}`);
+  if (t.ps) body += small(t.ps(c, site));
   return done(t.s, layout({ body, preheader: t.pre, lang: l, site, unsub, marketing: true }));
 }
 

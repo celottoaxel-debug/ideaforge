@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { isAdminEmail } from "@/lib/admin";
+import { isAdminEmail, PRICE_MONTHLY } from "@/lib/admin";
+import { launchStatus } from "@/lib/launch";
+import { SAMPLE_HREF } from "@/lib/sample";
+import { legal } from "@/lib/legal";
+import { allIdeas } from "@/lib/seo";
 import { sendEmailDetailed, fromAddress } from "@/lib/email/resend";
 import { siteUrl, unsubUrl } from "@/lib/email/unsubscribe";
 import { topIdeas, saasIdeaFor } from "@/lib/email/flows";
@@ -26,13 +30,17 @@ export async function POST(request: Request) {
   const u = unsubUrl(to);
   const ideas = topIdeas(3);
   const saas = saasIdeaFor(`${Date.now()}`);
+  const launch = await launchStatus();
+  const ctx = { now: launch.price, full: launch.full, monthly: PRICE_MONTHLY, remaining: launch.remaining, launchActive: launch.active, freeUsed: false, sample: SAMPLE_HREF, contact: legal.email(), count: (await allIdeas()).length };
   const list = [
     ["Bienvenue", welcomeEmail("fr", site)],
     ...(saas ? ([["Idée de SaaS rentable", saasIdeaEmail(saas, "fr", site, u)]] as const) : []),
     ...(all ? ([
-      ["Relance J+1", nurtureEmail(1, "fr", site, u, ideas)],
-      ["Relance J+3", nurtureEmail(2, "fr", site, u)],
-      ["Relance J+7", nurtureEmail(3, "fr", site, u)],
+      ["Relance J+1 (méthode)", nurtureEmail(1, "fr", site, u, ctx)],
+      ["Relance J+3 (3 erreurs)", nurtureEmail(2, "fr", site, u, ctx)],
+      ["Relance J+5 (l'offre)", nurtureEmail(3, "fr", site, u, ctx)],
+      ["Relance J+7 (garantie)", nurtureEmail(4, "fr", site, u, ctx)],
+      ["Relance J+10 (dernier rappel)", nurtureEmail(5, "fr", site, u, ctx)],
       ["Paiement abandonné", abandonedEmail("fr", site, u)],
       ["Bienvenue membre", memberWelcomeEmail("lifetime", "fr", site)],
       ["Abonné qui résilie", winbackEmail("fr", site, u)],

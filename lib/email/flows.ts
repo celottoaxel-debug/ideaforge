@@ -1,7 +1,10 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { IDEAS } from "@/lib/ideas";
 import { scoreIdea } from "@/lib/score";
-import { ADMIN_EMAILS } from "@/lib/admin";
+import { ADMIN_EMAILS, PRICE_MONTHLY, isAdminEmail } from "@/lib/admin";
+import { SAMPLE_HREF } from "@/lib/sample";
+import { legal } from "@/lib/legal";
+import { allIdeas } from "@/lib/seo";
 import { launchStatus } from "@/lib/launch";
 import { sendEmail, sendBatch, emailEnabled, type Email } from "@/lib/email/resend";
 import { siteUrl, unsubUrl } from "@/lib/email/unsubscribe";
@@ -108,42 +111,54 @@ export async function onCheckoutExpired(userId: string | null | undefined) {
   await sendEmail({ to: data.email, ...m, unsubscribeUrl: unsubUrl(data.email), tag: "abandoned" });
 }
 
-// ---------- Relances J+1 / J+3 / J+7 des inscrits gratuits ----------
-const STEPS: { step: 1 | 2 | 3; days: number }[] = [
+// ---------- Séquence des inscrits gratuits : J+1, J+3, J+5, J+7, J+10 ----------
+// profiles.nurture_step = dernier e-mail reçu (0 à 5). Fenêtre de 3 jours après chaque échéance :
+// un compte plus ancien ne « rattrape » jamais plusieurs e-mails d'un coup, et un seul e-mail par personne et par jour.
+const STEPS: { step: 1 | 2 | 3 | 4 | 5; days: number }[] = [
   { step: 1, days: 1 },
   { step: 2, days: 3 },
-  { step: 3, days: 7 },
+  { step: 3, days: 5 },
+  { step: 4, days: 7 },
+  { step: 5, days: 10 },
 ];
+const NURTURE_WINDOW_DAYS = 3;
 
 export async function runNurture() {
   const admin = createAdminClient();
   const site = siteUrl();
-  const ideas = topIdeas(3);
   const launch = await launchStatus();
-  const price = { now: launch.price, full: launch.full };
+  const base = {
+    now: launch.price, full: launch.full, monthly: PRICE_MONTHLY, remaining: launch.remaining, launchActive: launch.active,
+    sample: SAMPLE_HREF, contact: legal.email(), count: (await allIdeas()).length,
+  };
   const result: Record<string, number> = {};
+  const done = new Set<string>(); // une seule relance par personne et par passage
 
   for (const { step, days } of STEPS) {
     const before = new Date(Date.now() - days * DAY).toISOString();
+    const after = new Date(Date.now() - (days + NURTURE_WINDOW_DAYS) * DAY).toISOString();
     const { data: rows, error } = await admin
       .from("profiles")
-      .select("id, email, locale")
+      .select("id, email, locale, free_unlock_id")
       .eq("plan", "free")
       .eq("email_opt_out", false)
       .eq("nurture_step", step - 1)
       .lte("created_at", before)
+      .gte("created_at", after)
       .not("email", "is", null)
       .limit(200);
     if (error) { console.error("[email] nurture", error.message); continue; }
-    if (!rows?.length) { result[`J+${days}`] = 0; continue; }
+    const todo = (rows ?? []).filter((r) => !done.has(r.id) && !isAdminEmail(r.email as string));
+    if (!todo.length) { result[`J+${days}`] = 0; continue; }
 
-    const mails: Email[] = rows.map((r) => {
+    const mails: Email[] = todo.map((r) => {
       const u = unsubUrl(r.email as string);
-      return { to: r.email as string, ...nurtureEmail(step, lang(r.locale), site, u, ideas, price), unsubscribeUrl: u, tag: `nurture_${step}` };
+      return { to: r.email as string, ...nurtureEmail(step, lang(r.locale), site, u, { ...base, freeUsed: !!r.free_unlock_id }), unsubscribeUrl: u, tag: `nurture_${step}` };
     });
     const sent = await sendBatch(mails);
     // On avance l'étape même si un envoi isolé échoue, pour ne jamais spammer quelqu'un en boucle.
-    if (sent > 0) await admin.from("profiles").update({ nurture_step: step }).in("id", rows.map((r) => r.id));
+    if (sent > 0) await admin.from("profiles").update({ nurture_step: step }).in("id", todo.map((r) => r.id));
+    todo.forEach((r) => done.add(r.id));
     result[`J+${days}`] = sent;
   }
   return result;
