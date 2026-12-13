@@ -157,6 +157,20 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
           <div className="card"><span className="stat"><span className="k">{t.m_diff}</span><span className="v">{it.difficulty ? diff[it.difficulty] : "—"}</span></span></div>
         </div>
 
+        {/* Achat visible dès le haut de la fiche : sinon le seul bouton est 5 à 8 écrans plus bas. */}
+        {!member && (
+          <div className="topbuy">
+            <div className="topbuy-txt">
+              <b>{_("🔒 La fiche complète est réservée aux membres")}</b>
+              <span>{_("Cette fiche et toutes les autres pour {p} € une fois, garantie 14 jours.", { p: launchNow.price })}</span>
+              {GIFT && !freeUnlockId && <a href="#debloquer">{_("Ou débloque 1 fiche gratuitement ↓")}</a>}
+            </div>
+            <div className="topbuy-btn">
+              <CheckoutButton plan="lifetime" label={_("Tout débloquer pour {p} € →", { p: launchNow.price })} redirecting={t.redirecting} unavailable={t.pay_unavailable} />
+            </div>
+          </div>
+        )}
+
         {it.benchmark && (
           <div className="card" style={{ background: "var(--forest)", color: "#fff", marginBottom: 20 }}>
             <span className="k" style={{ color: "rgba(255,255,255,.75)" }}>{t.d_bench}</span>
@@ -231,7 +245,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
             <section className="dsec"><h2>{t.kit_h}</h2><p style={{ color: "var(--ink-2)", fontSize: 14, marginBottom: 10 }}>{t.kit_sub}</p><PromptBox prompt={_(buildPrompt(it))} t={t} /></section>
           </>
         ) : (
-          <div className="gate-lock">
+          <div className="gate-lock" id="debloquer">
             <div style={{ fontSize: 26 }}>🔒</div>
             {proof && locale === "fr" && <p className="gate-proof">Tu as vu la preuve. Le plan pour te lancer est dans la fiche complète.</p>}
             <h2>{t.gate_title}</h2>

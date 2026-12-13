@@ -1341,3 +1341,13 @@ footer .brand { color: var(--ink); }
 .mproof-ver { font-size: 12px; color: #9fe3bf; }
 .mproof-date { font-size: 12px; color: var(--ink-3); }
 .gate-proof { font-weight: 700; font-size: 17px; margin: 0 0 4px; }
+
+/* Bandeau d'achat en haut des fiches verrouillées */
+.topbuy{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px solid var(--green);background:var(--green-wash);border-radius:16px;padding:14px 16px;margin:0 0 22px}
+.topbuy-txt{display:grid;gap:4px;flex:1 1 280px;font-size:15px}
+.topbuy-txt span{color:var(--ink-2)}
+.topbuy-txt a{font-size:14px;color:var(--ink-2);text-decoration:underline}
+.topbuy-btn{flex:0 1 280px;min-width:240px}
+.topbuy-btn .buy-terms{font-size:12px;margin:6px 0 0;text-align:center}
+#debloquer{scroll-margin-top:80px}
+@media (max-width:560px){.topbuy-btn{flex:1 1 100%;min-width:0}}
