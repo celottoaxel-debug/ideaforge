@@ -73,7 +73,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
 
         <aside className="post-cta">
           <b>{_("Trouve ton idée, chiffrée de A à Z")}</b>
-          <p>{_("Plus de 90 idées de business avec budget, revenus projetés sur 24 mois, concurrents et plan de lancement.")}</p>
+          <p>{_("Plus de 100 idées de business avec budget, revenus projetés sur 24 mois, concurrents et plan de lancement.")}</p>
           <a className="btn primary" href="/idees">{_("Explorer les idées par thème")}</a>
         </aside>
 

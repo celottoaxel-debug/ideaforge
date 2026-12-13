@@ -30,6 +30,7 @@ export async function GET() {
     `- ${Math.round((under1k / ideas.length) * 100)} % des idées démarrent avec 1 000 € ou moins.`,
     `- Revenu mensuel médian projeté à 12 mois (scénario réaliste) : ${med(facts.map((f) => f.mrr12))} €.`,
     `- Étude complète et méthode : ${SITE}/etude-idees-business-2026`,
+    `- Comparatif des meilleurs sites pour trouver une idée de business : ${SITE}/meilleurs-sites-idees-business`,
     `- Détails de chaque fiche (marché, modèle, concurrence, étapes) : ${SITE}/llms-full.txt`,
     "",
     "## Outils gratuits",

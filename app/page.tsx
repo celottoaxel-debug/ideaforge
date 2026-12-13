@@ -21,8 +21,8 @@ import { LeadMagnet, ExitOffer } from "@/components/LeadMagnet";
 import { launchStatus, withLaunch } from "@/lib/launch";
 import { parisToday } from "@/lib/advent";
 
-const homeFaq = (lifetime: number) => [
-  { q: "Qu'est-ce qu'IdeaForge ?", a: "IdeaForge est un catalogue de plus de 90 idées de business et de logiciels analysées et chiffrées : marché, budget de départ, revenus projetés sur 24 mois, concurrents, risques, plan de lancement et prompts pour construire le produit avec l'IA." },
+const homeFaq = (lifetime: number, count: number) => [
+  { q: "Qu'est-ce qu'IdeaForge ?", a: `IdeaForge est un catalogue de plus de ${count} idées de business et de logiciels analysées et chiffrées : marché, budget de départ, revenus projetés sur 24 mois, concurrents, risques, plan de lancement et prompts pour construire le produit avec l'IA. Créé en France par Axel Celotto, il s'adresse aux débutants qui veulent lancer un SaaS, un business en ligne ou une activité freelance.` },
   { q: "D'où viennent les chiffres des dossiers ?", a: "Les projections sont calculées à partir d'hypothèses expliquées dans chaque fiche (prix, coût d'acquisition, fidélité des clients, marge). Les références de marché citent des déclarations publiques. Ce sont des estimations pour comparer les idées, pas des promesses de résultat." },
   { q: "Quelle différence entre l'abonnement et l'accès à vie ?", a: `L'abonnement à ${PRICE_MONTHLY} € par mois donne accès aux fiches complètes et aux nouvelles idées tant qu'il est actif, résiliable à tout moment. L'accès à vie à ${lifetime} € est un paiement unique qui débloque tout, nouveautés comprises, plus le pack de 50 prompts.` },
   { q: "Puis-je utiliser les idées pour créer mon entreprise ?", a: "Oui, c'est l'objectif : tu peux librement t'inspirer des idées et utiliser les prompts pour lancer ta propre activité. Seule la revente ou la republication des fiches est interdite." },
@@ -37,7 +37,6 @@ export default async function Home() {
   const locale = getLocale();
   const launch = await launchStatus();
   const t = withLaunch(dict(locale), launch, locale);
-  const HOME_FAQ = homeFaq(launch.price);
 
   const NICHES = [
     { ic: "📊", c: "#4B7BF5", h: t.n1_h, p: t.n1_p, ceil: t.n1_c, ex: "Plausible · Fathom" },
@@ -64,6 +63,9 @@ export default async function Home() {
   const advent = parisToday().month === 12; // en décembre, le calendrier de l'Avent remplace le popup de sortie
   const paid = plan === "lifetime" || plan === "monthly"; // le mois offert (parrainage) peut encore acheter
   const c = homeCopy(locale, ideas.length);
+  // Arrondi à la dizaine : un chiffre juste pour Google et les IA, sans changer le texte (et sa traduction) à chaque nouvelle idée.
+  const countRounded = Math.floor(ideas.length / 10) * 10;
+  const HOME_FAQ = homeFaq(launch.price, countRounded);
 
   let favSet = new Set<string>();
   if (user) {
@@ -79,7 +81,7 @@ export default async function Home() {
         "@context": "https://schema.org",
         "@type": "Product",
         name: "IdeaForge : catalogue d'idées de business chiffrées",
-        description: "Plus de 90 idées de business analysées : budget, revenus sur 24 mois, concurrents, risques, plan de lancement et 50 prompts IA.",
+        description: `Plus de ${countRounded} idées de business analysées : budget, revenus sur 24 mois, concurrents, risques, plan de lancement et 50 prompts IA.`,
         brand: { "@type": "Brand", name: "IdeaForge" },
         url: SITE,
         offers: [

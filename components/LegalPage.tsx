@@ -49,7 +49,7 @@ export function LegalFooter() {
         <div className="brand"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</div>
         <nav className="foot-seo" aria-label={_("Idées de business par thème")}>
           {COLLECTIONS.map((c) => <a key={c.slug} href={`/idees/${c.slug}`}>{_(c.label)}</a>)}
-          <a href="/etude-idees-business-2026">{_("Étude 2026")}</a><a href="/quiz">{_("Quel business lancer ?")}</a><a href="/validate">{_("Valider une idée")}</a><a href="/prompts">{_("Prompts IA")}</a>
+          <a href="/etude-idees-business-2026">{_("Étude 2026")}</a><a href="/meilleurs-sites-idees-business">{_("Meilleurs sites d'idées")}</a><a href="/quiz">{_("Quel business lancer ?")}</a><a href="/validate">{_("Valider une idée")}</a><a href="/prompts">{_("Prompts IA")}</a>
         </nav>
         <p className="legal-links">
           <a href="/blog">{_("Blog")}</a> · <a href="/idees">{_("Idées par thème")}</a> · <a href="/mentions-legales">{_("Mentions légales")}</a> · <a href="/cgv">{_("CGV")}</a> · <a href="/confidentialite">{_("Confidentialité")}</a> · <a href="/compte">{_("Gérer / résilier mon abonnement")}</a>

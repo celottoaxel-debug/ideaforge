@@ -68,7 +68,7 @@ export async function runBlogAutopilot(force = false): Promise<AutopilotResult> 
     `- Pack de 50 prompts IA : ${SITE}/prompts`,
   ].join("\n");
 
-  const prompt = `Tu es rédacteur SEO pour IdeaForge (${SITE}), un site qui propose plus de 90 idées de business chiffrées (budget, revenus projetés, concurrents, plan de lancement) pour les entrepreneurs francophones.
+  const prompt = `Tu es rédacteur SEO pour IdeaForge (${SITE}), un site qui propose plus de 100 idées de business chiffrées (budget, revenus projetés, concurrents, plan de lancement) pour les entrepreneurs francophones.
 
 Rédige un article de blog complet en français sur le sujet : « ${topic} ».
 
