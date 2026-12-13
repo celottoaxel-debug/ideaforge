@@ -12,11 +12,18 @@ export function getLocale(): Locale {
     if (c && LOCALES.includes(c)) return c;
   } catch (e) { dyn(e); }
   try {
-    const al = headers().get("accept-language")?.slice(0, 2).toLowerCase();
+    const h = headers();
+    // Robots (Google, Perplexity, ChatGPT, Claude…) : toujours la version française, la langue
+    // de référence du site. Sinon un robot qui envoie « Accept-Language: en » indexe et cite
+    // la page en anglais sous l'URL française (vu sur Perplexity le 2026-12-13).
+    if (BOT_UA.test(h.get("user-agent") ?? "")) return "fr";
+    const al = h.get("accept-language")?.slice(0, 2).toLowerCase();
     if (al === "en" || al === "es") return al;
   } catch (e) { dyn(e); }
   return "fr";
 }
+
+const BOT_UA = /bot\b|bot\/|crawl|spider|slurp|perplexity|chatgpt|gptbot|oai-searchbot|claude|anthropic|google-extended|googleother|bingpreview|bytespider|ccbot|applebot|duckduck|yandex|baidu|petalbot|amazonbot|cohere|meta-externalagent|facebookexternalhit|linkedinbot|twitterbot|diffbot|youbot|mistral/i;
 
 type Dict = Record<string, string>;
 
