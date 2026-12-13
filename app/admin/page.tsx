@@ -4,6 +4,7 @@ import { isAdminEmail, PRICE_MONTHLY, PRICE_LIFETIME, euro } from "@/lib/admin";
 import AdminEmailTest from "@/components/AdminEmailTest";
 import AdminRunJobs from "@/components/AdminRunJobs";
 import AdminVisitors from "@/components/AdminVisitors";
+import AdminFunnel from "@/components/AdminFunnel";
 import AdminRelance from "@/components/AdminRelance";
 import { launchStatus } from "@/lib/launch";
 
@@ -132,6 +133,8 @@ export default async function AdminPage({ searchParams }: { searchParams: { p?: 
             </div>
           ))}
         </div>
+
+        <AdminFunnel />
 
         <AdminVisitors period={period} />
 
