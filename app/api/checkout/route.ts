@@ -6,6 +6,14 @@ import { attachReferral, hasReferralDiscount, ensureReferralCoupon, REF_COOKIE }
 import { launchStatus, ensureLaunchCoupon } from "@/lib/launch";
 import { readOffer, ensureOfferCoupon, OFFER_COOKIE } from "@/lib/offer";
 import { logFunnel, currentVisitor } from "@/lib/funnel";
+import { getLocale } from "@/lib/i18n";
+
+// Phrase affichée sous le bouton de paiement Stripe, dans la langue du visiteur.
+const SUBMIT_MSG = {
+  fr: "Garantie 14 jours satisfait ou remboursé, sur simple e-mail. Accès immédiat après paiement.",
+  en: "14-day money-back guarantee, just send an email. Instant access after payment.",
+  es: "Garantía de 14 días: satisfecho o reembolsado, con un simple correo. Acceso inmediato tras el pago.",
+} as const;
 
 // Crée une session de paiement Stripe.
 // body: { plan: "lifetime" | "monthly" }.
@@ -45,6 +53,7 @@ export async function POST(request: Request) {
 
   // Funnel : identifiant anonyme du visiteur, transmis à Stripe pour relier le paiement à la visite.
   const fv = currentVisitor() ?? "";
+  const locale = getLocale();
 
   try {
     const session = await stripe.checkout.sessions.create({
@@ -54,7 +63,9 @@ export async function POST(request: Request) {
         ? { client_reference_id: user.id, customer_email: user.email ?? undefined, metadata: { user_id: user.id, plan, fv } }
         : { metadata: { plan, guest: "1", fv }, ...(offerOk && offer ? { customer_email: offer.email } : {}), ...(plan === "lifetime" ? { customer_creation: "always" as const } : {}) }),
       // Rassure au moment de payer : la garantie s'affiche sous le bouton Stripe.
-      custom_text: { submit: { message: "Garantie 14 jours satisfait ou remboursé, sur simple e-mail. Accès immédiat après paiement." } },
+      custom_text: { submit: { message: SUBMIT_MSG[locale] } },
+      // Page Stripe dans la même langue que le site.
+      locale,
       success_url: `${site}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}/#pricing`,
       // Stripe n'accepte pas un coupon imposé ET la saisie d'un code promo en même temps.
