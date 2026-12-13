@@ -5,6 +5,7 @@ import { cookies } from "next/headers";
 import { attachReferral, hasReferralDiscount, ensureReferralCoupon, REF_COOKIE } from "@/lib/referral";
 import { launchStatus, ensureLaunchCoupon } from "@/lib/launch";
 import { readOffer, ensureOfferCoupon, OFFER_COOKIE } from "@/lib/offer";
+import { logFunnel, currentVisitor } from "@/lib/funnel";
 
 // Crée une session de paiement Stripe.
 // body: { plan: "lifetime" | "monthly" }.
@@ -42,13 +43,16 @@ export async function POST(request: Request) {
   if (!coupon && plan === "lifetime" && launch.active) coupon = await ensureLaunchCoupon();
   if (!coupon && user && (await hasReferralDiscount(user.id))) coupon = await ensureReferralCoupon();
 
+  // Funnel : identifiant anonyme du visiteur, transmis à Stripe pour relier le paiement à la visite.
+  const fv = currentVisitor() ?? "";
+
   try {
     const session = await stripe.checkout.sessions.create({
       mode: plan === "monthly" ? "subscription" : "payment",
       line_items: [{ price, quantity: 1 }],
       ...(user
-        ? { client_reference_id: user.id, customer_email: user.email ?? undefined, metadata: { user_id: user.id, plan } }
-        : { metadata: { plan, guest: "1" }, ...(offerOk && offer ? { customer_email: offer.email } : {}), ...(plan === "lifetime" ? { customer_creation: "always" as const } : {}) }),
+        ? { client_reference_id: user.id, customer_email: user.email ?? undefined, metadata: { user_id: user.id, plan, fv } }
+        : { metadata: { plan, guest: "1", fv }, ...(offerOk && offer ? { customer_email: offer.email } : {}), ...(plan === "lifetime" ? { customer_creation: "always" as const } : {}) }),
       // Rassure au moment de payer : la garantie s'affiche sous le bouton Stripe.
       custom_text: { submit: { message: "Garantie 14 jours satisfait ou remboursé, sur simple e-mail. Accès immédiat après paiement." } },
       success_url: `${site}/success?session_id={CHECKOUT_SESSION_ID}`,
@@ -59,6 +63,14 @@ export async function POST(request: Request) {
       expires_at: Math.floor(Date.now() / 1000) + 2 * 60 * 60,
       // Pour retrouver l'utilisateur quand l'abonnement mensuel est résilié.
       ...(plan === "monthly" ? { subscription_data: { metadata: { ...(user ? { user_id: user.id } : { guest: "1" }), plan } } } : {}),
+    });
+    await logFunnel("checkout_start", {
+      visitor: fv || null,
+      plan,
+      userId: user?.id ?? null,
+      email: user?.email ?? null,
+      ref: session.id,
+      meta: { coupon: coupon ?? null, guest: !user, livemode: session.livemode },
     });
     return NextResponse.json({ url: session.url });
   } catch (e) {

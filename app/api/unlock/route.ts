@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { findIdea } from "@/lib/seo";
+import { logFunnel } from "@/lib/funnel";
 
 // Fiche complète offerte : chaque inscrit peut débloquer gratuitement UNE fiche de son choix.
 export async function POST(request: Request) {
@@ -21,5 +22,6 @@ export async function POST(request: Request) {
     .select("id");
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   if (!data?.length) return NextResponse.json({ error: "used" }, { status: 409 });
+  await logFunnel("free_unlock", { path: `/idea/${id}`, userId: user.id, email: user.email, ref: user.id });
   return NextResponse.json({ ok: true });
 }

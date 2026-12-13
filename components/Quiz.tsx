@@ -4,6 +4,7 @@ import { useTx } from "@/components/I18n";
 import { useEffect, useMemo, useState } from "react";
 import { QUESTIONS, match, matchPercent, type QuizIdea } from "@/lib/quiz";
 import { quizResults } from "@/app/quiz/actions";
+import { trackEvent } from "@/components/Tracker";
 import CheckoutButton from "@/components/CheckoutButton";
 
 type Phase = "q" | "analyzing" | "email" | "results";
@@ -25,10 +26,11 @@ export default function Quiz({ ideas, price, full, total }: { ideas: QuizIdea[];
   const q = QUESTIONS[step];
 
   function choose(v: string) {
+    if (step === 0 && !Object.keys(answers).length) trackEvent("quiz_start");
     const next = { ...answers, [q.id]: v };
     setAnswers(next);
     if (step < QUESTIONS.length - 1) setStep(step + 1);
-    else setPhase("analyzing");
+    else { setPhase("analyzing"); trackEvent("quiz_done"); }
   }
 
   // « On analyse les idées… » : 2 s de calcul visible, le temps de créer l'attente du résultat

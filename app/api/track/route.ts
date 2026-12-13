@@ -1,6 +1,7 @@
-import { createHash } from "crypto";
 import { headers } from "next/headers";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
+import { sourceOf, visitorHash, logFunnel, CLIENT_EVENTS, type FunnelEvent } from "@/lib/funnel";
 
 export const dynamic = "force-dynamic";
 
@@ -19,30 +20,6 @@ function browser(ua: string) {
   if (/safari/i.test(ua)) return "Safari";
   return "Autre";
 }
-function sourceOf(ref: string, utm: string, self: string) {
-  if (utm) return utm.toLowerCase().slice(0, 40);
-  if (!ref) return "Direct";
-  try {
-    const h = new URL(ref).hostname.replace(/^www\./, "");
-    if (!h || h === self || h.endsWith(`.${self}`)) return "Direct";
-    if (/google\./.test(h)) return "Google";
-    if (/bing\./.test(h)) return "Bing";
-    if (/chatgpt\.com|openai\.com/.test(h)) return "ChatGPT";
-    if (/perplexity/.test(h)) return "Perplexity";
-    if (/claude\.ai/.test(h)) return "Claude";
-    if (/gemini\.google|bard\.google/.test(h)) return "Gemini";
-    if (/facebook|fb\.com/.test(h)) return "Facebook";
-    if (/instagram/.test(h)) return "Instagram";
-    if (/t\.co$|twitter|x\.com/.test(h)) return "X / Twitter";
-    if (/linkedin|lnkd\.in/.test(h)) return "LinkedIn";
-    if (/tiktok/.test(h)) return "TikTok";
-    if (/youtube|youtu\.be/.test(h)) return "YouTube";
-    if (/reddit/.test(h)) return "Reddit";
-    return h;
-  } catch {
-    return "Direct";
-  }
-}
 
 // Enregistre une page vue. Aucun cookie ni adresse IP stockés : le visiteur est un hachage
 // (IP + navigateur + date + secret) qui change chaque jour, comme les outils de mesure respectueux de la vie privée.
@@ -52,16 +29,30 @@ export async function POST(request: Request) {
     const ua = h.get("user-agent") || "";
     if (!ua || BOT.test(ua)) return new Response(null, { status: 204 });
 
-    let body: { p?: string; r?: string; u?: string } = {};
+    let body: { p?: string; r?: string; u?: string; e?: string; plan?: string } = {};
     try { body = JSON.parse(await request.text()); } catch {}
     const path = String(body.p || "/").split("?")[0].slice(0, 200);
     if (!path.startsWith("/") || path.startsWith("/api") || path.startsWith("/admin")) return new Response(null, { status: 204 });
 
     const self = (process.env.NEXT_PUBLIC_SITE_URL || "https://ideaforges.io").replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
     const ip = (h.get("x-forwarded-for") || "").split(",")[0].trim();
-    const day = new Date().toISOString().slice(0, 10);
-    const salt = process.env.EMAIL_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "ideaforge";
-    const visitor = createHash("sha256").update(`${salt}|${day}|${ip}|${ua}`).digest("hex").slice(0, 16);
+    const visitor = visitorHash(ip, ua);
+
+    // Étape du funnel envoyée par le navigateur (début / fin du quiz, clic sur un bouton d'achat)
+    if (body.e) {
+      const event = String(body.e) as FunnelEvent;
+      if (!CLIENT_EVENTS.includes(event)) return new Response(null, { status: 204 });
+      let user: { id: string; email?: string } | null = null;
+      try { user = (await createClient().auth.getUser()).data.user; } catch {}
+      await logFunnel(event, {
+        visitor,
+        path,
+        plan: body.plan === "monthly" || body.plan === "lifetime" ? body.plan : null,
+        userId: user?.id ?? null,
+        email: user?.email ?? null,
+      });
+      return new Response(null, { status: 204 });
+    }
     let city = h.get("x-vercel-ip-city") || null;
     try { if (city) city = decodeURIComponent(city); } catch {}
 

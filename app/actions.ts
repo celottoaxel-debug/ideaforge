@@ -1,5 +1,6 @@
 "use server";
 
+import { logFunnel, emailKey } from "@/lib/funnel";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { revalidatePath } from "next/cache";
@@ -74,6 +75,7 @@ export async function getTop10(formData: FormData) {
   if (error?.code === "23505" && process.env.SUPABASE_SERVICE_ROLE_KEY) {
     await createAdminClient().from("newsletter_subscribers").update({ unsubscribed_at: null }).ilike("email", email);
   }
+  await logFunnel("email", { email, ref: emailKey(email), meta: { via: src } });
   try { await sendTop10(email, locale); } catch (e) { console.error("[top10]", e); }
   return { ok: true };
 }

@@ -2,6 +2,7 @@
 
 import { useTx } from "@/components/I18n";
 import { useState } from "react";
+import { trackEvent } from "@/components/Tracker";
 
 export default function BuyLifetime({ label }: { label?: string }) {
   const _ = useTx();
@@ -11,6 +12,7 @@ export default function BuyLifetime({ label }: { label?: string }) {
 
   async function buy() {
     setLoading(true); setErr("");
+    trackEvent("buy_click", { plan: "lifetime" });
     try {
       const res = await fetch("/api/checkout", { method: "POST" });
       if (res.status === 401) { window.location.href = "/login"; return; }

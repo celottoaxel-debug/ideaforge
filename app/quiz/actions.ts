@@ -6,6 +6,7 @@ import { findIdea, SITE } from "@/lib/seo";
 import { sendEmail, emailEnabled } from "@/lib/email/resend";
 import { quizResultsEmail, lang } from "@/lib/email/templates";
 import { unsubUrl } from "@/lib/email/unsubscribe";
+import { logFunnel, emailKey } from "@/lib/funnel";
 
 /**
  * Fin du quiz : enregistre l'e-mail (newsletter, source « quiz »), puis envoie les 3 idées
@@ -24,6 +25,7 @@ export async function quizResults(email: string, ids: string[], answers: Record<
   const { error } = await admin.from("newsletter_subscribers").insert({ email, locale, source: "quiz" });
   if (error && error.code === "23505") await admin.from("newsletter_subscribers").update({ unsubscribed_at: null }).ilike("email", email);
   else if (error) console.error("[quiz] subscriber", error.message);
+  await logFunnel("email", { path: "/quiz", email, ref: emailKey(email), meta: { via: "quiz" } });
 
   // 2. Trace du profil pour la suite (relances, analyse) : facultatif, ne bloque jamais
   try {

@@ -2,6 +2,7 @@
 
 import { useTx } from "@/components/I18n";
 import { useState } from "react";
+import { trackEvent } from "@/components/Tracker";
 
 export default function CheckoutButton({
   plan,
@@ -22,6 +23,7 @@ export default function CheckoutButton({
 
   async function buy() {
     setLoading(true); setErr("");
+    trackEvent("buy_click", { plan: plan });
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",

@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 import { onSignIn } from "@/lib/email/flows";
+import { logFunnel } from "@/lib/funnel";
 import { cookies } from "next/headers";
 import { attachReferral, REF_COOKIE } from "@/lib/referral";
 
@@ -20,6 +21,10 @@ export async function GET(request: Request) {
     const { data, error } = await supabase.auth.verifyOtp({ token_hash, type });
     if (!error && data?.user) {
       await onSignIn(data.user.id, "email");
+      // Inscription (compte créé il y a moins de 3 jours) : une seule ligne par compte dans le funnel.
+      if (Date.now() - new Date(data.user.created_at).getTime() < 3 * 86_400_000) {
+        await logFunnel("signup", { userId: data.user.id, email: data.user.email, ref: data.user.id, meta: { via: next.includes("unlock=1") ? "quiz" : "email" } });
+      }
       const ref = cookies().get(REF_COOKIE)?.value;
       if (ref) await attachReferral(data.user.id, ref);
       const res = NextResponse.redirect(`${origin}${next}`);

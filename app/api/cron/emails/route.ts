@@ -17,6 +17,7 @@ export async function GET(request: Request) {
   }
   // Statistiques de visite : on ne garde que 13 mois (voir la politique de confidentialité).
   try { await createAdminClient().from("page_views").delete().lt("created_at", new Date(Date.now() - 395 * 86_400_000).toISOString()); } catch {}
+  try { await createAdminClient().from("funnel_events").delete().lt("created_at", new Date(Date.now() - 395 * 86_400_000).toISOString()); } catch {}
 
   // Blog : tâche Vercel séparée (/api/cron/blog, 7 h UTC), voir vercel.json.
   // Instagram : publication automatique désactivée le 08/12/2026 (Meta verrouillait le compte). Publication à la main depuis /admin/instagram.

@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
 import { onSignIn } from "@/lib/email/flows";
+import { logFunnel } from "@/lib/funnel";
 import { cookies } from "next/headers";
 import { attachReferral, REF_COOKIE } from "@/lib/referral";
 
@@ -18,6 +19,10 @@ export async function GET(request: Request) {
     if (!error) {
       // Première connexion : e-mail de bienvenue + alerte admin (ne fait rien les fois suivantes).
       if (data?.user) await onSignIn(data.user.id, data.user.app_metadata?.provider as string | undefined);
+      // Inscription (compte créé il y a moins de 3 jours) : une seule ligne par compte dans le funnel.
+      if (data?.user && Date.now() - new Date(data.user.created_at).getTime() < 3 * 86_400_000) {
+        await logFunnel("signup", { userId: data.user.id, email: data.user.email, ref: data.user.id, meta: { via: data.user.app_metadata?.provider ?? "oauth" } });
+      }
       // Venu par un lien de parrainage : on rattache le compte à son parrain.
       const ref = cookies().get(REF_COOKIE)?.value;
       if (data?.user && ref) await attachReferral(data.user.id, ref);
