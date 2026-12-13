@@ -98,10 +98,10 @@ export const organizationLd = {
   url: SITE,
   logo: `${SITE}/icon-512.png`,
   email: "ideasforges.io@gmail.com",
-  founder: { "@type": "Person", name: "Axel Celotto" },
+  founder: { "@type": "Person", name: "Axel Celotto", sameAs: ["https://www.linkedin.com/in/axel-celotto-465718444"] },
   description: "Catalogue d'idées de business et de SaaS analysées et chiffrées : budget de départ, revenus projetés sur 24 mois, concurrents et plan de lancement.",
   knowsAbout: ["idées de business", "création d'entreprise", "micro-SaaS", "business avec l'IA", "agents IA", "validation d'idée", "étude de marché"],
-  sameAs: ["https://www.instagram.com/ideasforge.io/"],
+  sameAs: ["https://www.instagram.com/ideasforge.io/", "https://www.tiktok.com/@celousaas", "https://www.youtube.com/@IDEASFORGEIO", "https://www.linkedin.com/in/axel-celotto-465718444"],
   address: { "@type": "PostalAddress", streetAddress: "Place Pasteur", postalCode: "83120", addressLocality: "Sainte-Maxime", addressCountry: "FR" },
 };
 

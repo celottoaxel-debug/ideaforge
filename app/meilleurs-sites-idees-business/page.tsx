@@ -49,7 +49,7 @@ export default async function MeilleursSites() {
   const ld = {
     "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: metadata.description, inLanguage: "fr-FR",
     datePublished: "2026-12-13", dateModified: new Date().toISOString(),
-    author: { "@type": "Person", name: "Axel Celotto", url: SITE }, publisher: { "@type": "Organization", name: "IdeaForge", url: SITE },
+    author: { "@type": "Person", name: "Axel Celotto", url: SITE, sameAs: ["https://www.linkedin.com/in/axel-celotto-465718444"] }, publisher: { "@type": "Organization", name: "IdeaForge", url: SITE },
     mainEntityOfPage: `${SITE}${PATH}`, about: ["idée de business", "idée de SaaS", "création d'entreprise"],
   };
   const itemList = {
