@@ -8,6 +8,8 @@ import { getLocale, dict } from "@/lib/i18n";
 import { IDEAS } from "@/lib/ideas";
 import CatalogGrid from "@/components/CatalogGrid";
 import CheckoutButton from "@/components/CheckoutButton";
+import BuyReassure from "@/components/BuyReassure";
+import { SAMPLE_HREF } from "@/lib/sample";
 import QuoteForm from "@/components/QuoteForm";
 import LangSwitcher from "@/components/LangSwitcher";
 import MobileMenuCloser from "@/components/MobileMenuCloser";
@@ -170,32 +172,37 @@ export default async function Home() {
       {(
         <section id="pricing" className="tint">
           <div className="wrap">
-            <div className="sec-head" data-reveal><span className="eyebrow">{c.ctaLife}</span><h2>{t.price_h2}</h2><p>{t.price_sub}</p></div>
+            <div className="sec-head" data-reveal><span className="eyebrow">{c.ctaLife}</span><h2>{_("Un paiement, tout débloqué, pour toujours")}</h2><p>{t.price_sub}</p></div>
             <div className="plans" data-reveal="stagger">
               <div className="plan">
                 <span className="pname">{t.p_monthly}</span>
-                <div className="price"><span className="amt">39€</span><span className="per">{t.per_month}</span></div>
+                <div className="price"><span className="amt">{PRICE_MONTHLY}€</span><span className="per">{t.per_month}</span></div>
                 <ul><li>{t.p_m_f1}</li><li>{t.p_m_f2}</li><li>{t.p_m_f3}</li></ul>
                 {paid
                   ? <span className="btn" style={{ justifyContent: "center", width: "100%" }}>{t.nav_member}</span>
                   : <CheckoutButton plan="monthly" label={t.p_m_cta} redirecting={t.redirecting} unavailable={t.pay_unavailable} className="btn" />}
               </div>
               <div className="plan feat">
-                <span className="badge">{t.most_chosen}</span>
+                <span className="badge">{_("Le plus avantageux")}</span>
                 <span className="pname">{t.p_life}</span>
                 <div className="price"><span className="amt">{launch.price}€</span>{launch.active && <span className="was">{launch.full}€</span>}</div>
                 {launch.active && <div className="launch-seats"><span>{_("🔥 Offre de lancement")}</span><b className="mono">{launch.remaining} / {50} {_("places restantes")}</b><i style={{ width: `${(launch.remaining / 50) * 100}%` }} /></div>}
                 <ul>
-                  <li>{t.p_l_f1}</li><li>{t.p_l_f2}</li><li>{t.p_l_f3}</li><li>{t.p_l_f4}</li>
+                  <li>{_("Les {n} fiches complètes débloquées, pour toujours", { n: ideas.length })}</li>
+                  <li>{_("Pour chaque idée : revenus sur 24 mois, concurrents, risques et feuille de route de 12 semaines")}</li>
+                  <li>{_("Le prompt « Lancer avec Claude » pour construire ton produit avec l'IA")}</li>
+                  <li>{t.p_l_f3}</li>
+                  <li>{_("Les nouvelles idées de chaque semaine, incluses à vie")}</li>
                   <li className="bonus">{t.p_l_b1}</li><li className="bonus">{t.p_l_b2}</li>
                 </ul>
                 <div className="compare">{t.compare}</div>
                 {paid
                   ? <span className="btn primary" style={{ justifyContent: "center", width: "100%" }}>{t.nav_member}</span>
                   : <CheckoutButton plan="lifetime" label={t.p_l_cta} redirecting={t.redirecting} unavailable={t.pay_unavailable} />}
-                <div className="guarantee">{t.guarantee}</div>
               </div>
             </div>
+            <p className="plans-vs">{_("Mensuel : {m} €/mois, résiliable en 1 clic depuis ton compte. À vie : {p} € une seule fois, sans abonnement caché.", { m: PRICE_MONTHLY, p: launch.price })} <a href={SAMPLE_HREF}>{_("👀 Voir un exemple de fiche complète")}</a></p>
+            <BuyReassure sample={false} />
             <div className="places">
               <div className="places-note" style={{ marginTop: 0, textAlign: "center" }}>{t.places_note}</div>
             </div>

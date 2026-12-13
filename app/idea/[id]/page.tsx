@@ -20,6 +20,9 @@ import Checklist from "@/components/Checklist";
 import RevenueCalc from "@/components/RevenueCalc";
 import LangSwitcher from "@/components/LangSwitcher";
 import FreeUnlock from "@/components/FreeUnlock";
+import BuyReassure from "@/components/BuyReassure";
+import { SAMPLE_IDEA_ID, SAMPLE_HREF } from "@/lib/sample";
+import { logFunnel } from "@/lib/funnel";
 import InlineUnlock from "@/components/InlineUnlock";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { launchStatus, withLaunch } from "@/lib/launch";
@@ -82,15 +85,20 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
   }
   // Retour du lien e-mail (quiz ou déblocage sur la fiche) avec ?unlock=1 : on débloque tout de suite la fiche offerte.
   let justUnlocked = false;
-  if (searchParams?.unlock === "1" && user && !paidMember && !freeUnlockId) {
+  if (searchParams?.unlock === "1" && user && !paidMember && !freeUnlockId && it.id !== SAMPLE_IDEA_ID) {
     try {
       const { data } = await createAdminClient().from("profiles")
         .update({ free_unlock_id: it.id, free_unlock_at: new Date().toISOString() })
         .eq("id", user.id).is("free_unlock_id", null).select("id");
-      if (data?.length) { freeUnlockId = it.id; justUnlocked = true; }
+      if (data?.length) {
+        freeUnlockId = it.id; justUnlocked = true;
+        await logFunnel("free_unlock", { path: `/idea/${it.id}`, userId: user.id, email: user.email, ref: user.id, meta: { via: "lien e-mail" } });
+      }
     } catch (e) { console.error("[unlock] auto", e); }
   }
-  const member = paidMember || freeUnlockId === it.id;
+  // Fiche exemple : ouverte à tous, pour voir ce que contient une fiche complète avant d'acheter.
+  const isSample = it.id === SAMPLE_IDEA_ID;
+  const member = paidMember || freeUnlockId === it.id || isSample;
   const launchNow = await launchStatus();
   const GIFT = {
     fr: { out: "🎁 Crée ton compte gratuit : 1 fiche complète offerte", outBtn: "Créer mon compte et débloquer cette fiche", can: "🎁 Ta fiche complète offerte t'attend", canSub: "Tu peux débloquer gratuitement une fiche de ton choix. Celle-ci ?", used: "Tu as déjà utilisé ta fiche offerte", or: "ou débloque toutes les fiches" },
@@ -197,7 +205,16 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
 
         <section className="dsec"><h2>{t.d_market}</h2><p>{member ? L.market : (L.market || "").slice(0, 150) + "…"}</p></section>
 
-        {!paidMember && freeUnlockId === it.id && (
+        {!paidMember && isSample && (
+          <div className="welcome-up" style={{ margin: "18px 0 8px", padding: "18px 20px", borderRadius: 18, border: "2px solid var(--green)", background: "var(--green-wash)", display: "grid", gap: 10 }}>
+            <b style={{ fontSize: 18 }}>{_("👀 Fiche exemple, ouverte à tous")}</b>
+            <span style={{ color: "var(--ink-2)" }}>{_("Voici exactement ce que contient chaque fiche complète : modèle de revenus, concurrence, étapes de lancement et prompt « Lancer avec Claude ».")} {_("L'accès à vie débloque toutes les fiches, le pack de 50 prompts et chaque nouvelle idée")}{launchNow.active ? _(", pour {p} € au lieu de {f} €", { p: launchNow.price, f: launchNow.full }) : _(", pour {p} €", { p: launchNow.price })}{_(". Une seule fois, garanti 14 jours.")}</span>
+            <div style={{ maxWidth: 340 }}>
+              <CheckoutButton plan="lifetime" label={_("Tout débloquer pour {p} € →", { p: launchNow.price })} redirecting={t.redirecting} unavailable={t.pay_unavailable} />
+            </div>
+          </div>
+        )}
+        {!paidMember && !isSample && freeUnlockId === it.id && (
           <div className="welcome-up" style={{ margin: "18px 0 8px", padding: "18px 20px", borderRadius: 18, border: "2px solid var(--green)", background: "var(--green-wash)", display: "grid", gap: 10 }}>
             <b style={{ fontSize: 18 }}>{justUnlocked ? _("🎉 Ta fiche offerte est débloquée.") : _("🎁 Cette fiche est ta fiche offerte.")} {_("Tu veux les autres ?")}</b>
             <span style={{ color: "var(--ink-2)" }}>{_("L'accès à vie débloque toutes les fiches, le pack de 50 prompts et chaque nouvelle idée")}{launchNow.active ? _(", pour {p} € au lieu de {f} €", { p: launchNow.price, f: launchNow.full }) : _(", pour {p} €", { p: launchNow.price })}{_(". Une seule fois, garanti 14 jours.")}</span>
@@ -219,6 +236,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
             {proof && locale === "fr" && <p className="gate-proof">Tu as vu la preuve. Le plan pour te lancer est dans la fiche complète.</p>}
             <h2>{t.gate_title}</h2>
             <p style={{ color: "var(--ink-2)", maxWidth: "42ch", margin: "0 auto" }}>{t.gate_sub}</p>
+            <a className="reassure-sample" href={SAMPLE_HREF}>{_("👀 Voir un exemple de fiche complète")}</a>
             {GIFT && (
               <div className="gift">
                 {!user ? (
@@ -241,6 +259,7 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
             <div style={{ maxWidth: 320, margin: "10px auto 0" }}>
               <CheckoutButton plan="lifetime" label={t.p_l_cta} redirecting={t.redirecting} unavailable={t.pay_unavailable} />
             </div>
+            <BuyReassure compact sample={false} />
           </div>
         )}
         {!member && <div className="lm-narrow" style={{ margin: "30px 0" }}><LeadMagnet locale={locale} /></div>}
