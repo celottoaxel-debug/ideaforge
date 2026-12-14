@@ -10,6 +10,7 @@ import { askClaude } from "@/lib/anthropic";
 import { listBusinesses, loadBusiness, type BusinessRow } from "./load";
 import { businessFacts, AI_LANG, AI_RULES } from "./facts";
 import { digestEmail, reminderEmail, type DigestAi } from "./digest-email";
+import { contentThisWeek } from "@/lib/content/week";
 import { hasDigest, REMINDER_AFTER_DAYS, STOP_REMINDERS_AFTER_DAYS, BUSINESS_AI_MODEL } from "./settings";
 
 const DAY = 86_400_000;
@@ -61,6 +62,8 @@ export async function runBusinessDigest(o: { dry?: boolean; only?: string; to?: 
       const int = (n: number) => Math.round(n).toLocaleString(tag);
       const unsub = unsubUrl(pr.email);
       const link = `${site}/mon-business?b=${b.id}`;
+      const content = await contentThisWeek(admin, b.id);
+      const contentLink = `${site}/mon-business/contenu?b=${b.id}&vue=semaine`;
       const last = x.tracked.lastWeek;
       const lastAt = Date.parse((last ?? b.created_at.slice(0, 10)) + "T12:00:00");
       const idle = Date.now() - lastAt;
@@ -69,12 +72,12 @@ export async function runBusinessDigest(o: { dry?: boolean; only?: string; to?: 
         // Rappel amical, au plus toutes les 2 semaines, et plus du tout après 8 semaines sans rien.
         if (idle > STOP_REMINDERS_AFTER_DAYS * DAY) { stats.skipped++; continue; }
         if (!o.only && m.last_digest_at && Date.now() - Date.parse(m.last_digest_at) < 13 * DAY) { stats.skipped++; continue; }
-        mail = reminderEmail({ T, l: locale, site, unsub, name: b.name, link, lastWeek: last ? new Date(last + "T12:00:00").toLocaleDateString(tag, { day: "numeric", month: "long" }) : null });
+        mail = reminderEmail({ T, l: locale, site, unsub, name: b.name, link, lastWeek: last ? new Date(last + "T12:00:00").toLocaleDateString(tag, { day: "numeric", month: "long" }) : null, content, contentLink });
         kind = "reminder";
       } else if (!last) { stats.skipped++; continue; } // business tout neuf, sans chiffres : on attend
       else {
         const k = x.tracked.kpi;
-        mail = digestEmail({ T, l: locale, site, unsub, name: b.name, link, money, int, ai: await aiDigest(businessFacts(b, x), locale),
+        mail = digestEmail({ T, l: locale, site, unsub, name: b.name, link, money, int, content, contentLink, ai: await aiDigest(businessFacts(b, x), locale),
           n: { clients: [k.clients.real, k.clients.plan], revenue: [k.revenue.weeks ? k.revenue.real : null, k.revenue.weeks ? k.revenue.plan : k.revenue.planMonth], cash: [k.cash.real, k.cash.plan] } });
         kind = "digest";
       }

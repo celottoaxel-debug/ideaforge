@@ -9,6 +9,7 @@ import { contentUsage, nextMonthStart } from "@/lib/content/usage";
 import ContentPlanForm from "@/components/ContentPlanForm";
 import ContentItemCard from "@/components/ContentItemCard";
 import type { Detail } from "@/lib/content/detail";
+import { mondayOf } from "@/lib/business/track";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60; // l'appel IA du calendrier
@@ -17,7 +18,7 @@ export const metadata: Metadata = { title: "Mon plan de contenu", robots: { inde
 type Item = { id: string; day: string; time: string | null; network: string; format: string; goal: string; title: string; angle: string | null; status: string; detail: Detail | null };
 const NET: Record<string, string> = { instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn", facebook: "Facebook" };
 
-export default async function ContentPage({ searchParams }: { searchParams?: { b?: string; nouveau?: string } }) {
+export default async function ContentPage({ searchParams }: { searchParams?: { b?: string; nouveau?: string; vue?: string } }) {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect(`/login?next=${encodeURIComponent("/mon-business/contenu")}`);
@@ -46,6 +47,40 @@ export default async function ContentPage({ searchParams }: { searchParams?: { b
   const regenNote = Number.isFinite(u.lim.regensPerMonth) ? _("Régénérations restantes ce mois-ci : {n}", { n: u.regensLeft }) : "";
   const showForm = !cp || searchParams?.nouveau === "1";
 
+  const vue = searchParams?.vue === "mois" || searchParams?.vue === "liste" ? searchParams.vue : "semaine";
+  const href = (v: string) => `/mon-business/contenu?b=${b.id}&vue=${v}`;
+  const card = (it: Item) => (
+    <div key={it.id} id={`c-${it.id}`} style={{ scrollMarginTop: 80 }}>
+      <ContentItemCard regenNote={regenNote} item={{
+        id: it.id, when: `${dayTxt(it.day)}${it.time ? ` · ${it.time.slice(0, 5)}` : ""}`, net: NET[it.network] ?? it.network, fmt: FORMAT[it.format] ?? it.format,
+        goal: it.goal, goalLabel: GOAL[it.goal] ?? it.goal, title: it.title, angle: it.angle, status: it.status, detail: it.detail,
+      }} />
+    </div>
+  );
+
+  // « Cette semaine » : du lundi au dimanche de la semaine en cours.
+  const today = new Date().toISOString().slice(0, 10);
+  const mon = mondayOf();
+  const sun = (() => { const d = new Date(mon + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 6); return d.toISOString().slice(0, 10); })();
+  const thisWeek = items.filter((it) => it.day >= mon && it.day <= sun);
+  const todo = thisWeek.filter((it) => it.status !== "publie").length;
+
+  // Calendrier : un mois par mois couvert par le plan, semaines du lundi au dimanche.
+  const byDay = new Map<string, Item[]>();
+  items.forEach((it) => byDay.set(it.day, [...(byDay.get(it.day) ?? []), it]));
+  const months = [...new Set(items.map((it) => it.day.slice(0, 7)))];
+  const SHORT: Record<string, string> = { instagram: "IG", tiktok: "TT", linkedin: "IN", facebook: "FB" };
+  const weekdays = Array.from({ length: 7 }, (_x, i) => new Date(Date.UTC(2024, 0, 1 + i, 12)).toLocaleDateString(tag, { weekday: "short" }));
+  const monthGrid = (ym: string) => {
+    const [y, m] = ym.split("-").map(Number);
+    const first = new Date(Date.UTC(y, m - 1, 1, 12));
+    const lead = (first.getUTCDay() + 6) % 7;
+    const days = new Date(Date.UTC(y, m, 0, 12)).getUTCDate();
+    const cells: (string | null)[] = [...Array(lead).fill(null), ...Array.from({ length: days }, (_x, i) => `${ym}-${String(i + 1).padStart(2, "0")}`)];
+    while (cells.length % 7) cells.push(null);
+    return cells;
+  };
+
   // Regroupement par semaine (à partir du 1er jour du plan).
   const weeks: Item[][] = [];
   if (cp) items.forEach((it) => { const w = Math.floor((Date.parse(it.day) - Date.parse(cp.start_date)) / (7 * 86_400_000)); (weeks[w] ??= []).push(it); });
@@ -73,17 +108,51 @@ export default async function ContentPage({ searchParams }: { searchParams?: { b
               {cp.focus && <small>{FOCUS[cp.focus]}</small>}
               {!showForm && <small><a href={`/mon-business/contenu?b=${b.id}&nouveau=1`}>{_("Créer un nouveau plan")}</a> · {left}</small>}
             </div>
-            {weeks.map((w, i) => w && (
+            <nav className="mb-tabs" aria-label={_("Affichage")}>
+              <a className={vue === "semaine" ? "on" : ""} href={href("semaine")}>{_("Cette semaine")}</a>
+              <a className={vue === "mois" ? "on" : ""} href={href("mois")}>{_("Calendrier")}</a>
+              <a className={vue === "liste" ? "on" : ""} href={href("liste")}>{_("Tout le plan")}</a>
+            </nav>
+
+            {vue === "semaine" && (
+              <section>
+                <div className="cp-week">{_("Cette semaine : {n} contenu(s) prévu(s), {t} pas encore publié(s)", { n: thisWeek.length, t: todo })}</div>
+                {thisWeek.length
+                  ? <div className="cp-list">{thisWeek.map(card)}</div>
+                  : <p style={{ color: "var(--ink-2)", fontSize: 14 }}>{items.length && items[items.length - 1].day < mon ? _("Ton plan est terminé : crée ton plan du mois suivant.") : _("Rien de prévu cette semaine dans ce plan.")} <a href={href("liste")}>{_("Voir tout le plan")}</a></p>}
+              </section>
+            )}
+
+            {vue === "mois" && months.map((ym) => (
+              <section key={ym} style={{ marginBottom: 18 }}>
+                <div className="cp-week">{new Date(ym + "-15T12:00:00").toLocaleDateString(tag, { month: "long", year: "numeric" })}</div>
+                <div className="cal">
+                  {weekdays.map((w) => <div key={w} className="cal-h">{w}</div>)}
+                  {monthGrid(ym).map((d, i) => {
+                    if (!d) return <div key={i} className="cal-c empty" />;
+                    const list = byDay.get(d) ?? [];
+                    const inner = (
+                      <>
+                        <span className="cal-n">{Number(d.slice(8))}</span>
+                        {list.slice(0, 3).map((it) => <span key={it.id} className={`cal-i ${it.goal} st-${it.status}`} title={`${NET[it.network]} · ${FORMAT[it.format]} · ${it.title}`}>{SHORT[it.network]}<em> {FORMAT[it.format]}</em></span>)}
+                        {list.length > 3 && <span className="cal-more">+{list.length - 3}</span>}
+                      </>
+                    );
+                    return list.length
+                      ? <a key={i} className={`cal-c ${d === today ? "today" : ""}`} href={`${href("liste")}#c-${list[0].id}`}>{inner}</a>
+                      : <div key={i} className={`cal-c ${d === today ? "today" : ""}`}>{inner}</div>;
+                  })}
+                </div>
+              </section>
+            ))}
+            {vue === "mois" && (
+              <p className="cal-legend"><span className="cal-i visibilite">{GOAL.visibilite}</span> <span className="cal-i confiance">{GOAL.confiance}</span> <span className="cal-i vente">{GOAL.vente}</span> · {_("IG Instagram, TT TikTok, IN LinkedIn, FB Facebook. Touche un jour pour voir ses contenus.")}</p>
+            )}
+
+            {vue === "liste" && weeks.map((w, i) => w && (
               <section key={i}>
                 <div className="cp-week">{_("Semaine {n}", { n: i + 1 })}</div>
-                <div className="cp-list">
-                  {w.map((it) => (
-                    <ContentItemCard key={it.id} regenNote={regenNote} item={{
-                      id: it.id, when: `${dayTxt(it.day)}${it.time ? ` · ${it.time.slice(0, 5)}` : ""}`, net: NET[it.network] ?? it.network, fmt: FORMAT[it.format] ?? it.format,
-                      goal: it.goal, goalLabel: GOAL[it.goal] ?? it.goal, title: it.title, angle: it.angle, status: it.status, detail: it.detail,
-                    }} />
-                  ))}
-                </div>
+                <div className="cp-list">{w.map(card)}</div>
               </section>
             ))}
             <p style={{ color: "var(--ink-3)", fontSize: 12.5, marginTop: 14 }}>{_("Horaires conseillés en heure locale : 12–13 h et 18–21 h, meilleurs jours du mardi au jeudi.")}</p>

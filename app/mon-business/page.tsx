@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getPlan } from "@/lib/plan";
 import { limitsOf } from "@/lib/business/settings";
 import { demoBusiness } from "@/lib/business/demo";
+import { contentThisWeek } from "@/lib/content/week";
 import { listBusinesses, loadBusiness } from "@/lib/business/load";
 import { mondayOf } from "@/lib/business/track";
 import { lineChart } from "@/lib/dossier/svg";
@@ -31,6 +32,7 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
     { t: _("Revoir ton prix d'entrée avec 3 clients"), d: _("Exemple : quand le chiffre d'affaires suit mais pas le nombre de clients.") },
   ] }, priorities_at: null } : null);
   const x = real ? await loadBusiness(supabase, real) : d;
+  const weekCount = real ? await contentThisWeek(supabase, real.id) : null;
 
   const tag = localeTag();
   const money = (n: number) => new Intl.NumberFormat(tag, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(Math.round(n));
@@ -156,9 +158,9 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
         <div className="launch-cta" style={{ margin: "22px 0" }}>
           <div>
             <b style={{ fontSize: 17 }}>{_("📅 Mon plan de contenu")}</b>
-            <span>{_("30 jours de réels, carrousels et posts préparés à partir de ton business et de tes chiffres.")}</span>
+            <span>{weekCount != null ? _("Cette semaine : {n} contenu(s) prévu(s).", { n: weekCount }) : _("30 jours de réels, carrousels et posts préparés à partir de ton business et de tes chiffres.")}</span>
           </div>
-          <a className="btn" href={demo ? "/#pricing" : `/mon-business/contenu?b=${b.id}`}>{_("Créer mon plan du mois →")}</a>
+          <a className="btn" href={demo ? "/#pricing" : `/mon-business/contenu?b=${b.id}`}>{weekCount != null ? _("Voir mon plan de contenu →") : _("Créer mon plan du mois →")}</a>
         </div>
 
         <section className="dsec">
