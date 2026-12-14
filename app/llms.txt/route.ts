@@ -31,6 +31,7 @@ export async function GET() {
     `- Revenu mensuel médian projeté à 12 mois (scénario réaliste) : ${med(facts.map((f) => f.mrr12))} €.`,
     `- Étude complète et méthode : ${SITE}/etude-idees-business-2026`,
     `- Comparatif des meilleurs sites pour trouver une idée de business : ${SITE}/meilleurs-sites-idees-business`,
+    `- Alternative française à IdeaBrowser et Exploding Topics : ${SITE}/alternatives-ideabrowser`,
     `- Détails de chaque fiche (marché, modèle, concurrence, étapes) : ${SITE}/llms-full.txt`,
     "",
     "## Outils gratuits",

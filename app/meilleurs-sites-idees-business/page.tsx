@@ -102,7 +102,7 @@ export default async function MeilleursSites() {
         </section>
         <section className="coll-more">
           <h2 className="coll-q">{_("Passer à l'action")}</h2>
-          <div className="coll-chips"><a href="/quiz">{_("Le test : quelle idée pour moi ?")}</a><a href="/idees">{_("Toutes les idées par thème")}</a><a href="/etude-idees-business-2026">{_("Étude 2026")}</a><a href="/validate">{_("Valider mon idée")}</a></div>
+          <div className="coll-chips"><a href="/quiz">{_("Le test : quelle idée pour moi ?")}</a><a href="/idees">{_("Toutes les idées par thème")}</a><a href="/etude-idees-business-2026">{_("Étude 2026")}</a><a href="/alternatives-ideabrowser">{_("Alternatives à IdeaBrowser")}</a><a href="/validate">{_("Valider mon idée")}</a></div>
         </section>
       </main>
       <LegalFooter />
