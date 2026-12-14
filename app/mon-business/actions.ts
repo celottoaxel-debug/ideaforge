@@ -14,6 +14,7 @@ import { mondayOf } from "@/lib/business/track";
 import { askClaude, extractJsonArray } from "@/lib/anthropic";
 import { getLocale } from "@/lib/i18n";
 import { revalidatePath } from "next/cache";
+import { businessFacts, AI_LANG, AI_RULES } from "@/lib/business/facts";
 
 export type FormState = { error?: string };
 
@@ -97,7 +98,6 @@ export async function saveWeek(_prev: WeekState, fd: FormData): Promise<WeekStat
 
 // ---------- 3 priorités de la semaine (IA) ----------
 export type PrioState = { ok?: boolean; error?: string };
-const LANG: Record<string, string> = { fr: "en français, en tutoyant", en: "in English, informal \"you\"", es: "en español, tuteando" };
 
 export async function refreshPriorities(_prev: PrioState, fd: FormData): Promise<PrioState> {
   const supabase = createClient();
@@ -116,25 +116,10 @@ export async function refreshPriorities(_prev: PrioState, fd: FormData): Promise
   }
   const x = await loadBusiness(supabase, b);
   if (!x) return { error: _("Idée introuvable.") };
-  const { it, dossier, h, tracked: t } = x;
-  const k = t.kpi;
-  const r = (v: number | null) => (v == null ? "pas encore saisi" : String(Math.round(v)));
-  const facts = [
-    `Business : ${b.name}${b.market ? ` (marché : ${b.market})` : ""}. Idée de départ : ${it.title}.`,
-    dossier.persona ? `Client idéal : ${dossier.persona}. Problème payé : ${dossier.pain}.` : "",
-    `Hypothèses : prix moyen ${h.price} €, coûts fixes ${h.fixed} €/mois, budget ${h.budget} €, objectif ${h.target} clients à 12 mois, coût d'acquisition ${h.cac} €.`,
-    `Mois en cours depuis le lancement : ${t.current + 1}. Semaines saisies : ${x.metrics.length}.`,
-    `Clients actifs : réel ${r(k.clients.real)}, prévu ${Math.round(k.clients.plan)}.`,
-    `Chiffre d'affaires du mois : réel ${r(k.revenue.real)} €, prévu sur la même période ${Math.round(k.revenue.plan)} €.`,
-    `Trésorerie (départ = −budget) : réelle ${r(k.cash.real)} €, prévue ${Math.round(k.cash.plan)} €.`,
-    `Premier mois rentable prévu : ${k.breakEven.plan ?? "après 24 mois"}.`,
-    x.metrics.slice(-3).filter((m) => m.note).map((m) => `Note de la semaine du ${m.week_start} : ${m.note}`).join("\n"),
-    (it.steps ?? []).length ? `Feuille de route de l'idée :\n${(it.steps ?? []).map((s, i) => `${i + 1}. ${s}`).join("\n")}` : "",
-    dossier.channels.length ? `Canaux d'acquisition conseillés : ${dossier.channels.map((c) => c[0]).join(", ")}.` : "",
-  ].filter(Boolean).join("\n");
+  const facts = businessFacts(b, x);
   const prompt = `Tu es le coach d'un entrepreneur débutant. Voici les données réelles de son business :\n${facts}\n\n` +
-    `Donne-lui ses 3 priorités pour cette semaine, ${LANG[getLocale()] ?? LANG.fr}. Pars de l'écart entre le prévu et le réel (ou, sans chiffres saisis, de la feuille de route) et choisis les actions qui le rapprochent le plus vite de son plan.\n` +
-    `Règles : actions concrètes faisables en une semaine ; n'invente AUCUN chiffre (utilise seulement ceux ci-dessus) ; aucune promesse de revenus ; phrases simples, sans jargon ni tiret cadratin.\n` +
+    `Donne-lui ses 3 priorités pour cette semaine, ${AI_LANG[getLocale()] ?? AI_LANG.fr}. Pars de l'écart entre le prévu et le réel (ou, sans chiffres saisis, de la feuille de route) et choisis les actions qui le rapprochent le plus vite de son plan.\n` +
+    `Actions concrètes faisables en une semaine. ${AI_RULES}\n` +
     `Réponds uniquement avec un tableau JSON de 3 objets : [{"t": "action en 10 mots max", "d": "pourquoi et comment, 1 ou 2 phrases"}]`;
   let items: { t: string; d: string }[];
   try {

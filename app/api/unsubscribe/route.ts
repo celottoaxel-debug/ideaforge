@@ -30,7 +30,7 @@ export async function GET(request: Request) {
   const site = siteUrl();
   const title = ok ? "C'est fait, tu es désabonné" : "Lien invalide";
   const sub = ok
-    ? "Tu ne recevras plus nos relances ni le drop hebdo. Les e-mails liés à ton compte (connexion, paiement) continuent d'arriver."
+    ? "Tu ne recevras plus nos relances, le drop hebdo ni le point hebdo « Mon business ». Les e-mails liés à ton compte (connexion, paiement) continuent d'arriver."
     : "Ce lien de désinscription n'est pas valide. Réponds simplement à un de nos e-mails et on s'en occupe.";
   const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — IdeaForge</title></head>
 <body style="margin:0;background:#f4f5f2;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0c1512">

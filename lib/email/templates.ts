@@ -25,11 +25,11 @@ export function button(label: string, href: string) {
 <a href="${href}" style="display:inline-block;padding:14px 26px;font-family:${FONT};font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:12px">${label}</a></td></tr></table>`;
 }
 
-const h1 = (s: string) => `<h1 style="margin:0 0 12px;font-family:${FONT};font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;color:${C.ink}">${s}</h1>`;
-const p = (s: string) => `<p style="margin:0 0 14px;font-family:${FONT};font-size:16px;line-height:1.6;color:${C.ink2}">${s}</p>`;
-const eyebrow = (s: string) => `<div style="margin:0 0 10px;font-family:${FONT};font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${C.green}">${s}</div>`;
+export const h1 = (s: string) => `<h1 style="margin:0 0 12px;font-family:${FONT};font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;color:${C.ink}">${s}</h1>`;
+export const p = (s: string) => `<p style="margin:0 0 14px;font-family:${FONT};font-size:16px;line-height:1.6;color:${C.ink2}">${s}</p>`;
+export const eyebrow = (s: string) => `<div style="margin:0 0 10px;font-family:${FONT};font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:${C.green}">${s}</div>`;
 
-function list(items: string[]) {
+export function list(items: string[]) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 4px;width:100%">${items
     .map(
       (it, i) => `<tr><td valign="top" style="width:30px;padding:7px 0"><div style="width:22px;height:22px;border-radius:7px;background:${C.greenWash};color:${C.greenDeep};font-family:${FONT};font-size:12px;font-weight:700;line-height:22px;text-align:center">${i + 1}</div></td>
@@ -96,7 +96,7 @@ function toText(html: string) {
     .replace(/[ \t]+/g, " ").replace(/\n\s*\n\s*\n+/g, "\n\n").trim();
 }
 
-function done(subject: string, html: string): Rendered {
+export function done(subject: string, html: string): Rendered {
   return { subject, html, text: toText(html) };
 }
 

@@ -19,6 +19,10 @@
     {
       "path": "/api/cron/translate",
       "schedule": "*/5 * * * *"
+    },
+    {
+      "path": "/api/cron/mon-business",
+      "schedule": "0 7 * * 1"
     }
   ],
   "functions": {
@@ -31,6 +35,9 @@
       "maxDuration": 300
     },
     "app/api/cron/translate/route.ts": {
+      "maxDuration": 300
+    },
+    "app/api/cron/mon-business/route.ts": {
       "maxDuration": 300
     }
   }

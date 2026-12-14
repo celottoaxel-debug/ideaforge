@@ -22,3 +22,10 @@ export const prioritiesEveryHours = (plan: string | null) => (plan ? PRIORITIES_
 
 /** Modèle IA économique utilisé par « Mon business » (surclassable par variable d'environnement). */
 export const BUSINESS_AI_MODEL = process.env.ANTHROPIC_BUSINESS_MODEL || "claude-haiku-5-5";
+
+/** Point hebdo par e-mail (le lundi) : offres qui le reçoivent. */
+export const WEEKLY_DIGEST: Record<string, boolean> = { free: false, bonus: true, lifetime: true, monthly: true };
+/** Sans chiffres depuis ce nombre de jours : e-mail de rappel à la place du bilan. */
+export const REMINDER_AFTER_DAYS = 14;
+/** Après ce nombre de jours sans aucune saisie, on arrête les rappels (pas de harcèlement). */
+export const STOP_REMINDERS_AFTER_DAYS = 56;
