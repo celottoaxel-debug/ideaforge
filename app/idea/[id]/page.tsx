@@ -213,6 +213,16 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
           return <div dangerouslySetInnerHTML={{ __html: renderDossier(it!, dossier, { member, generic, T: _ }) }} />;
         })()}
 
+        {paidMember && (
+          <div className="launch-cta">
+            <div>
+              <b style={{ fontSize: 18 }}>{_("🚀 Tu veux te lancer pour de vrai ?")}</b>
+              <span>{_("Mets tes propres chiffres, puis compare chaque semaine le prévu et le réel.")}</span>
+            </div>
+            <a className="btn" href={`/mon-business/nouveau?idee=${encodeURIComponent(it.id)}`}>{_("Je lance ce business →")}</a>
+          </div>
+        )}
+
         <section className="dsec"><h2>{t.proof_h}</h2><p style={{ color: "var(--ink-2)", fontSize: 14, marginBottom: 10 }}>{t.proof_sub}</p><ProofPanel it={it!} t={t} /></section>
 
         <section className="dsec"><h2>{t.calc_h}</h2><RevenueCalc t={t} defaultPrice={29} /></section>

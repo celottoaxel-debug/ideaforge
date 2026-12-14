@@ -1351,3 +1351,23 @@ footer .brand { color: var(--ink); }
 .topbuy-btn .buy-terms{font-size:12px;margin:6px 0 0;text-align:center}
 #debloquer{scroll-margin-top:80px}
 @media (max-width:560px){.topbuy-btn{flex:1 1 100%;min-width:0}}
+
+/* ---------- Mon business : formulaire ---------- */
+.bf { display: grid; gap: 16px; }
+.bf-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 620px) { .bf-grid { grid-template-columns: 1fr 1fr; } .bf-wide { grid-column: 1 / -1; } }
+.bf-field { display: grid; gap: 5px; }
+.bf-field > span { font-weight: 600; font-size: 14px; }
+.bf-field > small { color: var(--ink-3); font-size: 12px; }
+.bf-field input { width: 100%; font-size: 16px; }
+.bf-more summary { cursor: pointer; color: var(--ink-2); font-size: 14px; margin-bottom: 10px; }
+.bf-preview { display: grid; gap: 10px; padding: 16px 18px; border-radius: 16px; background: var(--green-wash); border: 1px solid color-mix(in srgb, var(--green) 35%, transparent); }
+.bf-preview small { color: var(--ink-2); font-size: 12.5px; }
+.bf-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bf-kpis div { display: grid; gap: 2px; background: #fff; border-radius: 12px; padding: 10px 12px; }
+.bf-kpis span { font-size: 12px; color: var(--ink-3); }
+.bf-kpis strong { font-family: var(--mono); font-size: 18px; }
+.bf-err { color: #c0392b; font-weight: 600; }
+.launch-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0; padding: 18px 20px; border-radius: 18px; background: var(--forest); color: #fff; }
+.launch-cta span { color: rgba(255,255,255,.8); font-size: 14px; display: block; margin-top: 3px; }
+.launch-cta .btn { background: #fff; color: var(--forest); border-color: #fff; }
