@@ -40,7 +40,12 @@ export function track(plan: Plan, metrics: Metric[], launch: string, today = new
   const upTo = Math.min(N, lastMonth + 1);
   let lastActive = 0;
   const realActive: number[] = [], realRevenue: number[] = [];
-  for (let i = 0; i < upTo; i++) { if (months[i]) lastActive = months[i]!.active; realActive.push(lastActive); realRevenue.push(months[i]?.revenue ?? 0); }
+  for (let i = 0; i < upTo; i++) {
+    if (months[i]) lastActive = months[i]!.active;
+    realActive.push(lastActive);
+    // Le mois en cours n'est pas terminé : son chiffre d'affaires partiel ferait croire à une chute.
+    if (i < cur) realRevenue.push(months[i]?.revenue ?? 0);
+  }
 
   // Chiffres clés
   const last = rows[rows.length - 1];

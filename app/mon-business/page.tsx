@@ -36,7 +36,7 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
   const money = (n: number) => new Intl.NumberFormat(tag, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(Math.round(n));
   const moneyK = (n: number) => Math.abs(n) >= 10_000 ? `${Math.round(n / 1000).toLocaleString(tag)} k€` : money(n);
   const int = (n: number) => Math.round(n).toLocaleString(tag);
-  const date = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(tag, { day: "numeric", month: "long" });
+  const date = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(tag, { day: "numeric", month: "short" });
 
   const delta = (real: number | null, prev: number, fmt: (n: number) => string) => {
     if (real == null) return null;
@@ -159,6 +159,7 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
           <h2 style={{ marginTop: 18 }}>{_("Prévu vs réel : chiffre d'affaires par mois")}</h2>
           <div className="dz-chart" dangerouslySetInnerHTML={{ __html: chart(t.chart.planRevenue, t.chart.realRevenue, moneyK) }} />
           {!t.hasData && <p style={{ color: "var(--ink-3)", fontSize: 13 }}>{_("La courbe « Réel » apparaît dès ta première saisie.")}</p>}
+          <p style={{ color: "var(--ink-3)", fontSize: 12.5 }}>{_("Le chiffre d'affaires réel du mois en cours s'ajoute à la courbe une fois le mois terminé.")}</p>
           <p style={{ color: "var(--ink-3)", fontSize: 12.5 }}>{_("Le prévu est ton plan recalculé avec tes hypothèses (scénario réaliste). Ce n'est pas une promesse de revenus.")}</p>
         </section>
 
