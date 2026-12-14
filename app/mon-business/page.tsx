@@ -27,7 +27,7 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
   // Non-membres (et visiteurs) : démo avec des chiffres d'exemple, sans rien pouvoir créer.
   const d = demo ? await demoBusiness() : null;
   const b = real ?? (d ? { id: "demo", name: _("Exemple : {t}", { t: d.it.title.split(/\s[–—]\s/)[0] }), market: null, priorities: { items: [
-    { t: _("Relancer les 10 prospects qui ont testé sans payer"), d: _("Exemple de priorité : l'IA part de l'écart entre ton prévu et ton réel pour choisir les actions de la semaine.") },
+    { t: _("Relancer les prospects qui ont testé sans payer"), d: _("Exemple de priorité : l'IA part de l'écart entre ton prévu et ton réel pour choisir les actions de la semaine.") },
     { t: _("Publier 2 démonstrations courtes de ton produit"), d: _("Exemple : le canal conseillé par le dossier de l'idée, quand les nouveaux clients sont sous le plan.") },
     { t: _("Revoir ton prix d'entrée avec 3 clients"), d: _("Exemple : quand le chiffre d'affaires suit mais pas le nombre de clients.") },
   ] }, priorities_at: null } : null);
