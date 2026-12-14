@@ -1392,3 +1392,19 @@ footer .brand { color: var(--ink); }
 .bw { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
 .bw-grid { grid-template-columns: 1fr 1fr !important; }
 .bw select { width: 100%; font-size: 16px; }
+
+/* ---------- Mon plan de contenu ---------- */
+.cp-set { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.cp-set legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+.cp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-chip { display: inline-flex; align-items: center; gap: 6px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; cursor: pointer; }
+.cp-chip:has(input:checked) { border-color: var(--green); background: var(--green-wash); }
+.cp-chip small { color: var(--ink-3); }
+.cp-week { margin: 18px 0 8px; font: 600 12px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.cp-list { display: grid; gap: 8px; }
+.cp-item { display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.cp-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--ink-3); }
+.cp-tag { padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--surface-2, #f1f1ee); color: var(--ink-2); }
+.cp-tag.visibilite { background: #e6f0fb; color: #1d5fa8; } .cp-tag.confiance { background: #fbf1df; color: #8a5a00; } .cp-tag.vente { background: var(--green-wash); color: var(--green-ink); }
+.cp-item b { font-size: 15px; }
+.cp-item span.angle { color: var(--ink-2); font-size: 13.5px; }

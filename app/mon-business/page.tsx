@@ -153,6 +153,14 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
           </div>
         </section>
 
+        <div className="launch-cta" style={{ margin: "22px 0" }}>
+          <div>
+            <b style={{ fontSize: 17 }}>{_("📅 Mon plan de contenu")}</b>
+            <span>{_("30 jours de réels, carrousels et posts préparés à partir de ton business et de tes chiffres.")}</span>
+          </div>
+          <a className="btn" href={demo ? "/#pricing" : `/mon-business/contenu?b=${b.id}`}>{_("Créer mon plan du mois →")}</a>
+        </div>
+
         <section className="dsec">
           <h2>{_("Prévu vs réel : clients actifs")}</h2>
           <div className="dz-chart" dangerouslySetInnerHTML={{ __html: chart(t.chart.planActive, t.chart.realActive, int) }} />

@@ -19,6 +19,16 @@ export const maxBusinesses = (plan: string | null) => limitsOf(plan).businesses;
 export const prioritiesEveryHours = (plan: string | null) => limitsOf(plan).prioritiesEveryHours;
 export const hasDigest = (plan: string | null) => limitsOf(plan).digest;
 
+/** « Mon plan de contenu » : limites par mois calendaire (complétées et affichées à l'étape 5). */
+export type ContentLimits = { plansPerMonth: number; regensPerMonth: number; aiCallsPerMonth: number };
+export const CONTENT_LIMITS: Record<string, ContentLimits> = {
+  free:     { plansPerMonth: 0, regensPerMonth: 0, aiCallsPerMonth: 0 },          // exemple de 7 jours en démo
+  bonus:    { plansPerMonth: 1, regensPerMonth: 10, aiCallsPerMonth: 80 },
+  lifetime: { plansPerMonth: 1, regensPerMonth: 10, aiCallsPerMonth: 80 },        // 1 plan de 30 jours + 10 régénérations
+  monthly:  { plansPerMonth: Infinity, regensPerMonth: Infinity, aiCallsPerMonth: 400 }, // illimité, garde-fou anti-abus : 400 appels IA / mois
+};
+export const contentLimitsOf = (plan: string | null): ContentLimits => CONTENT_LIMITS[plan ?? "free"] ?? CONTENT_LIMITS.free;
+
 /** Modèle IA économique utilisé par « Mon business » (surclassable par variable d'environnement). */
 export const BUSINESS_AI_MODEL = process.env.ANTHROPIC_BUSINESS_MODEL || "claude-haiku-5-5";
 
