@@ -4,11 +4,12 @@ import type { Metadata } from "next";
 import { _, localeTag } from "@/lib/tr";
 import { createClient } from "@/lib/supabase/server";
 import { getPlan } from "@/lib/plan";
-import { maxBusinesses, prioritiesEveryHours } from "@/lib/business/settings";
+import { limitsOf } from "@/lib/business/settings";
+import { demoBusiness } from "@/lib/business/demo";
 import { listBusinesses, loadBusiness } from "@/lib/business/load";
 import { mondayOf } from "@/lib/business/track";
 import { lineChart } from "@/lib/dossier/svg";
-import { WeekForm, PrioButton } from "@/components/BusinessWeek";
+import { WeekForm, PrioButton, ArchiveButton } from "@/components/BusinessWeek";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Mon business", robots: { index: false } };
@@ -16,12 +17,20 @@ export const metadata: Metadata = { title: "Mon business", robots: { index: fals
 export default async function MonBusinessPage({ searchParams }: { searchParams?: { nouveau?: string; b?: string } }) {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent("/mon-business")}`);
-  const plan = await getPlan();
-  const max = maxBusinesses(plan);
-  const list = await listBusinesses(supabase);
-  const b = list.find((x) => x.id === searchParams?.b) ?? list[0];
-  const x = b ? await loadBusiness(supabase, b) : null;
+  const plan = user ? await getPlan() : null;
+  const lim = limitsOf(plan);
+  const max = lim.businesses;
+  const demo = max <= 0;
+  const list = demo ? [] : await listBusinesses(supabase);
+  const real = list.find((y) => y.id === searchParams?.b) ?? list[0];
+  // Non-membres (et visiteurs) : démo avec des chiffres d'exemple, sans rien pouvoir créer.
+  const d = demo ? await demoBusiness() : null;
+  const b = real ?? (d ? { id: "demo", name: _("Exemple : {t}", { t: d.it.title.split(/\s[–—]\s/)[0] }), market: null, priorities: { items: [
+    { t: _("Relancer les 10 prospects qui ont testé sans payer"), d: _("Exemple de priorité : l'IA part de l'écart entre ton prévu et ton réel pour choisir les actions de la semaine.") },
+    { t: _("Publier 2 démonstrations courtes de ton produit"), d: _("Exemple : le canal conseillé par le dossier de l'idée, quand les nouveaux clients sont sous le plan.") },
+    { t: _("Revoir ton prix d'entrée avec 3 clients"), d: _("Exemple : quand le chiffre d'affaires suit mais pas le nombre de clients.") },
+  ] }, priorities_at: null } : null);
+  const x = real ? await loadBusiness(supabase, real) : d;
 
   const tag = localeTag();
   const money = (n: number) => new Intl.NumberFormat(tag, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(Math.round(n));
@@ -45,6 +54,7 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
     </header>
   );
 
+  if (!user && !demo) redirect(`/login?next=${encodeURIComponent("/mon-business")}`);
   if (!b || !x) {
     return (
       <>
@@ -52,9 +62,7 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
         <main className="wrap" style={{ maxWidth: 760, paddingBlock: 32 }}>
           <span className="sector">{_("Mon business")}</span>
           <h1 style={{ fontSize: 30, margin: "8px 0 8px" }}>{_("Mon business")}</h1>
-          {max <= 0
-            ? <p style={{ color: "var(--ink-2)" }}>{_("« Mon business » est réservé aux membres : choisis une idée, lance-la et suis chaque semaine le prévu et le réel.")} <a href="/offre">{_("Voir les offres")}</a></p>
-            : <p style={{ color: "var(--ink-2)" }}>{_("Tu ne suis encore aucun business. Ouvre une fiche idée et clique sur « Je lance ce business ».")} <a href="/#catalogue">{_("Voir le catalogue")}</a></p>}
+          {<p style={{ color: "var(--ink-2)" }}>{_("Tu ne suis encore aucun business. Ouvre une fiche idée et clique sur « Je lance ce business ».")} <a href="/#catalogue">{_("Voir le catalogue")}</a></p>}
         </main>
       </>
     );
@@ -84,7 +92,8 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
   const thisWeek = mondayOf();
   const weeks = [0, 1, 2, 3].map((n) => { const d = new Date(thisWeek + "T12:00:00"); d.setDate(d.getDate() - 7 * n); const v = d.toISOString().slice(0, 10); return { value: v, label: n === 0 ? _("Cette semaine (du {d})", { d: date(v) }) : _("Semaine du {d}", { d: date(v) }) }; });
   const prio = b.priorities?.items ?? [];
-  const every = prioritiesEveryHours(plan);
+  const every = lim.prioritiesEveryHours;
+  const offer = plan === "monthly" ? _("Abonnement mensuel") : plan === "lifetime" ? _("Accès à vie") : plan === "bonus" ? _("Mois membre offert") : "";
 
   return (
     <>
@@ -101,7 +110,17 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
         <p style={{ color: "var(--ink-3)", fontSize: 14 }}>
           {[b.market, _("lancé le {d}", { d: new Date(launch + "T12:00:00").toLocaleDateString(tag) }), _("mois {n}", { n: t.current + 1 })].filter(Boolean).join(" · ")}
           {" · "}<a href={`/idea/${x.it.id}`}>{_("fiche de l'idée")}</a>
+          {offer && <>{" · "}{_("{o} : {n} business suivi(s) sur {m}", { o: offer, n: list.length, m: max })}</>}
         </p>
+        {demo && (
+          <div className="launch-cta" style={{ margin: "14px 0" }}>
+            <div>
+              <b style={{ fontSize: 17 }}>{_("👀 Démo : chiffres d'exemple")}</b>
+              <span>{_("Voici le tableau de bord que tu auras pour TON business : tes chiffres de la semaine, l'écart avec ton plan, 3 priorités par l'IA et un point hebdo par e-mail.")}</span>
+            </div>
+            <a className="btn" href="/#pricing">{_("Débloquer « Mon business » →")}</a>
+          </div>
+        )}
         {searchParams?.nouveau && <p className="bf-preview" style={{ margin: "14px 0" }}>{_("🚀 C'est parti ! Ton business est créé. Ajoute tes chiffres chaque semaine pour comparer le prévu et le réel.")}</p>}
 
         <div className="mb-kpis">
@@ -113,7 +132,9 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
         <p style={{ color: "var(--ink-3)", fontSize: 12.5, marginTop: -4 }}>{_("Trésorerie : on part de −{b} (ton budget de départ), puis + chiffre d'affaires − dépenses. 0 € = budget remboursé.", { b: money(x.h.budget) })}</p>
 
         <div style={{ margin: "18px 0" }}>
-          <WeekForm business={b.id} weeks={weeks} lastActive={t.lastActive} />
+          {demo
+            ? <a className="btn primary" href="/#pricing" style={{ justifyContent: "center", width: "100%" }}>{_("➕ Ajouter mes chiffres de la semaine (membres)")}</a>
+            : <WeekForm business={b.id} weeks={weeks} lastActive={t.lastActive} />}
           {t.lastWeek && <p style={{ color: "var(--ink-3)", fontSize: 12.5, textAlign: "center", marginTop: 6 }}>{_("Dernière saisie : semaine du {d}", { d: date(t.lastWeek) })}</p>}
         </div>
 
@@ -123,8 +144,12 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
             ? <ol className="mb-prio">{prio.map((q, i) => <li key={i}><b>{q.t}</b><span>{q.d}</span></li>)}</ol>
             : <p style={{ color: "var(--ink-2)", fontSize: 14 }}>{_("L'IA lit l'écart entre ton prévu et ton réel, et la feuille de route de ton idée, puis te donne 3 actions concrètes pour cette semaine.")}</p>}
           <div style={{ marginTop: 10, display: "grid", gap: 4, maxWidth: 360 }}>
-            <PrioButton business={b.id} label={prio.length ? _("🔄 Recalculer mes priorités") : _("✨ Calculer mes priorités")} />
-            {b.priorities_at && <small style={{ color: "var(--ink-3)" }}>{_("Calculées le {d}", { d: new Date(b.priorities_at).toLocaleDateString(tag) })}{every >= 24 ? ` · ${_("1 calcul par semaine avec ton offre")}` : ""}</small>}
+            {!demo && <PrioButton business={b.id} label={prio.length ? _("🔄 Recalculer mes priorités") : _("✨ Calculer mes priorités")} />}
+            {!demo && (() => {
+              const next = b.priorities_at ? Date.parse(b.priorities_at) + every * 3600_000 : 0;
+              const left = every >= 24 ? (next > Date.now() ? _("Prochain calcul possible le {d}", { d: new Date(next).toLocaleDateString(tag) }) : _("1 calcul disponible cette semaine")) : _("Recalculables à tout moment avec ton abonnement");
+              return <small style={{ color: "var(--ink-3)" }}>{b.priorities_at ? `${_("Calculées le {d}", { d: new Date(b.priorities_at).toLocaleDateString(tag) })} · ` : ""}{left}</small>;
+            })()}
           </div>
         </section>
 
@@ -150,6 +175,7 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
             </div>
           </section>
         )}
+        {!demo && <ArchiveButton business={b.id} />}
         <p style={{ color: "var(--ink-3)", fontSize: 12.5 }}>{_("Plan de départ : prix {p}, coûts fixes {f}/mois, objectif {c} clients à 12 mois.", { p: money(x.h.price), f: money(x.h.fixed), c: int(x.h.target) })} {_("Revenu mensuel prévu à 12 mois : {v}.", { v: money(p.revenue12) })}</p>
       </main>
     </>

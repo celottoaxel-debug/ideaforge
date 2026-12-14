@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { useTx } from "@/components/I18n";
-import { saveWeek, refreshPriorities, type WeekState, type PrioState } from "@/app/mon-business/actions";
+import { saveWeek, refreshPriorities, archiveBusiness, type WeekState, type PrioState } from "@/app/mon-business/actions";
 
 function Btn({ label, busy, className = "btn primary" }: { label: string; busy: string; className?: string }) {
   const { pending } = useFormStatus();
@@ -51,6 +51,16 @@ export function PrioButton({ business, label }: { business: string; label: strin
       <input type="hidden" name="business" value={business} />
       <Btn label={label} busy={_("L'IA réfléchit…")} className="btn" />
       {state.error && <small className="bf-err" role="alert">{state.error}</small>}
+    </form>
+  );
+}
+
+export function ArchiveButton({ business }: { business: string }) {
+  const _ = useTx();
+  return (
+    <form action={archiveBusiness} onSubmit={(e) => { if (!confirm(_("Archiver ce business ? Il disparaît du tableau de bord et des e-mails, et libère une place de ton offre. Tes chiffres restent enregistrés."))) e.preventDefault(); }} style={{ margin: "18px 0 6px" }}>
+      <input type="hidden" name="business" value={business} />
+      <button type="submit" className="btn" style={{ fontSize: 13 }}>{_("Archiver ce business")}</button>
     </form>
   );
 }

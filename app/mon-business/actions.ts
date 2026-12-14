@@ -135,3 +135,13 @@ export async function refreshPriorities(_prev: PrioState, fd: FormData): Promise
   revalidatePath("/mon-business");
   return { ok: true };
 }
+
+// ---------- Archiver un business (libère une place de son offre) ----------
+export async function archiveBusiness(fd: FormData) {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return;
+  await supabase.from("businesses").update({ status: "archived", updated_at: new Date().toISOString() }).eq("id", String(fd.get("business") ?? ""));
+  revalidatePath("/mon-business");
+  redirect("/mon-business");
+}

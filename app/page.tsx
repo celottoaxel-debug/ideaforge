@@ -177,7 +177,7 @@ export default async function Home() {
               <div className="plan">
                 <span className="pname">{t.p_monthly}</span>
                 <div className="price"><span className="amt">{PRICE_MONTHLY}€</span><span className="per">{t.per_month}</span></div>
-                <ul><li>{t.p_m_f1}</li><li>{t.p_m_f2}</li><li>{t.p_m_f3}</li></ul>
+                <ul><li>{t.p_m_f1}</li><li>{t.p_m_f2}</li><li>{t.p_m_f3}</li><li>{_("📈 Mon business : jusqu'à 5 business suivis, prévu vs réel, point hebdo par e-mail et priorités IA à tout moment")}</li></ul>
                 {paid
                   ? <span className="btn" style={{ justifyContent: "center", width: "100%" }}>{t.nav_member}</span>
                   : <CheckoutButton plan="monthly" label={t.p_m_cta} redirecting={t.redirecting} unavailable={t.pay_unavailable} className="btn" />}
@@ -193,6 +193,7 @@ export default async function Home() {
                   <li>{_("Le prompt « Lancer avec Claude » pour construire ton produit avec l'IA")}</li>
                   <li>{t.p_l_f3}</li>
                   <li>{_("Les nouvelles idées de chaque semaine, incluses à vie")}</li>
+                  <li>{_("📈 Mon business : 1 business suivi, prévu vs réel, point hebdo par e-mail et 3 priorités IA chaque semaine")}</li>
                   <li className="bonus">{t.p_l_b1}</li><li className="bonus">{t.p_l_b2}</li>
                 </ul>
                 <div className="compare">{t.compare}</div>
@@ -201,7 +202,7 @@ export default async function Home() {
                   : <CheckoutButton plan="lifetime" label={t.p_l_cta} redirecting={t.redirecting} unavailable={t.pay_unavailable} />}
               </div>
             </div>
-            <p className="plans-vs">{_("Mensuel : {m} €/mois, résiliable en 1 clic depuis ton compte. À vie : {p} € une seule fois, sans abonnement caché.", { m: PRICE_MONTHLY, p: launch.price })} <a href={SAMPLE_HREF}>{_("👀 Voir un exemple de fiche complète")}</a></p>
+            <p className="plans-vs">{_("Mensuel : {m} €/mois, résiliable en 1 clic depuis ton compte. À vie : {p} € une seule fois, sans abonnement caché.", { m: PRICE_MONTHLY, p: launch.price })} <a href={SAMPLE_HREF}>{_("👀 Voir un exemple de fiche complète")}</a> · <a href="/mon-business">{_("📈 Voir la démo de « Mon business » (gratuite)")}</a></p>
             <BuyReassure sample={false} />
             <div className="places">
               <div className="places-note" style={{ marginTop: 0, textAlign: "center" }}>{t.places_note}</div>

@@ -27,6 +27,7 @@ export default function OffrePage() {
               <li>{_("Le plan de lancement et le prompt « Lancer avec Claude » pour construire ton produit")}</li>
               <li>{_("Les nouvelles idées chaque semaine, à vie")}</li>
               <li>{_("Le pack de 50 prompts prêts à coller")}</li>
+              <li>{_("📈 Mon business : 1 business suivi, prévu vs réel, point hebdo par e-mail et 3 priorités IA chaque semaine")}</li>
             </ul>
             <CheckoutButton plan="lifetime" label={_("Débloquer tout pour {p} €", { p: o.price })} redirecting={_("Redirection vers le paiement…")} unavailable={_("Paiement indisponible pour le moment, réessaie dans un instant.")} className="btn primary offer-cta" />
             <p className="offer-note">{_("Paiement unique et sécurisé par Stripe, sans abonnement. Satisfait ou remboursé pendant 14 jours.")}</p>

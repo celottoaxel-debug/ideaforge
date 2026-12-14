@@ -10,7 +10,7 @@ import { askClaude } from "@/lib/anthropic";
 import { listBusinesses, loadBusiness, type BusinessRow } from "./load";
 import { businessFacts, AI_LANG, AI_RULES } from "./facts";
 import { digestEmail, reminderEmail, type DigestAi } from "./digest-email";
-import { WEEKLY_DIGEST, REMINDER_AFTER_DAYS, STOP_REMINDERS_AFTER_DAYS, BUSINESS_AI_MODEL } from "./settings";
+import { hasDigest, REMINDER_AFTER_DAYS, STOP_REMINDERS_AFTER_DAYS, BUSINESS_AI_MODEL } from "./settings";
 
 const DAY = 86_400_000;
 const TAG: Record<string, string> = { fr: "fr-FR", en: "en-GB", es: "es-ES" };
@@ -48,7 +48,7 @@ export async function runBusinessDigest(o: { dry?: boolean; only?: string; to?: 
   const previews: (Email & { kind: string })[] = [];
   for (const b of all as BusinessRow[]) {
     const m = meta.get(b.id); const pr = m && people.get(m.user_id);
-    if (!m || !pr?.email || pr.email_opt_out || !WEEKLY_DIGEST[planOf(pr)]) { stats.skipped++; continue; }
+    if (!m || !pr?.email || pr.email_opt_out || !hasDigest(planOf(pr))) { stats.skipped++; continue; }
     if (!o.only && m.last_digest_at && Date.now() - Date.parse(m.last_digest_at) < 6 * DAY) { stats.skipped++; continue; } // déjà envoyé cette semaine
     try {
       const x = await loadBusiness(admin, b);
