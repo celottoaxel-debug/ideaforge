@@ -1371,3 +1371,24 @@ footer .brand { color: var(--ink); }
 .launch-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 22px 0; padding: 18px 20px; border-radius: 18px; background: var(--forest); color: #fff; }
 .launch-cta span { color: rgba(255,255,255,.8); font-size: 14px; display: block; margin-top: 3px; }
 .launch-cta .btn { background: #fff; color: var(--forest); border-color: #fff; }
+
+/* ---------- Mon business : tableau de bord ---------- */
+.mb-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 14px; }
+.mb-tabs a { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+.mb-tabs a.on { background: var(--forest); border-color: var(--forest); color: #fff; }
+.mb-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media (min-width: 720px) { .mb-kpis { grid-template-columns: repeat(4, 1fr); } }
+.mb-kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 3px; }
+.mb-kpi .k { font-size: 12px; color: var(--ink-3); }
+.mb-kpi .v { font-family: var(--mono); font-size: 21px; font-weight: 700; }
+.mb-kpi .p { font-size: 12px; color: var(--ink-3); }
+.mb-kpi .d { font-size: 12.5px; font-weight: 600; }
+.mb-kpi .d.up { color: var(--green-ink); } .mb-kpi .d.down { color: #c0392b; }
+.mb-prio { display: grid; gap: 10px; counter-reset: p; padding: 0; list-style: none; }
+.mb-prio li { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px 12px 48px; position: relative; }
+.mb-prio li::before { counter-increment: p; content: counter(p); position: absolute; left: 14px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; font: 700 13px var(--mono); display: grid; place-items: center; }
+.mb-prio b { display: block; margin-bottom: 2px; }
+.mb-prio span { color: var(--ink-2); font-size: 14px; }
+.bw { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; }
+.bw-grid { grid-template-columns: 1fr 1fr !important; }
+.bw select { width: 100%; font-size: 16px; }

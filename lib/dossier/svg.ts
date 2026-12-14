@@ -60,7 +60,7 @@ export function lineChart(o: {
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 26) ends[i].y = ends[i - 1].y + 26;
   let labels = "";
   ends.forEach((e) => {
-    labels += `<circle cx="${x(n - 1)}" cy="${y(e.v)}" r="3.5" style="fill:${e.s.color}"/>`;
+    labels += `<circle cx="${x(e.s.values.length - 1)}" cy="${y(e.v)}" r="3.5" style="fill:${e.s.color}"/>`;
     labels += `<text x="${W - R + 8}" y="${e.y - 2}" style="fill:${e.s.color};font:600 12px var(--mono)">${esc(o.fmt(e.v))}</text>`;
     labels += `<text x="${W - R + 8}" y="${e.y + 11}" style="fill:var(--ink-3);font:10.5px var(--f)">${esc(e.s.name)}</text>`;
   });

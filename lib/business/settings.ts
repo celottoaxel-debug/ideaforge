@@ -10,3 +10,15 @@ export const MAX_BUSINESSES: Record<string, number> = {
 };
 
 export const maxBusinesses = (plan: string | null) => (plan ? MAX_BUSINESSES[plan] ?? 0 : 0);
+
+/** « Tes 3 priorités de la semaine » : délai minimum entre deux calculs par l'IA (en heures). */
+export const PRIORITIES_EVERY_HOURS: Record<string, number> = {
+  free: Infinity,
+  bonus: 168,     // 1 fois par semaine
+  lifetime: 168,  // 1 fois par semaine
+  monthly: 0.25,  // à tout moment (garde-fou anti-abus : 15 min entre deux calculs)
+};
+export const prioritiesEveryHours = (plan: string | null) => (plan ? PRIORITIES_EVERY_HOURS[plan] ?? Infinity : Infinity);
+
+/** Modèle IA économique utilisé par « Mon business » (surclassable par variable d'environnement). */
+export const BUSINESS_AI_MODEL = process.env.ANTHROPIC_BUSINESS_MODEL || "claude-haiku-5-5";
