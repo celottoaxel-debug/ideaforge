@@ -1433,3 +1433,6 @@ a.cal-c:hover { border-color: var(--green); }
 .cal-more { font: 600 10px var(--mono); color: var(--ink-3); }
 .cal-legend { font-size: 12.5px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .cal-legend .cal-i { display: inline-block; }
+.cp-quota { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 13.5px; margin-bottom: 14px; }
+.cp-quota span { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+.cp-quota small { color: var(--ink-3); font-size: 12px; }

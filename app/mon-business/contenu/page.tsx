@@ -10,6 +10,7 @@ import ContentPlanForm from "@/components/ContentPlanForm";
 import ContentItemCard from "@/components/ContentItemCard";
 import type { Detail } from "@/lib/content/detail";
 import { mondayOf } from "@/lib/business/track";
+import { demoWeek } from "@/lib/content/demo";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60; // l'appel IA du calendrier
@@ -18,13 +19,52 @@ export const metadata: Metadata = { title: "Mon plan de contenu", robots: { inde
 type Item = { id: string; day: string; time: string | null; network: string; format: string; goal: string; title: string; angle: string | null; status: string; detail: Detail | null };
 const NET: Record<string, string> = { instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn", facebook: "Facebook" };
 
+const NET0 = NET;
+// Gratuit (et visiteurs) : exemple fixe de 7 jours, clairement présenté comme tel.
+function Demo() {
+  const tag = localeTag();
+  const FORMAT: Record<string, string> = { reel: _("Réel"), carrousel: _("Carrousel"), story: _("Story"), post: _("Post") };
+  const GOAL: Record<string, string> = { visibilite: _("Visibilité"), confiance: _("Confiance"), vente: _("Vente") };
+  const items = demoWeek(_);
+  return (
+    <>
+      <header className="nav">
+        <div className="wrap nav-in">
+          <a className="brand" href="/"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</a>
+          <a className="btn" href="/mon-business">{_("← Mon business")}</a>
+        </div>
+      </header>
+      <main className="wrap" style={{ maxWidth: 760, paddingBlock: 28 }}>
+        <span className="sector">{_("Mon plan de contenu")}</span>
+        <h1 style={{ fontSize: 28, margin: "6px 0 8px" }}>{_("Mon plan de contenu")}</h1>
+        <div className="launch-cta" style={{ margin: "14px 0" }}>
+          <div>
+            <b style={{ fontSize: 17 }}>{_("👀 Démo : exemple de 7 jours")}</b>
+            <span>{_("Voici une semaine d'exemple pour la fiche « Chatbot FAQ pour petits sites ». Les membres reçoivent 30 jours préparés à partir de LEUR business et de leurs chiffres, avec le script de chaque contenu.")}</span>
+          </div>
+          <a className="btn" href="/#pricing">{_("Débloquer mon plan de contenu →")}</a>
+        </div>
+        <div className="cp-week">{_("Exemple : cette semaine, {n} contenus", { n: items.length })}</div>
+        <div className="cp-list">
+          {items.map((it) => (
+            <ContentItemCard key={it.id} demo regenNote="" item={{
+              id: it.id, when: `${new Date(it.day + "T12:00:00").toLocaleDateString(tag, { weekday: "short", day: "numeric", month: "short" })} · ${it.time}`,
+              net: NET0[it.network], fmt: FORMAT[it.format], goal: it.goal, goalLabel: GOAL[it.goal], title: it.title, angle: it.angle, status: it.status, detail: it.detail,
+            }} />
+          ))}
+        </div>
+        <p style={{ color: "var(--ink-3)", fontSize: 12.5, marginTop: 14 }}>{_("Ouvre le détail du premier réel pour voir un script complet. Rien n'est jamais publié à ta place.")}</p>
+      </main>
+    </>
+  );
+}
+
 export default async function ContentPage({ searchParams }: { searchParams?: { b?: string; nouveau?: string; vue?: string } }) {
   const supabase = createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent("/mon-business/contenu")}`);
-  const plan = await getPlan();
+  const plan = user ? await getPlan() : null;
   const u = await contentUsage(supabase, plan);
-  if (u.lim.plansPerMonth <= 0) redirect("/mon-business");
+  if (u.lim.plansPerMonth <= 0) return <Demo />;
   const list = await listBusinesses(supabase);
   const b = list.find((y) => y.id === searchParams?.b) ?? list[0];
   if (!b) redirect("/mon-business");
@@ -46,6 +86,14 @@ export default async function ContentPage({ searchParams }: { searchParams?: { b
     : _("Plans illimités avec ton abonnement.");
   const regenNote = Number.isFinite(u.lim.regensPerMonth) ? _("Régénérations restantes ce mois-ci : {n}", { n: u.regensLeft }) : "";
   const showForm = !cp || searchParams?.nouveau === "1";
+  const reset = nextMonthStart().toLocaleDateString(tag, { day: "numeric", month: "long" });
+  const quota = Number.isFinite(u.lim.plansPerMonth)
+    ? [
+        _("Plans de 30 jours : {u} / {m}", { u: Math.min(u.used.plan, u.lim.plansPerMonth), m: u.lim.plansPerMonth }),
+        _("Régénérations : {u} / {m}", { u: Math.min(u.used.regen, u.lim.regensPerMonth), m: u.lim.regensPerMonth }),
+        _("Appels IA : {u} / {m}", { u: Math.min(u.used.all, u.lim.aiCallsPerMonth), m: u.lim.aiCallsPerMonth }),
+      ]
+    : [_("Plans et régénérations illimités"), _("Garde-fou : {n} appels IA restants ce mois-ci", { n: u.callsLeft })];
 
   const vue = searchParams?.vue === "mois" || searchParams?.vue === "liste" ? searchParams.vue : "semaine";
   const href = (v: string) => `/mon-business/contenu?b=${b.id}&vue=${v}`;
@@ -97,6 +145,12 @@ export default async function ContentPage({ searchParams }: { searchParams?: { b
         <span className="sector">{_("Mon plan de contenu")} · {b.name}</span>
         <h1 style={{ fontSize: 28, margin: "6px 0 8px" }}>{_("Mon plan de contenu")}</h1>
         <p style={{ color: "var(--ink-2)", marginBottom: 16 }}>{_("Un calendrier de 30 jours préparé à partir de ton business : ta cible, ton offre et tes chiffres. Tu tournes, tu publies toi-même : rien n'est jamais publié à ta place.")}</p>
+
+        <div className="cp-quota" aria-label={_("Ce qu'il te reste ce mois-ci")}>
+          <b>{_("Ce mois-ci")}</b>
+          {quota.map((q) => <span key={q}>{q}</span>)}
+          <small>{_("Remise à zéro le {d}", { d: reset })}</small>
+        </div>
 
         {showForm && <ContentPlanForm business={b.id} left={left} />}
 

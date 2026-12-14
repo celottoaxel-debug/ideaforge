@@ -8,7 +8,7 @@ import { detailItem, setItemStatus } from "@/app/mon-business/contenu/actions";
 
 export type CardItem = { id: string; when: string; net: string; fmt: string; goal: string; goalLabel: string; title: string; angle: string | null; status: string; detail: Detail | null };
 
-export default function ContentItemCard({ item, regenNote }: { item: CardItem; regenNote: string }) {
+export default function ContentItemCard({ item, regenNote, demo = false }: { item: CardItem; regenNote: string; demo?: boolean }) {
   const _ = useTx();
   const [detail, setDetail] = useState<Detail | null>(item.detail);
   const [open, setOpen] = useState(false);
@@ -18,14 +18,15 @@ export default function ContentItemCard({ item, regenNote }: { item: CardItem; r
   const [note, setNote] = useState(regenNote);
   const [busy, start] = useTransition();
 
-  const load = (regen: boolean) => start(async () => {
+  const locked = () => setErr(_("Démo : débloque « Mon business » pour générer, régénérer et suivre tes propres contenus."));
+  const load = (regen: boolean) => demo ? locked() : start(async () => {
     setErr("");
     const r = await detailItem(item.id, regen);
     if (r.error) setErr(r.error);
     if (r.detail) { setDetail(r.detail); setOpen(true); }
     if (r.regensLeft != null) setNote(_("Régénérations restantes ce mois-ci : {n}", { n: r.regensLeft }));
   });
-  const mark = (s: string) => start(async () => { const next = status === s ? "a_faire" : s; if ((await setItemStatus(item.id, next)).ok) setStatus(next); });
+  const mark = (s: string) => demo ? locked() : start(async () => { const next = status === s ? "a_faire" : s; if ((await setItemStatus(item.id, next)).ok) setStatus(next); });
   const copy = async (key: string, text: string) => { try { await navigator.clipboard.writeText(text); setCopied(key); setTimeout(() => setCopied(""), 1800); } catch { setErr(_("Copie impossible : sélectionne le texte à la main.")); } };
 
   const STATUS: Record<string, string> = { a_faire: _("À faire"), tourne: _("Tourné"), publie: _("Publié") };
@@ -60,7 +61,7 @@ export default function ContentItemCard({ item, regenNote }: { item: CardItem; r
         <button className={`btn ${status === "tourne" ? "on" : ""}`} type="button" disabled={busy} onClick={() => mark("tourne")}>{_("🎬 Tourné")}</button>
         <button className={`btn ${status === "publie" ? "on" : ""}`} type="button" disabled={busy} onClick={() => mark("publie")}>{_("✅ Publié")}</button>
       </div>
-      {err && <small className="bf-err" role="alert">{err}</small>}
+      {err && <small className="bf-err" role="alert">{err}{demo && <> <a href="/#pricing">{_("Voir les offres")}</a></>}</small>}
 
       {detail && open && (
         <div className="cp-detail">

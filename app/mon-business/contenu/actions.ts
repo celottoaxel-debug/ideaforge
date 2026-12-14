@@ -20,8 +20,11 @@ export async function createContentPlan(_prev: PlanState, fd: FormData): Promise
   const plan = await getPlan();
   const u = await contentUsage(supabase, plan);
   if (u.lim.plansPerMonth <= 0) return { error: _("« Mon plan de contenu » est réservé aux membres.") };
-  if (u.plansLeft <= 0 || u.callsLeft <= 0) {
+  if (u.plansLeft <= 0) {
     return { error: _("Tu as utilisé le plan de contenu de ce mois-ci. Le prochain est disponible le {d}.", { d: nextMonthStart().toLocaleDateString() }) };
+  }
+  if (u.callsLeft <= 0) {
+    return { error: _("Tu as atteint la limite d'utilisation de l'IA ce mois-ci (garde-fou anti-abus). Elle se recharge le {d}.", { d: nextMonthStart().toLocaleDateString() }) };
   }
 
   const b = (await listBusinesses(supabase)).find((x) => x.id === String(fd.get("business") ?? ""));

@@ -160,7 +160,7 @@ export default async function MonBusinessPage({ searchParams }: { searchParams?:
             <b style={{ fontSize: 17 }}>{_("📅 Mon plan de contenu")}</b>
             <span>{weekCount != null ? _("Cette semaine : {n} contenu(s) prévu(s).", { n: weekCount }) : _("30 jours de réels, carrousels et posts préparés à partir de ton business et de tes chiffres.")}</span>
           </div>
-          <a className="btn" href={demo ? "/#pricing" : `/mon-business/contenu?b=${b.id}`}>{weekCount != null ? _("Voir mon plan de contenu →") : _("Créer mon plan du mois →")}</a>
+          <a className="btn" href={demo ? "/mon-business/contenu" : `/mon-business/contenu?b=${b.id}`}>{weekCount != null ? _("Voir mon plan de contenu →") : _("Créer mon plan du mois →")}</a>
         </div>
 
         <section className="dsec">
