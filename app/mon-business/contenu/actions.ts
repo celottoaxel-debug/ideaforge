@@ -9,6 +9,7 @@ import { listBusinesses, loadBusiness } from "@/lib/business/load";
 import { buildSlots, focusOf, NETWORKS, HOURS, type Network } from "@/lib/content/schedule";
 import { writeCalendar } from "@/lib/content/generate";
 import { contentUsage, logUsage, nextMonthStart } from "@/lib/content/usage";
+import { writeDetail } from "@/lib/content/detail";
 
 export type PlanState = { error?: string };
 
@@ -69,4 +70,48 @@ export async function createContentPlan(_prev: PlanState, fd: FormData): Promise
     return { error: _("Impossible d'enregistrer ton plan pour le moment. Réessaie dans un instant.") };
   }
   redirect(`/mon-business/contenu?b=${b.id}`);
+}
+
+// ---------- Détail à la demande / régénérer / statut ----------
+export type DetailResult = { detail?: import("@/lib/content/detail").Detail; error?: string; regensLeft?: number | null };
+
+export async function detailItem(itemId: string, regen: boolean): Promise<DetailResult> {
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: _("Connecte-toi d'abord.") };
+  const { data: item } = await supabase.from("content_items").select("id, plan_id, day, time, network, format, goal, title, angle, detail").eq("id", itemId).maybeSingle();
+  if (!item) return { error: _("Contenu introuvable.") };
+  if (item.detail && !regen) return { detail: item.detail as DetailResult["detail"] };
+
+  const plan = await getPlan();
+  const u = await contentUsage(supabase, plan);
+  if (u.callsLeft <= 0) return { error: _("Tu as atteint la limite d'utilisation de l'IA ce mois-ci. Elle se recharge le {d}.", { d: nextMonthStart().toLocaleDateString() }) };
+  if (regen && u.regensLeft <= 0) return { error: _("Tu as utilisé tes {n} régénérations de ce mois-ci. Elles se rechargent le {d}.", { n: u.lim.regensPerMonth, d: nextMonthStart().toLocaleDateString() }) };
+
+  const { data: cp } = await supabase.from("content_plans").select("business_id, locale").eq("id", item.plan_id).maybeSingle();
+  const b = cp && (await listBusinesses(supabase)).find((y) => y.id === cp.business_id);
+  const x = b && (await loadBusiness(supabase, b));
+  if (!b || !x) return { error: _("Business introuvable.") };
+  const { data: order } = await supabase.from("content_items").select("id").eq("plan_id", item.plan_id).order("day").order("time");
+  const index = Math.max(0, (order ?? []).findIndex((o) => o.id === item.id));
+
+  let detail;
+  try {
+    detail = await writeDetail(b, x, item, index, cp!.locale || getLocale());
+  } catch (e) {
+    console.error("[contenu] detail", e);
+    return { error: _("L'IA n'a pas pu écrire ce contenu. Réessaie dans un instant.") };
+  }
+  await logUsage(user.id, regen ? "regen" : "detail", item.id);
+  await supabase.from("content_items").update({ detail, detail_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", item.id);
+  return { detail, regensLeft: Number.isFinite(u.lim.regensPerMonth) ? u.regensLeft - (regen ? 1 : 0) : null };
+}
+
+export async function setItemStatus(itemId: string, status: string): Promise<{ ok: boolean }> {
+  if (!["a_faire", "tourne", "publie"].includes(status)) return { ok: false };
+  const supabase = createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false };
+  const { error } = await supabase.from("content_items").update({ status, updated_at: new Date().toISOString() }).eq("id", itemId);
+  return { ok: !error };
 }

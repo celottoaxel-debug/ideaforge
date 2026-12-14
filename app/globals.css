@@ -1408,3 +1408,13 @@ footer .brand { color: var(--ink); }
 .cp-tag.visibilite { background: #e6f0fb; color: #1d5fa8; } .cp-tag.confiance { background: #fbf1df; color: #8a5a00; } .cp-tag.vente { background: var(--green-wash); color: var(--green-ink); }
 .cp-item b { font-size: 15px; }
 .cp-item span.angle { color: var(--ink-2); font-size: 13.5px; }
+.cp-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.cp-actions .btn { font-size: 13px; padding: 7px 11px; }
+.cp-actions .btn.on { background: var(--green-wash); border-color: var(--green); color: var(--green-ink); }
+.cp-item.done { opacity: .78; }
+.cp-tag.st-tourne { background: #fbf1df; color: #8a5a00; } .cp-tag.st-publie { background: var(--green-wash); color: var(--green-ink); }
+.cp-detail { display: grid; gap: 12px; margin-top: 10px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14px; }
+.cp-detail .k { display: block; font: 600 11px var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+.cp-detail ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.cp-detail .dz-table td { vertical-align: top; font-size: 13px; }
+.cp-slides li { display: grid; gap: 2px; } .cp-slides li span { color: var(--ink-2); }

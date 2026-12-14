@@ -7,12 +7,14 @@ import { getPlan } from "@/lib/plan";
 import { listBusinesses } from "@/lib/business/load";
 import { contentUsage, nextMonthStart } from "@/lib/content/usage";
 import ContentPlanForm from "@/components/ContentPlanForm";
+import ContentItemCard from "@/components/ContentItemCard";
+import type { Detail } from "@/lib/content/detail";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60; // l'appel IA du calendrier
 export const metadata: Metadata = { title: "Mon plan de contenu", robots: { index: false } };
 
-type Item = { id: string; day: string; time: string | null; network: string; format: string; goal: string; title: string; angle: string | null; status: string };
+type Item = { id: string; day: string; time: string | null; network: string; format: string; goal: string; title: string; angle: string | null; status: string; detail: Detail | null };
 const NET: Record<string, string> = { instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn", facebook: "Facebook" };
 
 export default async function ContentPage({ searchParams }: { searchParams?: { b?: string; nouveau?: string } }) {
@@ -27,13 +29,12 @@ export default async function ContentPage({ searchParams }: { searchParams?: { b
   if (!b) redirect("/mon-business");
 
   const { data: cp } = await supabase.from("content_plans").select("id, start_date, networks, hours_per_week, focus").eq("business_id", b.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
-  const { data: rows } = cp ? await supabase.from("content_items").select("id, day, time, network, format, goal, title, angle, status").eq("plan_id", cp.id).order("day").order("time") : { data: [] };
+  const { data: rows } = cp ? await supabase.from("content_items").select("id, day, time, network, format, goal, title, angle, status, detail").eq("plan_id", cp.id).order("day").order("time") : { data: [] };
   const items = (rows ?? []) as Item[];
   const tag = localeTag();
   const dayTxt = (d: string) => new Date(d + "T12:00:00").toLocaleDateString(tag, { weekday: "short", day: "numeric", month: "short" });
   const FORMAT: Record<string, string> = { reel: _("Réel"), carrousel: _("Carrousel"), story: _("Story"), post: _("Post") };
   const GOAL: Record<string, string> = { visibilite: _("Visibilité"), confiance: _("Confiance"), vente: _("Vente") };
-  const STATUS: Record<string, string> = { a_faire: _("À faire"), tourne: _("Tourné"), publie: _("Publié") };
   const FOCUS: Record<string, string> = {
     visibilite: _("Ce mois-ci, plus de contenus à partager : tu as moins de nouveaux clients que prévu, il faut que plus de monde te découvre."),
     vente: _("Ce mois-ci, plus de contenus qui vendent : on te voit, mais tes clients sont sous ton plan."),
@@ -42,6 +43,7 @@ export default async function ContentPage({ searchParams }: { searchParams?: { b
   const left = Number.isFinite(u.lim.plansPerMonth)
     ? _("Il te reste {n} plan(s) de 30 jours ce mois-ci (prochain le {d}).", { n: u.plansLeft, d: nextMonthStart().toLocaleDateString(tag) })
     : _("Plans illimités avec ton abonnement.");
+  const regenNote = Number.isFinite(u.lim.regensPerMonth) ? _("Régénérations restantes ce mois-ci : {n}", { n: u.regensLeft }) : "";
   const showForm = !cp || searchParams?.nouveau === "1";
 
   // Regroupement par semaine (à partir du 1er jour du plan).
@@ -76,21 +78,15 @@ export default async function ContentPage({ searchParams }: { searchParams?: { b
                 <div className="cp-week">{_("Semaine {n}", { n: i + 1 })}</div>
                 <div className="cp-list">
                   {w.map((it) => (
-                    <div key={it.id} className="cp-item">
-                      <div className="cp-meta">
-                        <span>{dayTxt(it.day)}{it.time ? ` · ${it.time.slice(0, 5)}` : ""}</span>
-                        <span className="cp-tag">{NET[it.network]} · {FORMAT[it.format]}</span>
-                        <span className={`cp-tag ${it.goal}`}>{GOAL[it.goal]}</span>
-                        <span className="cp-tag">{STATUS[it.status]}</span>
-                      </div>
-                      <b>{it.title}</b>
-                      {it.angle && <span className="angle">💡 {it.angle}</span>}
-                    </div>
+                    <ContentItemCard key={it.id} regenNote={regenNote} item={{
+                      id: it.id, when: `${dayTxt(it.day)}${it.time ? ` · ${it.time.slice(0, 5)}` : ""}`, net: NET[it.network] ?? it.network, fmt: FORMAT[it.format] ?? it.format,
+                      goal: it.goal, goalLabel: GOAL[it.goal] ?? it.goal, title: it.title, angle: it.angle, status: it.status, detail: it.detail,
+                    }} />
                   ))}
                 </div>
               </section>
             ))}
-            <p style={{ color: "var(--ink-3)", fontSize: 12.5, marginTop: 14 }}>{_("Horaires conseillés en heure locale : 12–13 h et 18–21 h, meilleurs jours du mardi au jeudi. Le script détaillé de chaque contenu arrive bientôt.")}</p>
+            <p style={{ color: "var(--ink-3)", fontSize: 12.5, marginTop: 14 }}>{_("Horaires conseillés en heure locale : 12–13 h et 18–21 h, meilleurs jours du mardi au jeudi.")}</p>
           </>
         )}
       </main>
