@@ -12,6 +12,7 @@ export default function IdeaRow({ it, showSector = true }: { it: Idea; showSecto
         {showSector && <span className="sector">{_(it.sector)}</span>}
         <h3>{_(it.title)}</h3>
         {it.pitch && <p>{_(it.pitch)}</p>}
+        {it.markets && !/\bFR\b/.test(it.markets) && <span className="irow-mkt">{_("Marché visé hors France : {m}", { m: it.markets })}</span>}
       </div>
       <div className="irow-stats">
         <span><b className="mono">{_(f.budget)}</b><i>{_("mise de départ")}</i></span>

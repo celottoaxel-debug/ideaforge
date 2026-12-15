@@ -533,6 +533,7 @@ footer .brand .mk { background: rgba(255,255,255,.14); }
 .irow .sector { font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--green-ink); font-weight: 600; }
 .irow h3 { font-size: 17px; margin: 3px 0 4px; }
 .irow p { font-size: 13.5px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+.irow .irow-mkt { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); border: 1px solid currentColor; border-radius: 4px; padding: 1px 6px; }
 .irow-stats { display: flex; gap: 16px; flex-shrink: 0; }
 .irow-stats span { display: flex; flex-direction: column; align-items: flex-end; }
 .irow-stats b { font-size: 14px; }

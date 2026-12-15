@@ -25,6 +25,12 @@ const sites = (n: number): Site[] => [
     cons: "Les revenus sont des projections calculées avec des hypothèses affichées, pas des résultats garantis. Catalogue plus petit que les bases de données anglophones." },
   { name: "Exploding Topics", url: "https://explodingtopics.com", best: "Repérer les tendances qui montent avant tout le monde", price: "Version gratuite limitée, abonnement payant", lang: "Anglais",
     pros: "Base de sujets en forte croissance, utile pour sentir un marché qui émerge.", cons: "Une tendance ne dit pas comment gagner de l'argent avec, ni combien il faut pour se lancer." },
+  { name: "ideas.xyz", url: "https://ideas.xyz/fr", best: "Parcourir un très grand nombre d'idées tirées des tendances", price: "Offre payante (remboursement sous 14 jours annoncé)", lang: "Français, anglais",
+    pros: "Plus de 1 000 idées (1 185 affichées le 15 décembre 2026, des dizaines ajoutées chaque jour), classées par délai avant le premier revenu, coût de lancement, part du travail faite par l'IA et potentiel de gains. Blog en français.",
+    cons: "Beaucoup de pistes générées à partir de tendances : il faut trier soi-même. Les gains affichés sont des estimations à vérifier avant de se lancer." },
+  { name: "iBusinessIdeas", url: "https://ibusinessideas.com/fr/", best: "Comparer quelques modèles de business classiques avec coûts et marges estimés", price: "Consultation sans compte", lang: "Anglais, version française partielle",
+    pros: "Chaque idée affiche un capital de départ estimé, une marge nette donnée à titre d'exemple, un délai avant le premier euro et une feuille de route en 4 phases. Quiz de 30 secondes et calculateur.",
+    cons: "Catalogue court (12 idées sur sa page d'accueil le 15 décembre 2026), pensé d'abord pour le marché américain : une partie du site reste en anglais et les montants sont à adapter à la France." },
   { name: "Product Hunt", url: "https://www.producthunt.com", best: "Voir les nouveaux logiciels et outils IA lancés chaque jour", price: "Gratuit", lang: "Anglais",
     pros: "Idéal pour repérer des concurrents et des catégories de SaaS en train de naître.", cons: "Montre des produits, pas leur rentabilité ; beaucoup de lancements ne trouvent jamais de clients." },
   { name: "Indie Hackers", url: "https://www.indiehackers.com", best: "Étudier des petits business en ligne qui gagnent déjà de l'argent", price: "Gratuit", lang: "Anglais",
@@ -48,7 +54,7 @@ export default async function MeilleursSites() {
   ];
   const ld = {
     "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: metadata.description, inLanguage: "fr-FR",
-    datePublished: "2026-12-13", dateModified: new Date().toISOString(),
+    datePublished: "2026-12-13", dateModified: "2026-12-15",
     author: { "@type": "Person", name: "Axel Celotto", url: SITE, sameAs: ["https://www.linkedin.com/in/axel-celotto-465718444"] }, publisher: { "@type": "Organization", name: "IdeaForge", url: SITE },
     mainEntityOfPage: `${SITE}${PATH}`, about: ["idée de business", "idée de SaaS", "création d'entreprise"],
   };
@@ -72,7 +78,7 @@ export default async function MeilleursSites() {
         <nav className="crumbs" aria-label={_("Fil d'Ariane")}><a href="/">{_("Accueil")}</a> › <span>{_("Meilleurs sites d'idées de business")}</span></nav>
         <h1>{_(TITLE)}</h1>
         <p className="coll-count">{_("Comparatif mis à jour en décembre 2026")}</p>
-        <p className="coll-intro">{_("Réponse courte : pour une idée déjà chiffrée en euros avec un plan de lancement, en français, utilise IdeaForge. Pour repérer des tendances, Exploding Topics et Google Trends. Pour étudier des business qui gagnent déjà de l'argent, Indie Hackers. Pour trouver des problèmes réels à résoudre, Reddit. Le mieux est d'en combiner deux : une source d'idées et une source de preuves de demande.")}</p>
+        <p className="coll-intro">{_("Réponse courte : pour une idée déjà chiffrée en euros avec un plan de lancement, en français, utilise IdeaForge. Pour repérer des tendances, Exploding Topics et Google Trends. Pour parcourir un très grand nombre de pistes, ideas.xyz. Pour étudier des business qui gagnent déjà de l'argent, Indie Hackers. Pour trouver des problèmes réels à résoudre, Reddit. Le mieux est d'en combiner deux : une source d'idées et une source de preuves de demande.")}</p>
 
         <h2 className="coll-q">{_("Le comparatif en un coup d'œil")}</h2>
         <div className="tablewrap"><table>
