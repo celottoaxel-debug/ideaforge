@@ -15,6 +15,15 @@ export type Collection = {
   faq: { q: string; a: string }[];
 };
 
+// Dernière révision du texte des pages thématiques (à changer quand l'intro ou la FAQ change).
+export const COLLECTIONS_TEXT_UPDATED = "2026-12-16";
+
+/** Date réelle de mise à jour d'une page thématique : dernière idée ajoutée à la liste, ou dernière révision du texte. */
+export function collectionUpdatedAt(ideas: { created_at?: string | null }[]): Date {
+  const times = ideas.map((it) => (it.created_at ? +new Date(it.created_at) : 0)).filter((t) => Number.isFinite(t) && t > 0);
+  return new Date(Math.max(+new Date(COLLECTIONS_TEXT_UPDATED), ...times));
+}
+
 const weeks = (it: Idea) => {
   const m = (it.delai || "").match(/(\d+)\s*(?:–|-)?\s*(\d+)?\s*sem/);
   return m ? Number(m[2] || m[1]) : 99;

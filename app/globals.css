@@ -524,6 +524,8 @@ footer .brand .mk { background: rgba(255,255,255,.14); }
 .coll h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: -0.025em; margin: 10px 0 6px; }
 .coll-count { font-family: var(--mono); font-size: 12px; color: var(--green-ink); margin: 0 0 14px; }
 .coll-intro { color: var(--ink-2); font-size: 16px; line-height: 1.7; max-width: 70ch; margin: 0 0 12px; }
+.coll-answer { font-size: 16px; line-height: 1.7; max-width: 70ch; margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--green-ink); background: var(--green-wash); border-radius: 6px; }
+.coll-answer a { color: var(--green-ink); text-decoration: underline; }
 .coll-note { color: var(--ink-3); font-size: 12.5px; margin-top: 10px; }
 .crumbs { font-size: 13px; color: var(--ink-3); }
 .crumbs a { color: var(--ink-2); }

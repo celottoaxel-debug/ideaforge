@@ -3,7 +3,7 @@ import { getLocale } from "@/lib/i18n";
 import { _, tm } from "@/lib/tr";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { COLLECTIONS, findCollection } from "@/lib/collections";
+import { COLLECTIONS, findCollection, collectionUpdatedAt } from "@/lib/collections";
 import { allIdeas, SITE, ldJson, breadcrumbLd, faqLd, ideaFacts } from "@/lib/seo";
 import IdeaRow from "@/components/IdeaRow";
 import { LegalFooter } from "@/components/LegalPage";
@@ -32,6 +32,24 @@ export default async function CollectionPage({ params }: { params: { slug: strin
     .filter((it) => { try { return c.filter(it); } catch { return false; } })
     .sort((a, b) => ideaFacts(b).mrr12 - ideaFacts(a).mrr12);
   const others = COLLECTIONS.filter((x) => x.slug !== c.slug);
+  // Réponse courte en tête de page (format repris par Google et les IA) : chiffres tirés des fiches, rien d'inventé.
+  const top = ideas.slice(0, 3);
+  const budgets = ideas.map((it) => ideaFacts(it).budgetNum).filter((n) => Number.isFinite(n) && n > 0);
+  const euro = (n: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+  const updated = collectionUpdatedAt(ideas);
+  const updatedIso = updated.toISOString().slice(0, 10);
+  const updatedTxt = updated.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+  const pageLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: c.h1,
+    description: c.description,
+    url: `${SITE}/idees/${c.slug}`,
+    inLanguage: "fr",
+    dateModified: updatedIso,
+    isPartOf: { "@type": "WebSite", name: "IdeaForge", url: SITE },
+    publisher: { "@type": "Organization", name: "IdeaForge", url: SITE },
+  };
 
   const itemList = {
     "@context": "https://schema.org",
@@ -43,6 +61,7 @@ export default async function CollectionPage({ params }: { params: { slug: strin
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(pageLd)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(itemList)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbLd([
         { name: "Accueil", url: SITE }, { name: "Idées par thème", url: `${SITE}/idees` }, { name: c.h1, url: `${SITE}/idees/${c.slug}` },
@@ -59,7 +78,17 @@ export default async function CollectionPage({ params }: { params: { slug: strin
       <main className="wrap coll">
         <nav className="crumbs" aria-label={_("Fil d'Ariane")}><a href="/">{_("Accueil")}</a> › <a href="/idees">{_("Idées par thème")}</a> › <span>{_(c.h1)}</span></nav>
         <h1>{_(c.h1)}</h1>
-        <p className="coll-count">{_("{n} fiches analysées et chiffrées", { n: ideas.length })}</p>
+        <p className="coll-count">{_("{n} fiches analysées et chiffrées", { n: ideas.length })} · <time dateTime={updatedIso}>{_("Mis à jour le {d}", { d: updatedTxt })}</time></p>
+        {top.length > 0 && (
+          <p className="coll-answer">
+            <strong>{_("En bref :")}</strong>{" "}
+            {_("IdeaForge a analysé et chiffré {n} idées sur ce thème. Celles qui ont le revenu projeté le plus élevé sont", { n: ideas.length })}{" "}
+            {top.map((it, i) => (
+              <span key={it.id}>{i > 0 ? (i === top.length - 1 ? ` ${_("et")} ` : ", ") : ""}<a href={`/idea/${it.id}`}>{_(it.title)}</a></span>
+            ))}.
+            {budgets.length > 0 && <> {_("Budget de départ estimé : de {min} à {max} selon l'idée.", { min: euro(Math.min(...budgets)), max: euro(Math.max(...budgets)) })}</>}
+          </p>
+        )}
         {c.intro.map((p, i) => <p key={i} className="coll-intro">{_(p)}</p>)}
 
         <h2 className="coll-q">{_(c.question)}</h2>
