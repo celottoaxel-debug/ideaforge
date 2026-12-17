@@ -17,6 +17,14 @@ export async function allIdeas(): Promise<Idea[]> {
   return [...extra, ...IDEAS];
 }
 
+/** Nombre d'idées du catalogue complet (mêmes règles qu'allIdeas), sans charger les fiches : pour les titres et compteurs. */
+export async function ideaCount(): Promise<number> {
+  try {
+    const { data } = await createAdminClient().from("ideas").select("id, title, created_at").eq("is_ai", true).order("created_at", { ascending: false }).limit(500);
+    return dedupeIdeas(((data as { id: string; title: string; created_at: string | null }[]) ?? []).filter((d) => !IDEAS.some((s) => s.id === d.id))).length + IDEAS.length;
+  } catch { return IDEAS.length; }
+}
+
 /** Retire les idées générées en double (même titre) : on garde la plus ancienne, qui fait foi. */
 export function dedupeIdeas<T extends { title: string; created_at?: string | null }>(list: T[]): T[] {
   const oldest = new Map<string, T>();

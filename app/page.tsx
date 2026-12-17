@@ -14,7 +14,7 @@ import QuoteForm from "@/components/QuoteForm";
 import LangSwitcher from "@/components/LangSwitcher";
 import MobileMenuCloser from "@/components/MobileMenuCloser";
 import { COLLECTIONS } from "@/lib/collections";
-import { SITE, ldJson, organizationLd, faqLd, dedupeIdeas, allIdeas } from "@/lib/seo";
+import { SITE, ldJson, organizationLd, faqLd, dedupeIdeas, ideaCount } from "@/lib/seo";
 import { PRICE_LIFETIME, PRICE_MONTHLY } from "@/lib/admin";
 import LightHero from "@/components/LightHero";
 import ForgeHold from "@/components/ForgeHold";
@@ -64,9 +64,11 @@ export default async function Home() {
   const member = isMember(plan);
   const advent = parisToday().month === 12; // en décembre, le calendrier de l'Avent remplace le popup de sortie
   const paid = plan === "lifetime" || plan === "monthly"; // le mois offert (parrainage) peut encore acheter
-  const c = homeCopy(locale, ideas.length);
+  // La page n'affiche que les 60 idées récentes + la base : les compteurs, eux, donnent le catalogue complet (comme le titre).
+  const total = Math.max(await ideaCount(), ideas.length);
+  const c = homeCopy(locale, total);
   // Arrondi à la dizaine : un chiffre juste pour Google et les IA, sans changer le texte (et sa traduction) à chaque nouvelle idée.
-  const countRounded = Math.floor(ideas.length / 10) * 10;
+  const countRounded = Math.floor(total / 10) * 10;
   const HOME_FAQ = homeFaq(launch.price, countRounded);
 
   let favSet = new Set<string>();
@@ -147,7 +149,7 @@ export default async function Home() {
       })()}
 
       <LightHero
-        locale={locale} count={ideas.length} title={c.bands[0].h} text={c.staticP} idea={locIdea(extra[0] ?? ideas[0], _)}
+        locale={locale} count={total} title={c.bands[0].h} text={c.staticP} idea={locIdea(extra[0] ?? ideas[0], _)}
         primary={member ? { href: "#catalogue", label: c.ctaIdeas } : { href: "/quiz", label: _("🎯 Trouve ton idée en 60 s") }}
         secondary={member ? undefined : { href: "#pricing", label: `${c.ctaLife} · ${launch.price} €` }}
       />
@@ -188,7 +190,7 @@ export default async function Home() {
                 <div className="price"><span className="amt">{launch.price}€</span>{launch.active && <span className="was">{launch.full}€</span>}</div>
                 {launch.active && <div className="launch-seats"><span>{_("🔥 Offre de lancement")}</span><b className="mono">{launch.remaining} / {50} {_("places restantes")}</b><i style={{ width: `${(launch.remaining / 50) * 100}%` }} /></div>}
                 <ul>
-                  <li>{_("Les {n} fiches complètes débloquées, pour toujours", { n: ideas.length })}</li>
+                  <li>{_("Les {n} fiches complètes débloquées, pour toujours", { n: total })}</li>
                   <li>{_("Pour chaque idée : revenus sur 24 mois, concurrents, risques et feuille de route de 12 semaines")}</li>
                   <li>{_("Le prompt « Lancer avec Claude » pour construire ton produit avec l'IA")}</li>
                   <li>{t.p_l_f3}</li>
@@ -345,7 +347,7 @@ function Trace({ d, nodes }: { d: string; nodes: [number, number][] }) {
 // Titre et description avec le nombre réel d'idées (arrondi à la dizaine), comme la FAQ : les IA citent le titre
 // de l'accueil (« 100+ idées » alors que la page en affichait 135, relevé sur Perplexity le 17/12/2026).
 export const generateMetadata = async () => {
-  const n = Math.floor((await allIdeas()).length / 10) * 10;
+  const n = Math.floor((await ideaCount()) / 10) * 10;
   const desc = `Plus de ${n} idées de business et de SaaS chiffrées : budget, revenus sur 2 ans, concurrents, risques et plan de lancement. Valide ton idée avec l'IA.`;
   return tm({
     ...metadata,
