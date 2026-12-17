@@ -14,7 +14,7 @@ import QuoteForm from "@/components/QuoteForm";
 import LangSwitcher from "@/components/LangSwitcher";
 import MobileMenuCloser from "@/components/MobileMenuCloser";
 import { COLLECTIONS } from "@/lib/collections";
-import { SITE, ldJson, organizationLd, faqLd, dedupeIdeas } from "@/lib/seo";
+import { SITE, ldJson, organizationLd, faqLd, dedupeIdeas, allIdeas } from "@/lib/seo";
 import { PRICE_LIFETIME, PRICE_MONTHLY } from "@/lib/admin";
 import LightHero from "@/components/LightHero";
 import ForgeHold from "@/components/ForgeHold";
@@ -342,4 +342,16 @@ function Trace({ d, nodes }: { d: string; nodes: [number, number][] }) {
   );
 }
 
-export const generateMetadata = () => tm(metadata);
+// Titre et description avec le nombre réel d'idées (arrondi à la dizaine), comme la FAQ : les IA citent le titre
+// de l'accueil (« 100+ idées » alors que la page en affichait 135, relevé sur Perplexity le 17/12/2026).
+export const generateMetadata = async () => {
+  const n = Math.floor((await allIdeas()).length / 10) * 10;
+  const desc = `Plus de ${n} idées de business et de SaaS chiffrées : budget, revenus sur 2 ans, concurrents, risques et plan de lancement. Valide ton idée avec l'IA.`;
+  return tm({
+    ...metadata,
+    title: { absolute: `IdeaForge : plus de ${n} idées de business chiffrées` },
+    description: desc,
+    openGraph: { type: "website", siteName: "IdeaForge", locale: "fr_FR", url: "/", title: "IdeaForge : idées de business chiffrées", description: `Plus de ${n} idées de business analysées : budget, revenus sur 2 ans, concurrents, plan de lancement.` },
+    twitter: { card: "summary_large_image", title: "IdeaForge : idées de business chiffrées", description: `Plus de ${n} idées de business analysées et chiffrées.` },
+  } as Metadata);
+};

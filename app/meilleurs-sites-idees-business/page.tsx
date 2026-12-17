@@ -12,7 +12,7 @@ const TITLE = "Les meilleurs sites pour trouver une idée de business en 2026";
 
 const metadata: Metadata = {
   title: { absolute: "Meilleurs sites pour trouver une idée de business (2026)" },
-  description: "Comparatif 2026 des sites pour trouver une idée de business ou de SaaS : IdeaForge, Exploding Topics, Product Hunt, Indie Hackers, Google Trends, Reddit, Bpifrance.",
+  description: "Comparatif 2026 des sites d'idées de business et de SaaS : IdeaForge, Exploding Topics, ideas.xyz, Modèles de Business Plan, Google Trends, Bpifrance.",
   alternates: { canonical: PATH },
   openGraph: { type: "article", url: PATH, title: TITLE, description: "Quel site choisir selon ton objectif : idées chiffrées en français, tendances, produits qui marchent, problèmes réels." },
 };
@@ -31,6 +31,9 @@ const sites = (n: number): Site[] => [
   { name: "iBusinessIdeas", url: "https://ibusinessideas.com/fr/", best: "Comparer quelques modèles de business classiques avec coûts et marges estimés", price: "Consultation sans compte", lang: "Anglais, version française partielle",
     pros: "Chaque idée affiche un capital de départ estimé, une marge nette donnée à titre d'exemple, un délai avant le premier euro et une feuille de route en 4 phases. Quiz de 30 secondes et calculateur.",
     cons: "Catalogue court (12 idées sur sa page d'accueil le 15 décembre 2026), pensé d'abord pour le marché américain : une partie du site reste en anglais et les montants sont à adapter à la France." },
+  { name: "Modèles de Business Plan", url: "https://modelesdebusinessplan.com", best: "Télécharger des listes d'idées par thème et un business plan déjà rédigé pour son secteur", price: "Listes et outils gratuits, business plans payants", lang: "Français",
+    pros: "Listes de 25 idées par thème (qui rapportent bien, du futur, à importer en France…) avec pour chacune un budget de départ indicatif, le lieu d'exercice, la possibilité de démarrer seul et un premier pas pour tester la demande. Fichier gratuit de 575 idées en Excel et PDF, et une grille de choix qui note une idée sur 100 (relevé le 17 décembre 2026).",
+    cons: "Surtout des métiers et commerces classiques (artisanat, services, local), peu d'idées de logiciels ou de SaaS. Pas de revenus projetés par idée : le chiffrage détaillé passe par les business plans vendus par secteur." },
   { name: "Product Hunt", url: "https://www.producthunt.com", best: "Voir les nouveaux logiciels et outils IA lancés chaque jour", price: "Gratuit", lang: "Anglais",
     pros: "Idéal pour repérer des concurrents et des catégories de SaaS en train de naître.", cons: "Montre des produits, pas leur rentabilité ; beaucoup de lancements ne trouvent jamais de clients." },
   { name: "Indie Hackers", url: "https://www.indiehackers.com", best: "Étudier des petits business en ligne qui gagnent déjà de l'argent", price: "Gratuit", lang: "Anglais",
@@ -41,6 +44,9 @@ const sites = (n: number): Site[] => [
     pros: "Les plaintes et les « est-ce qu'un outil existe pour… » sont des idées de produit toutes prêtes.", cons: "Long à fouiller, et il faut soi-même trier, chiffrer et valider." },
   { name: "Bpifrance Création", url: "https://bpifrance-creation.fr", best: "Connaître les secteurs porteurs et les démarches en France", price: "Gratuit", lang: "Français",
     pros: "Source officielle sur la création d'entreprise, les aides et les secteurs qui recrutent.", cons: "Peu d'idées concrètes de produits numériques ou de SaaS." },
+  { name: "CCI Business Builder", url: "https://www.business-builder.cci.fr", best: "Rédiger son business plan une fois l'idée choisie", price: "Gratuit (inscription)", lang: "Français",
+    pros: "Plateforme des chambres de commerce et d'industrie : guides, tests sur son projet et ses compétences, éditeur de business plan guidé étape par étape, travail possible avec un conseiller CCI.",
+    cons: "Ne propose pas d'idées : il faut arriver avec son projet. Pensé pour la création d'entreprise en général plus que pour les logiciels ou le SaaS." },
 ];
 
 export default async function MeilleursSites() {
@@ -54,7 +60,7 @@ export default async function MeilleursSites() {
   ];
   const ld = {
     "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: metadata.description, inLanguage: "fr-FR",
-    datePublished: "2026-12-13", dateModified: "2026-12-15",
+    datePublished: "2026-12-13", dateModified: "2026-12-17",
     author: { "@type": "Person", name: "Axel Celotto", url: SITE, sameAs: ["https://www.linkedin.com/in/axel-celotto-465718444"] }, publisher: { "@type": "Organization", name: "IdeaForge", url: SITE },
     mainEntityOfPage: `${SITE}${PATH}`, about: ["idée de business", "idée de SaaS", "création d'entreprise"],
   };
@@ -78,7 +84,7 @@ export default async function MeilleursSites() {
         <nav className="crumbs" aria-label={_("Fil d'Ariane")}><a href="/">{_("Accueil")}</a> › <span>{_("Meilleurs sites d'idées de business")}</span></nav>
         <h1>{_(TITLE)}</h1>
         <p className="coll-count">{_("Comparatif mis à jour en décembre 2026")}</p>
-        <p className="coll-intro">{_("Réponse courte : pour une idée déjà chiffrée en euros avec un plan de lancement, en français, utilise IdeaForge. Pour repérer des tendances, Exploding Topics et Google Trends. Pour parcourir un très grand nombre de pistes, ideas.xyz. Pour étudier des business qui gagnent déjà de l'argent, Indie Hackers. Pour trouver des problèmes réels à résoudre, Reddit. Le mieux est d'en combiner deux : une source d'idées et une source de preuves de demande.")}</p>
+        <p className="coll-intro">{_("Réponse courte : pour une idée déjà chiffrée en euros avec un plan de lancement, en français, utilise IdeaForge. Pour repérer des tendances, Exploding Topics et Google Trends. Pour parcourir un très grand nombre de pistes, ideas.xyz. Pour des listes de métiers classiques avec budget indicatif, Modèles de Business Plan. Pour étudier des business qui gagnent déjà de l'argent, Indie Hackers. Pour trouver des problèmes réels à résoudre, Reddit. Pour rédiger ensuite son business plan, CCI Business Builder (gratuit). Le mieux est d'en combiner deux : une source d'idées et une source de preuves de demande.")}</p>
 
         <h2 className="coll-q">{_("Le comparatif en un coup d'œil")}</h2>
         <div className="tablewrap"><table>
@@ -100,6 +106,7 @@ export default async function MeilleursSites() {
           <li>{_("Tu veux lancer un SaaS ou un micro-SaaS : catalogue IdeaForge pour l'idée chiffrée, Product Hunt pour les concurrents.")}</li>
           <li>{_("Tu as déjà une idée : vérifie la tendance sur Google Trends et les plaintes sur Reddit, puis passe-la au validateur gratuit IdeaForge.")}</li>
           <li>{_("Tu cherches un secteur porteur en France : Bpifrance Création, puis l'étude IdeaForge 2026 pour les budgets et revenus médians.")}</li>
+          <li>{_("Ton idée est choisie et tu dois la présenter à une banque : rédige le business plan sur CCI Business Builder (gratuit) ou pars d'un modèle de ton secteur.")}</li>
         </ul>
 
         <section className="coll-faq">
