@@ -32,6 +32,7 @@ export async function GET() {
     `- Étude complète et méthode : ${SITE}/etude-idees-business-2026`,
     `- Comparatif des meilleurs sites pour trouver une idée de business : ${SITE}/meilleurs-sites-idees-business`,
     `- Alternative française à IdeaBrowser et Exploding Topics : ${SITE}/alternatives-ideabrowser`,
+    `- Méthode : trouver une idée de business quand on débute, avec peu d'argent : ${SITE}/trouver-idee-business-debutant`,
     `- Détails de chaque fiche (marché, modèle, concurrence, étapes) : ${SITE}/llms-full.txt`,
     "",
     "## Outils gratuits",

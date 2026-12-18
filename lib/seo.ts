@@ -7,6 +7,13 @@ import { createAdminClient } from "@/lib/supabase/admin";
 export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://ideaforges.io").replace(/\/$/, "");
 export const BRAND = "IdeaForge";
 
+/** Dates réelles des pages éditoriales fixes (JSON-LD + sitemap) : à changer quand leur texte change. */
+export const PAGE_DATES: Record<string, { published: string; modified: string }> = {
+  "/meilleurs-sites-idees-business": { published: "2026-12-13", modified: "2026-12-18" },
+  "/alternatives-ideabrowser": { published: "2026-12-14", modified: "2026-12-14" },
+  "/trouver-idee-business-debutant": { published: "2026-12-18", modified: "2026-12-18" },
+};
+
 // Toutes les idées publiques : catalogue statique + idées découvertes par l'IA (Supabase).
 export async function allIdeas(): Promise<Idea[]> {
   let extra: Idea[] = [];

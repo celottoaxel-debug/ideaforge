@@ -1,6 +1,6 @@
 import { _, tm } from "@/lib/tr";
 import type { Metadata } from "next";
-import { allIdeas, SITE, ldJson, breadcrumbLd, faqLd } from "@/lib/seo";
+import { allIdeas, SITE, ldJson, breadcrumbLd, faqLd, PAGE_DATES } from "@/lib/seo";
 import { LegalFooter } from "@/components/LegalPage";
 
 // Page « alternative française à IdeaBrowser / Exploding Topics » : requête P6 du pilote SEO/GEO.
@@ -46,7 +46,7 @@ export default async function AlternativesIdeaBrowser() {
   ];
   const ld = {
     "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: metadata.description, inLanguage: "fr-FR",
-    datePublished: "2026-12-14", dateModified: new Date().toISOString(),
+    datePublished: PAGE_DATES[PATH].published, dateModified: PAGE_DATES[PATH].modified,
     author: { "@type": "Person", name: "Axel Celotto", url: SITE, sameAs: ["https://www.linkedin.com/in/axel-celotto-465718444"] }, publisher: { "@type": "Organization", name: "IdeaForge", url: SITE },
     mainEntityOfPage: `${SITE}${PATH}`, about: ["IdeaBrowser", "Exploding Topics", "idée de startup", "idée de SaaS"],
   };

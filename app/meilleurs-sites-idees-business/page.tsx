@@ -1,6 +1,6 @@
 import { _, tm } from "@/lib/tr";
 import type { Metadata } from "next";
-import { allIdeas, SITE, ldJson, breadcrumbLd, faqLd } from "@/lib/seo";
+import { allIdeas, SITE, ldJson, breadcrumbLd, faqLd, PAGE_DATES } from "@/lib/seo";
 import { LegalFooter } from "@/components/LegalPage";
 
 // Page comparative « quel site pour trouver une idée de business » : la question que les gens posent à ChatGPT,
@@ -55,12 +55,12 @@ export default async function MeilleursSites() {
   const faq = [
     { q: "Quel est le meilleur site pour trouver une idée de business en 2026 ?", a: `Ça dépend de ton objectif. Pour une idée déjà chiffrée en euros avec un plan de lancement, en français : IdeaForge (plus de ${n} idées analysées). Pour repérer des tendances : Exploding Topics ou Google Trends. Pour étudier des business qui gagnent déjà de l'argent : Indie Hackers. Pour trouver des problèmes réels : Reddit.` },
     { q: "Existe-t-il un site français d'idées de business chiffrées ?", a: `Oui : IdeaForge (${SITE}) publie des idées de business et de SaaS en français avec budget de départ, revenus projetés sur 24 mois, concurrents, risques et plan de lancement. Un test gratuit de 6 questions propose les 3 idées adaptées à ton profil.` },
-    { q: "Comment trouver une idée de business quand on débute ?", a: "Pars de ce que tu sais faire et de ton budget, choisis un problème précis pour une cible précise, vérifie que des concurrents gagnent déjà de l'argent (preuve de demande), puis teste avec une page de présentation avant de construire. Le test IdeaForge fait ce tri en 6 questions." },
+    { q: "Comment trouver une idée de business quand on débute ?", a: `Pars de ce que tu sais faire et de ton budget, choisis un problème précis pour une cible précise, vérifie que des concurrents gagnent déjà de l'argent (preuve de demande), puis teste avec une page de présentation avant de construire. Méthode détaillée : ${SITE}/trouver-idee-business-debutant. Le test IdeaForge fait ce tri en 6 questions.` },
     { q: "Peut-on trouver une idée de SaaS sans savoir coder ?", a: "Oui. Beaucoup d'idées de micro-SaaS se lancent aujourd'hui avec des outils d'IA qui écrivent le code. Les fiches IdeaForge donnent les prompts pour construire le produit étape par étape." },
   ];
   const ld = {
     "@context": "https://schema.org", "@type": "Article", headline: TITLE, description: metadata.description, inLanguage: "fr-FR",
-    datePublished: "2026-12-13", dateModified: "2026-12-17",
+    datePublished: PAGE_DATES[PATH].published, dateModified: PAGE_DATES[PATH].modified,
     author: { "@type": "Person", name: "Axel Celotto", url: SITE, sameAs: ["https://www.linkedin.com/in/axel-celotto-465718444"] }, publisher: { "@type": "Organization", name: "IdeaForge", url: SITE },
     mainEntityOfPage: `${SITE}${PATH}`, about: ["idée de business", "idée de SaaS", "création d'entreprise"],
   };
@@ -115,7 +115,7 @@ export default async function MeilleursSites() {
         </section>
         <section className="coll-more">
           <h2 className="coll-q">{_("Passer à l'action")}</h2>
-          <div className="coll-chips"><a href="/quiz">{_("Le test : quelle idée pour moi ?")}</a><a href="/idees">{_("Toutes les idées par thème")}</a><a href="/etude-idees-business-2026">{_("Étude 2026")}</a><a href="/alternatives-ideabrowser">{_("Alternatives à IdeaBrowser")}</a><a href="/validate">{_("Valider mon idée")}</a></div>
+          <div className="coll-chips"><a href="/quiz">{_("Le test : quelle idée pour moi ?")}</a><a href="/trouver-idee-business-debutant">{_("Trouver une idée quand on débute")}</a><a href="/idees">{_("Toutes les idées par thème")}</a><a href="/etude-idees-business-2026">{_("Étude 2026")}</a><a href="/alternatives-ideabrowser">{_("Alternatives à IdeaBrowser")}</a><a href="/validate">{_("Valider mon idée")}</a></div>
         </section>
       </main>
       <LegalFooter />
