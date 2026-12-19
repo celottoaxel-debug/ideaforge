@@ -36,7 +36,15 @@ export default async function CollectionPage({ params }: { params: { slug: strin
   const top = ideas.slice(0, 3);
   const budgets = ideas.map((it) => ideaFacts(it).budgetNum).filter((n) => Number.isFinite(n) && n > 0);
   const euro = (n: number) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
-  const updated = collectionUpdatedAt(ideas);
+  const updated = collectionUpdatedAt(ideas, c.textUpdated);
+  // Sélection mise en avant : idées de la page qui passent le filtre « focus », du budget le plus bas au plus élevé.
+  const focusIdeas = c.focus
+    ? ideas.filter((it) => { try { return c.focus!.filter(it); } catch { return false; } })
+        .map((it) => ({ it, b: ideaFacts(it).budgetNum }))
+        .filter((x) => Number.isFinite(x.b) && x.b > 0)
+        .sort((a, b) => a.b - b.b)
+        .slice(0, 6)
+    : [];
   const updatedIso = updated.toISOString().slice(0, 10);
   const updatedTxt = updated.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
   const pageLd = {
@@ -90,6 +98,18 @@ export default async function CollectionPage({ params }: { params: { slug: strin
           </p>
         )}
         {c.intro.map((p, i) => <p key={i} className="coll-intro">{_(p)}</p>)}
+
+        {c.focus && focusIdeas.length > 0 && (
+          <section className="coll-focus">
+            <h2 className="coll-q">{_(c.focus.title)}</h2>
+            <p className="coll-intro">{_(c.focus.text)}</p>
+            <ul>
+              {focusIdeas.map(({ it, b }) => (
+                <li key={it.id}><a href={`/idea/${it.id}`}>{_(it.title)}</a> · {_("budget de départ estimé : {b}", { b: euro(b) })}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <h2 className="coll-q">{_(c.question)}</h2>
         <p className="coll-intro">{_("Les {n} pistes ci-dessous sont classées du revenu projeté le plus élevé au plus faible. Ouvre une fiche pour voir le budget détaillé, les concurrents et le plan de lancement.", { n: ideas.length })}</p>

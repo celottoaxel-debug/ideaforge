@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     page("", 1, "daily", lastIdea),
     page("/idees", 0.9, "weekly", lastIdea),
-    ...COLLECTIONS.map((c) => page(`/idees/${c.slug}`, 0.85, "weekly", collectionUpdatedAt(ideas.filter((it) => { try { return c.filter(it); } catch { return false; } })))),
+    ...COLLECTIONS.map((c) => page(`/idees/${c.slug}`, 0.85, "weekly", collectionUpdatedAt(ideas.filter((it) => { try { return c.filter(it); } catch { return false; } }), c.textUpdated))),
     page("/etude-idees-business-2026", 0.85, "weekly", lastIdea),
     ...Object.entries(PAGE_DATES).map(([path, d]) => page(path, path === "/alternatives-ideabrowser" ? 0.8 : 0.85, "monthly", new Date(d.modified))),
     page("/blog", 0.8, "daily", lastPost),

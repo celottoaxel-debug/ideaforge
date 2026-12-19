@@ -13,15 +13,18 @@ export type Collection = {
   intro: string[];        // paragraphes uniques
   filter: (it: Idea) => boolean;
   faq: { q: string; a: string }[];
+  textUpdated?: string;   // révision du texte propre à cette page (sinon COLLECTIONS_TEXT_UPDATED)
+  // Sélection mise en avant (calculée sur les fiches) : ex. idées accessibles qui visent la France.
+  focus?: { title: string; text: string; filter: (it: Idea) => boolean };
 };
 
 // Dernière révision du texte des pages thématiques (à changer quand l'intro ou la FAQ change).
 export const COLLECTIONS_TEXT_UPDATED = "2026-12-16";
 
 /** Date réelle de mise à jour d'une page thématique : dernière idée ajoutée à la liste, ou dernière révision du texte. */
-export function collectionUpdatedAt(ideas: { created_at?: string | null }[]): Date {
+export function collectionUpdatedAt(ideas: { created_at?: string | null }[], textUpdated?: string): Date {
   const times = ideas.map((it) => (it.created_at ? +new Date(it.created_at) : 0)).filter((t) => Number.isFinite(t) && t > 0);
-  return new Date(Math.max(+new Date(COLLECTIONS_TEXT_UPDATED), ...times));
+  return new Date(Math.max(+new Date(textUpdated || COLLECTIONS_TEXT_UPDATED), ...times));
 }
 
 const weeks = (it: Idea) => {
@@ -41,12 +44,22 @@ export const COLLECTIONS: Collection[] = [
     intro: [
       "L'intelligence artificielle a fait chuter le coût de construction d'un logiciel : un fondateur seul peut aujourd'hui lancer un agent qui rédige, trie, répond au téléphone ou prépare des documents, là où il fallait une équipe il y a trois ans.",
       "Les idées ci-dessous ont un point commun : elles vendent un résultat concret (des appels qui ne sont plus manqués, des tickets résolus, des rendez-vous décrochés) à des clients qui paient déjà pour le problème. Chaque fiche détaille le budget de départ, le revenu projeté sur 24 mois, les concurrents et les risques, comme les coûts d'IA ou la fiabilité des réponses.",
+      "Si tu débutes en France, les clients les plus simples à rencontrer sont souvent les artisans, les commerçants, les TPE et les professions libérales : beaucoup font encore à la main leurs devis, leurs relances ou le suivi de leurs appels. Une idée qui leur fait gagner du temps sur une seule de ces tâches se vend plus facilement qu'un outil d'IA généraliste. Attention : certaines idées de cette liste visent d'abord un marché étranger (États-Unis, Espagne…) ; c'est indiqué sur leur carte.",
     ],
+    textUpdated: "2026-12-19",
+    focus: {
+      title: "Quelles idées IA lancer en France quand on débute ?",
+      text: "Idées de cette page qui visent le marché français et dont la difficulté est accessible, classées du budget de départ le plus bas au plus élevé.",
+      filter: (it) => (!it.markets || /\bFR\b/.test(it.markets)) && (it.difficulty ?? 3) <= 2,
+    },
     filter: (it) => /\bIA\b|agent|GPT|intelligence artificielle/i.test([it.title, it.pitch, ...(it.tags || [])].join(" ")),
     faq: [
       { q: "Faut-il savoir coder pour lancer un business IA ?", a: "Plus forcément. Les outils de génération d'applications (Lovable, Bolt, Claude) permettent de construire un premier produit en quelques semaines. Pour un produit qui manipule des données sensibles, un développeur reste conseillé pour la sécurité." },
       { q: "Quel est le principal risque d'un business basé sur l'IA ?", a: "La dépendance aux fournisseurs de modèles : leurs prix et leurs capacités changent vite. Les meilleures idées se protègent par une spécialisation métier, des données propres au client et une intégration dans ses outils." },
       { q: "Combien coûtent les appels à l'IA ?", a: "De quelques centimes à quelques euros par client et par mois selon l'usage. Les dossiers IdeaForge intègrent ce coût dans la marge brute de chaque idée." },
+      { q: "Quelle idée de business IA lancer en France quand on débute ?", a: "Choisis un métier que tu peux rencontrer facilement (artisans, commerçants, cabinets libéraux) et une seule tâche répétitive qu'il fait encore à la main : répondre aux appels manqués, préparer les devis, relancer les impayés. La section « Quelles idées IA lancer en France quand on débute ? » de cette page liste les idées accessibles qui visent le marché français, avec leur budget de départ." },
+      { q: "Peut-on lancer un business IA sans créer de logiciel ?", a: "Oui. Installer et paramétrer des outils existants (agent téléphonique, automatisations, assistant de rédaction) pour quelques clients locaux permet de vérifier que la demande existe avant de construire son propre produit. C'est aussi une façon de financer le développement avec les premiers revenus." },
+      { q: "Quelles règles respecter avec les données des clients ?", a: "En France et dans l'Union européenne, le RGPD s'applique dès que ton outil traite des données personnelles (noms, numéros, messages). Choisis des fournisseurs qui hébergent ou protègent les données en Europe, informe les personnes concernées et fais valider ton cas par un professionnel si les données sont sensibles (santé, finances)." },
     ],
   },
   {
