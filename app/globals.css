@@ -1469,3 +1469,15 @@ a.cal-c:hover { border-color: var(--green); }
 .today-home .lm-side h3 { font-size: 19px; }
 .today-home .lm-side p { margin: 0 0 6px; color: var(--ink-2); font-size: 14px; }
 @media (max-width: 760px) { .today-cta { flex-direction: column; align-items: flex-start; } .today-home { grid-template-columns: 1fr; } }
+
+/* ── Problème → solution (accueil) ── */
+.ps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.ps { position: relative; display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--line); border-radius: 20px; padding: 22px 22px 20px; background: var(--surface); color: inherit; box-shadow: var(--shadow-sm); transition: transform .15s var(--ease-out), border-color .15s, box-shadow .15s; }
+.ps:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--green) 45%, var(--line)); box-shadow: var(--shadow); }
+.ps-n { font-size: 12px; color: var(--ink-3); }
+.ps q { display: block; quotes: "« " " »"; font-size: 18px; font-weight: 600; letter-spacing: -.02em; line-height: 1.35; color: var(--ink); }
+.ps-sol { padding-top: 12px; border-top: 1px dashed var(--line-strong); color: var(--ink-2); font-size: 14.5px; line-height: 1.55; }
+.ps-sol b { color: var(--green-ink); font-weight: 650; }
+.ps-hook { margin-top: auto; font-weight: 600; font-size: 14px; color: var(--green-ink); }
+@media (max-width: 900px) { .ps-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .ps-grid { grid-template-columns: 1fr; } }

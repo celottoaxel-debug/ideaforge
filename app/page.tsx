@@ -35,6 +35,17 @@ const homeFaq = (lifetime: number, count: number) => [
   { q: "Comment savoir si mon idée est bonne ?", a: "Le validateur gratuit donne un score, des liens vers des preuves de demande réelles, une stack technique et un plan de 30 jours. Les membres obtiennent aussi une analyse approfondie par IA." },
 ];
 
+
+// Les problèmes récurrents des créateurs de SaaS, et l'outil IdeaForge qui répond à chacun.
+const PROBLEMS = [
+  { pb: "Je ne sais pas quoi construire.", tool: "L'idée du jour.", sol: "Chaque matin, une nouvelle idée repérée et chiffrée : budget, revenus, concurrents.", hook: "Une idée validée chaque matin", href: "/aujourdhui" },
+  { pb: "J'ai peur de coder des mois pour rien.", tool: "Le validateur gratuit.", sol: "Un score, des preuves de demande réelle et un plan de 30 jours avant d'écrire une ligne de code.", hook: "Valide avant de coder", href: "/validate" },
+  { pb: "Le marché bouge trop vite pour suivre.", tool: "Ce qui monte cette semaine.", sol: "Les secteurs où le moteur trouve le plus d'idées en ce moment, mis à jour tous les jours.", hook: "Ce qui monte cette semaine", href: "/aujourdhui" },
+  { pb: "J'ai mon idée, je ne sais pas par où commencer.", tool: "La fiche complète.", sol: "Feuille de route de 12 semaines, risques à surveiller et le prompt « Lancer avec Claude » pour construire le produit.", hook: "De l'idée au MVP", href: SAMPLE_HREF },
+  { pb: "Je ne sais pas comment trouver mes premiers clients.", tool: "Le plan de contenu.", sol: "Quoi publier, où et quand, pour faire connaître ton produit semaine après semaine.", hook: "Tes premiers clients", href: "/mon-business" },
+  { pb: "Je lâche au bout de 3 semaines.", tool: "Mon business.", sol: "Prévu contre réel, un point chaque semaine par e-mail et 3 priorités IA pour avancer.", hook: "Ne lance plus seul", href: "/mon-business" },
+];
+
 export const dynamic = "force-dynamic";
 const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -217,6 +228,22 @@ export default async function Home() {
 
       <Trace d="M0 45 H300 L340 20 H560 L600 45 H780 L820 70 H1140" nodes={[[340, 20], [600, 45], [820, 70]]} />
 
+      <section id="problemes">
+        <div className="wrap">
+          <div className="sec-head" data-reveal><span className="eyebrow">{_("Problème → solution")}</span><h2>{_("Les 6 galères de tous ceux qui veulent lancer un SaaS")}</h2><p>{_("Elles reviennent tous les jours, pas une seule fois. Voici ce qu'IdeaForge fait pour chacune.")}</p></div>
+          <div className="ps-grid" data-reveal="stagger">
+            {PROBLEMS.map((x, i) => (
+              <a className="ps" key={i} href={x.href}>
+                <span className="ps-n mono">0{i + 1}</span>
+                <q>{_(x.pb)}</q>
+                <div className="ps-sol"><b>{_(x.tool)}</b> {_(x.sol)}</div>
+                <span className="ps-hook">{_(x.hook)} →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {(
         <section id="pricing" className="tint">
           <div className="wrap">
@@ -261,17 +288,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-
-      <section id="peurs">
-        <div className="wrap">
-          <div className="sec-head" data-reveal><span className="eyebrow">{c.fearsEye}</span><h2>{c.fearsH}</h2><p>{c.fearsP}</p></div>
-          <div className="fears" data-reveal="stagger">
-            {c.fears.map((f, i) => (
-              <article className="fear" key={i}><q>{f.q}</q><div className="ans">{f.a}</div></article>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section id="how" className="tint">
         <div className="wrap">
