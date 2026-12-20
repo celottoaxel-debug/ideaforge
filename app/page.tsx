@@ -22,6 +22,9 @@ import { homeCopy } from "@/lib/home-copy";
 import { LeadMagnet, ExitOffer } from "@/components/LeadMagnet";
 import { launchStatus, withLaunch } from "@/lib/launch";
 import { parisToday } from "@/lib/advent";
+import { dailyPick, todayLabel } from "@/lib/daily";
+import { ideaFacts } from "@/lib/seo";
+import DailySignup from "@/components/DailySignup";
 
 const homeFaq = (lifetime: number, count: number) => [
   { q: "Qu'est-ce qu'IdeaForge ?", a: `IdeaForge est un catalogue de plus de ${count} idées de business et de logiciels analysées et chiffrées : marché, budget de départ, revenus projetés sur 24 mois, concurrents, risques, plan de lancement et prompts pour construire le produit avec l'IA. Créé en France par Axel Celotto, il s'adresse aux débutants qui veulent lancer un SaaS, un business en ligne ou une activité freelance.` },
@@ -61,6 +64,10 @@ export default async function Home() {
   } catch {}
   const ideas = [...extra, ...IDEAS];
   const plan = await getPlan();
+  const today = await dailyPick(ideas);
+  // Abonnement mis en avant dès que son prix Stripe est configuré (STRIPE_MONTHLY_PRICE_ID dans Vercel).
+  const subFirst = !!process.env.STRIPE_MONTHLY_PRICE_ID;
+  const todayF = ideaFacts(today.idea);
   const member = isMember(plan);
   const advent = parisToday().month === 12; // en décembre, le calendrier de l'Avent remplace le popup de sortie
   const paid = plan === "lifetime" || plan === "monthly"; // le mois offert (parrainage) peut encore acheter
@@ -97,6 +104,7 @@ export default async function Home() {
       {(() => {
         const primary = (
           <>
+            <a className="btn" href="/aujourdhui">{_("☀️ Idée du jour")}</a>
             <a className="btn" href="/quiz">{_("🎯 Quelle idée pour moi ?")}</a>
             <a className="btn" href="/validate">{t.val_nav}</a>
             <a className="btn" href="#catalogue">{t.nav_catalogue}</a>
@@ -151,13 +159,51 @@ export default async function Home() {
       <LightHero
         locale={locale} count={total} title={c.bands[0].h} text={c.staticP} idea={locIdea(extra[0] ?? ideas[0], _)}
         primary={member ? { href: "#catalogue", label: c.ctaIdeas } : { href: "/quiz", label: _("🎯 Trouve ton idée en 60 s") }}
-        secondary={member ? undefined : { href: "#pricing", label: `${c.ctaLife} · ${launch.price} €` }}
+        secondary={member ? undefined : { href: "#pricing", label: subFirst ? _("S'abonner · {m} €/mois", { m: PRICE_MONTHLY }) : `${c.ctaLife} · ${launch.price} €` }}
       />
 
       {/* dégradé partagé par les lignes de circuit */}
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
         <defs><linearGradient id="trace-g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#2fc07d" stopOpacity="0" /><stop offset=".25" stopColor="#2fc07d" /><stop offset=".75" stopColor="#e7ac3c" /><stop offset="1" stopColor="#e7ac3c" stopOpacity="0" /></linearGradient></defs>
       </svg>
+
+      <section id="aujourdhui" style={{ paddingTop: "clamp(40px, 6vw, 72px)", paddingBottom: 0 }}>
+        <div className="wrap">
+          <div className="sec-head" data-reveal style={{ marginBottom: 18 }}>
+            <span className="eyebrow">☀️ {todayLabel(locale)}</span>
+            <h2>{_("Chaque matin, une nouvelle idée chiffrée")}</h2>
+            <p>{_("Le moteur IdeaForge repère de nouvelles idées tous les jours. Celle d'aujourd'hui :")}</p>
+          </div>
+          <div className="today-home" data-reveal>
+            <a className="today-hero" href={`/idea/${today.idea.id}`}>
+              <span className="sector">{_(today.idea.sector)}</span>
+              <h3>{_(today.idea.title)}</h3>
+              {today.idea.pitch && <p>{_(today.idea.pitch)}</p>}
+              <div className="today-stats">
+                <span><b className="mono">{_(todayF.budget)}</b><i>{_("mise de départ")}</i></span>
+                <span><b className="mono">{todayF.mrr12Txt}</b><i>{_("CA mensuel, an 1*")}</i></span>
+              </div>
+              <span className="today-open">{_("Lire la fiche →")}</span>
+            </a>
+            <div className="lm-side">
+              {member ? (
+                <>
+                  <h3>{_("Les tendances de la semaine")}</h3>
+                  <p>{_("Les secteurs où le moteur trouve le plus d'idées en ce moment, et toutes les idées repérées aujourd'hui.")}</p>
+                  <a className="btn primary" href="/aujourdhui" style={{ justifyContent: "center" }}>{_("Voir ce qui monte →")}</a>
+                </>
+              ) : (
+                <>
+                  <h3>{_("Reçois-la chaque matin")}</h3>
+                  <p>{_("Une idée chiffrée par e-mail chaque jour à 9 h. Gratuit, désinscription en 1 clic.")}</p>
+                  <DailySignup source="home" />
+                  <a href="/aujourdhui" style={{ fontSize: 13.5, color: "var(--green-ink)", fontWeight: 600, marginTop: 4 }}>{_("Voir ce qui monte cette semaine →")}</a>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="suite" style={{ paddingTop: "clamp(40px, 6vw, 72px)" }}>
         <div className="wrap">
@@ -174,18 +220,21 @@ export default async function Home() {
       {(
         <section id="pricing" className="tint">
           <div className="wrap">
-            <div className="sec-head" data-reveal><span className="eyebrow">{c.ctaLife}</span><h2>{_("Un paiement, tout débloqué, pour toujours")}</h2><p>{t.price_sub}</p></div>
+            {subFirst
+              ? <div className="sec-head" data-reveal><span className="eyebrow">{_("Abonnement")}</span><h2>{_("Une nouvelle idée complète chaque matin")}</h2><p>{_("Chaque idée du jour en entier dès sa sortie, tout le catalogue, et le suivi de ton business. Résiliable en 1 clic.")}</p></div>
+              : <div className="sec-head" data-reveal><span className="eyebrow">{c.ctaLife}</span><h2>{_("Un paiement, tout débloqué, pour toujours")}</h2><p>{t.price_sub}</p></div>}
             <div className="plans" data-reveal="stagger">
-              <div className="plan">
-                <span className="pname">{t.p_monthly}</span>
+              <div className={subFirst ? "plan feat" : "plan"}>
+                {subFirst && <span className="badge">{_("Recommandé")}</span>}
+                <span className="pname">{subFirst ? _("Abonnement mensuel") : t.p_monthly}</span>
                 <div className="price"><span className="amt">{PRICE_MONTHLY}€</span><span className="per">{t.per_month}</span></div>
-                <ul><li>{t.p_m_f1}</li><li>{t.p_m_f2}</li><li>{t.p_m_f3}</li><li>{_("📈 Mon business : jusqu'à 5 business suivis, prévu vs réel, point hebdo par e-mail et priorités IA à tout moment")}</li></ul>
+                <ul>{subFirst ? <li>{_("☀️ L'idée du jour en entier, chaque matin, dès sa sortie")}</li> : <li>{t.p_m_f1}</li>}<li>{t.p_m_f2}</li><li>{t.p_m_f3}</li><li>{_("📈 Mon business : jusqu'à 5 business suivis, prévu vs réel, point hebdo par e-mail et priorités IA à tout moment")}</li></ul>
                 {paid
                   ? <span className="btn" style={{ justifyContent: "center", width: "100%" }}>{t.nav_member}</span>
-                  : <CheckoutButton plan="monthly" label={t.p_m_cta} redirecting={t.redirecting} unavailable={t.pay_unavailable} className="btn" />}
+                  : <CheckoutButton plan="monthly" label={subFirst ? _("S'abonner pour {m} €/mois", { m: PRICE_MONTHLY }) : t.p_m_cta} redirecting={t.redirecting} unavailable={t.pay_unavailable} className={subFirst ? "btn primary" : "btn"} />}
               </div>
-              <div className="plan feat">
-                <span className="badge">{_("Le plus avantageux")}</span>
+              <div className={subFirst ? "plan" : "plan feat"}>
+                {!subFirst && <span className="badge">{_("Le plus avantageux")}</span>}
                 <span className="pname">{t.p_life}</span>
                 <div className="price"><span className="amt">{launch.price}€</span>{launch.active && <span className="was">{launch.full}€</span>}</div>
                 {launch.active && <div className="launch-seats"><span>{_("🔥 Offre de lancement")}</span><b className="mono">{launch.remaining} / {50} {_("places restantes")}</b><i style={{ width: `${(launch.remaining / 50) * 100}%` }} /></div>}
@@ -201,7 +250,7 @@ export default async function Home() {
                 <div className="compare">{t.compare}</div>
                 {paid
                   ? <span className="btn primary" style={{ justifyContent: "center", width: "100%" }}>{t.nav_member}</span>
-                  : <CheckoutButton plan="lifetime" label={t.p_l_cta} redirecting={t.redirecting} unavailable={t.pay_unavailable} />}
+                  : <CheckoutButton plan="lifetime" label={t.p_l_cta} redirecting={t.redirecting} unavailable={t.pay_unavailable} className={subFirst ? "btn" : "btn primary"} />}
               </div>
             </div>
             <p className="plans-vs">{_("Mensuel : {m} €/mois, résiliable en 1 clic depuis ton compte. À vie : {p} € une seule fois, sans abonnement caché.", { m: PRICE_MONTHLY, p: launch.price })} <a href={SAMPLE_HREF}>{_("👀 Voir un exemple de fiche complète")}</a> · <a href="/mon-business">{_("📈 Voir la démo de « Mon business » (gratuite)")}</a></p>
@@ -311,9 +360,9 @@ export default async function Home() {
               <span className="orbit" aria-hidden="true" />
               <span className="eyebrow">{_("IdeaForge")}</span>
               <h2>{c.finalH}</h2>
-              <p>{c.finalP}</p>
+              <p>{subFirst ? _("Une nouvelle idée chiffrée chaque matin, toutes les fiches complètes et le suivi de ton business. Résiliable en 1 clic.") : c.finalP}</p>
               <div className="fh-cta">
-                <a className="btn amber lg" href="#pricing">{c.ctaLife} · {launch.price} €</a>
+                <a className="btn amber lg" href="#pricing">{subFirst ? _("S'abonner · {m} €/mois", { m: PRICE_MONTHLY }) : <>{c.ctaLife} · {launch.price} €</>}</a>
                 <a className="btn ghost lg" href="#catalogue">{c.ctaIdeas}</a>
               </div>
             </div>

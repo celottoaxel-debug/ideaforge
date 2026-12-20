@@ -9,7 +9,7 @@ import { launchStatus } from "@/lib/launch";
 import { sendEmail, sendBatch, emailEnabled, type Email } from "@/lib/email/resend";
 import { siteUrl, unsubUrl } from "@/lib/email/unsubscribe";
 import {
-  lang, welcomeEmail, saasIdeaEmail, adminSignupEmail, adminPaymentEmail, abandonedEmail, nurtureEmail, dropEmail, memberWelcomeEmail, winbackEmail, referralRewardEmail, adminReferralEmail, top10Email, type MailIdea, type SaasIdea,
+  lang, dailyEmail, welcomeEmail, saasIdeaEmail, adminSignupEmail, adminPaymentEmail, abandonedEmail, nurtureEmail, dropEmail, memberWelcomeEmail, winbackEmail, referralRewardEmail, adminReferralEmail, top10Email, type MailIdea, type SaasIdea,
 } from "@/lib/email/templates";
 
 const DAY = 86_400_000;
@@ -238,4 +238,34 @@ export function bestIdeas(n = 10): MailIdea[] {
 export async function sendTop10(email: string, locale?: string | null) {
   if (!emailEnabled()) return false;
   return sendEmail({ to: email, ...top10Email(lang(locale), siteUrl(), unsubUrl(email), bestIdeas(10)), tag: "top10" });
+}
+
+// ---------- Idée du jour : inscrits « daily », du mardi au dimanche (le lundi, ils reçoivent le drop hebdo) ----------
+// Un seul envoi par jour, même si la tâche est relancée (date du dernier envoi dans app_settings).
+export async function runDailyIdea(force = false): Promise<number | string> {
+  const { dailyPick, dayNumber } = await import("@/lib/daily");
+  if (!force && new Date().getUTCDay() === 1) return "lundi : drop hebdo";
+  const admin = createAdminClient();
+  const day = String(dayNumber());
+  const { data: last } = await admin.from("app_settings").select("value").eq("key", "daily_last").maybeSingle();
+  if (!force && last?.value === day) return "déjà envoyé aujourd'hui";
+
+  const { idea, others } = await dailyPick(await allIdeas());
+  const { data: subs, error } = await admin
+    .from("newsletter_subscribers")
+    .select("id, email, locale")
+    .eq("source", "daily")
+    .is("unsubscribed_at", null)
+    .limit(2000);
+  if (error) { console.error("[email] daily", error.message); return 0; }
+  if (!subs?.length) return 0;
+
+  const site = siteUrl();
+  const mails: Email[] = subs.map((s) => {
+    const u = unsubUrl(s.email);
+    return { to: s.email, ...dailyEmail(lang(s.locale), site, u, toMail(idea), others.slice(0, 2).map(toMail)), unsubscribeUrl: u, tag: "daily" };
+  });
+  const sent = await sendBatch(mails);
+  if (sent > 0) await admin.from("app_settings").upsert({ key: "daily_last", value: day, updated_at: new Date().toISOString() }, { onConflict: "key" });
+  return sent;
 }

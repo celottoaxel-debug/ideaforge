@@ -79,3 +79,20 @@ export async function getTop10(formData: FormData) {
   try { await sendTop10(email, locale); } catch (e) { console.error("[top10]", e); }
   return { ok: true };
 }
+
+// Inscription à « l'idée du jour » : une idée chaque matin par e-mail (source = "daily").
+// Un inscrit existant (Top 10, drop…) qui s'inscrit ici passe sur l'envoi quotidien.
+export async function subscribeDaily(formData: FormData) {
+  const email = String(formData.get("email") || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: "email" };
+  const locale = cookies().get("locale")?.value ?? "fr";
+  const supabase = createClient();
+  const { error } = await supabase.from("newsletter_subscribers").insert({ email, locale, source: "daily" });
+  if (error && error.code !== "23505") return { ok: false, error: error.message };
+  if (error?.code === "23505") {
+    if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return { ok: false, error: "config" };
+    await createAdminClient().from("newsletter_subscribers").update({ unsubscribed_at: null, source: "daily" }).ilike("email", email);
+  }
+  await logFunnel("email", { email, ref: emailKey(email), meta: { via: "daily" } });
+  return { ok: true };
+}

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { runNurture, runWeeklyDrop } from "@/lib/email/flows";
+import { runNurture, runWeeklyDrop, runDailyIdea } from "@/lib/email/flows";
 import { emailEnabled } from "@/lib/email/resend";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 // Tous les jours (voir vercel.json) : relances J+1 / J+3 / J+7 des inscrits gratuits.
-// Le lundi en plus : drop hebdo aux abonnés de la newsletter.
+// Le lundi en plus : drop hebdo aux abonnés de la newsletter. Les autres jours : l'idée du jour aux inscrits « daily ».
 // Nécessite : CRON_SECRET, RESEND_API_KEY, SUPABASE_SERVICE_ROLE_KEY.
 // Test manuel : /api/cron/emails?drop=1 avec l'en-tête Authorization: Bearer <CRON_SECRET>.
 export async function GET(request: Request) {
@@ -29,5 +29,9 @@ export async function GET(request: Request) {
   const isMonday = new Date().getUTCDay() === 1;
   const drop = isMonday || url.searchParams.get("drop") === "1" ? await runWeeklyDrop() : "pas lundi";
 
-  return NextResponse.json({ ok: true, nurture, drop });
+  // Idée du jour : inscrits « daily », du mardi au dimanche. Test manuel : ?daily=1.
+  let daily: number | string = "erreur";
+  try { daily = await runDailyIdea(url.searchParams.get("daily") === "1"); } catch (e) { console.error("[email] daily", e); }
+
+  return NextResponse.json({ ok: true, nurture, drop, daily });
 }

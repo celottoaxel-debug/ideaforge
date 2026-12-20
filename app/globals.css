@@ -1439,3 +1439,33 @@ a.cal-c:hover { border-color: var(--green); }
 .cp-quota { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 13.5px; margin-bottom: 14px; }
 .cp-quota span { font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
 .cp-quota small { color: var(--ink-3); font-size: 12px; }
+
+/* ── Idée du jour (/aujourdhui + bloc d'accueil) ── */
+.today-hero { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--green) 35%, var(--line)); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); box-shadow: var(--shadow); color: inherit; transition: transform .15s var(--ease-out), box-shadow .15s; }
+.today-hero:hover { transform: translateY(-3px); box-shadow: var(--glow); }
+.today-hero .sector { font-family: var(--mono); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--green-ink); font-weight: 600; }
+.today-hero h2, .today-hero h3 { font-size: clamp(22px, 3vw, 30px); line-height: 1.15; }
+.today-hero p { color: var(--ink-2); margin: 0; font-size: 15.5px; line-height: 1.55; }
+.today-stats { display: flex; flex-wrap: wrap; gap: 10px 26px; padding-top: 14px; margin-top: 4px; border-top: 1px solid var(--line-2); }
+.today-stats span { display: flex; flex-direction: column; }
+.today-stats b { font-size: 15px; }
+.today-stats i { font-style: normal; font-size: 12px; color: var(--ink-3); }
+.today-open { font-weight: 600; color: var(--green-ink); margin-top: 4px; }
+.trend-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 14px; }
+.trend { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; }
+.trend-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.trend-top span { font-size: 12px; color: var(--ink-3); }
+.trend-bar { height: 6px; border-radius: 6px; background: var(--surface-2); margin: 10px 0; overflow: hidden; }
+.trend-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--green), var(--amber)); }
+.trend ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+.trend li + li { margin-top: 4px; }
+.trend a:hover { color: var(--green-ink); text-decoration: underline; }
+.today-cta { display: flex; gap: 18px; align-items: center; justify-content: space-between; margin-top: 30px; background: var(--green-wash); border-color: color-mix(in srgb, var(--green) 28%, var(--line)); }
+.today-cta h3 { font-size: 19px; margin-bottom: 6px; }
+.today-cta p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+.today-cta .btn { flex-shrink: 0; }
+.today-home { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: stretch; }
+.today-home .lm-side { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; justify-content: center; }
+.today-home .lm-side h3 { font-size: 19px; }
+.today-home .lm-side p { margin: 0 0 6px; color: var(--ink-2); font-size: 14px; }
+@media (max-width: 760px) { .today-cta { flex-direction: column; align-items: flex-start; } .today-home { grid-template-columns: 1fr; } }

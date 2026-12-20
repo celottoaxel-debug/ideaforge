@@ -284,6 +284,21 @@ export function dropEmail(l: Lang, site: string, unsub: string, ideas: MailIdea[
   return done(t.s(ideas.length), layout({ body, preheader: t.pre, lang: l, site, unsub, marketing: true }));
 }
 
+// ---------- 4 bis. Idée du jour (inscrits « daily ») ----------
+const DAILY = {
+  fr: { s: (t: string) => `☀️ L'idée du jour : ${t}`, pre: "Une nouvelle idée chiffrée, repérée ce matin.", eb: "Idée du jour", h: "L'idée de ce matin", intro: "Repérée par le moteur IdeaForge, avec son budget de départ et son potentiel de revenu.", card: "Lire la fiche", cta: "Voir ce qui monte cette semaine", more: "Aussi repérées aujourd'hui" },
+  en: { s: (t: string) => `☀️ Today's idea: ${t}`, pre: "A new costed idea, spotted this morning.", eb: "Idea of the day", h: "This morning's idea", intro: "Spotted by the IdeaForge engine, with its starting budget and revenue potential.", card: "Read the sheet", cta: "See what's rising this week", more: "Also spotted today" },
+  es: { s: (t: string) => `☀️ La idea del día: ${t}`, pre: "Una nueva idea con cifras, detectada esta mañana.", eb: "Idea del día", h: "La idea de esta mañana", intro: "Detectada por el motor de IdeaForge, con su presupuesto inicial y su potencial de ingresos.", card: "Leer la ficha", cta: "Ver lo que sube esta semana", more: "También detectadas hoy" },
+};
+
+export function dailyEmail(l: Lang, site: string, unsub: string, idea: MailIdea, others: MailIdea[]): Rendered {
+  const t = DAILY[l];
+  let body = eyebrow(t.eb) + h1(t.h) + p(t.intro) + ideaCards([idea], site, t.card);
+  if (others.length) body += p(`<b>${t.more}</b>`) + ideaCards(others, site, t.card);
+  body += button(t.cta, `${site}/aujourdhui`);
+  return done(t.s(idea.title), layout({ body, preheader: t.pre, lang: l, site, unsub, marketing: true }));
+}
+
 // ---------- 5. Alertes pour l'admin ----------
 export function adminSignupEmail(email: string, site: string, provider?: string): Rendered {
   const body = eyebrow("Nouvelle inscription") + h1("🎉 Un nouvel inscrit") + p(`<b>${esc(email)}</b> vient de créer un compte${provider ? ` (via ${esc(provider)})` : ""}.`) + button("Ouvrir le panel admin", `${site}/admin`);
