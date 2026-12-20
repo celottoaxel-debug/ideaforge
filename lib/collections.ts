@@ -108,6 +108,12 @@ export const COLLECTIONS: Collection[] = [
       "Pas besoin de lever des fonds ni d'emprunter pour démarrer : beaucoup d'activités en ligne se lancent avec un ordinateur, quelques abonnements à des outils et du temps.",
       "Toutes les idées de cette page ont un budget de départ minimum inférieur ou égal à 1 000 €. Pour chacune, le dossier détaille comment répartir ce budget, en combien de mois l'activité devient rentable et combien de clients il faut pour atteindre un premier revenu significatif.",
     ],
+    textUpdated: "2026-12-20",
+    focus: {
+      title: "Quelles idées lancer en France avec le plus petit budget ?",
+      text: "Idées de cette page qui visent le marché français et dont la difficulté est accessible, classées du budget de départ le plus bas au plus élevé.",
+      filter: (it) => (!it.markets || /\bFR\b/.test(it.markets)) && (it.difficulty ?? 3) <= 2,
+    },
     filter: (it) => (it.budget_min ?? 99_999) <= 1000,
     faq: [
       { q: "Peut-on vraiment lancer un business avec moins de 1 000 € ?", a: "Oui, à condition de construire soi-même (avec l'aide de l'IA) et de miser sur des canaux d'acquisition gratuits comme le contenu, le SEO et la prospection." },
@@ -141,6 +147,12 @@ export const COLLECTIONS: Collection[] = [
       "Lancer seul, c'est garder 100 % des décisions et des revenus, mais aussi tout porter : produit, vente, support. Les idées de cette page sont choisies pour rester gérables par une seule personne, avec une difficulté accessible et un budget de départ de 3 000 € maximum.",
       "Chaque dossier précise le temps de mise en route, les tâches à automatiser en priorité et le nombre de clients nécessaires pour en vivre.",
     ],
+    textUpdated: "2026-12-20",
+    focus: {
+      title: "Quelles idées lancer seul en France en moins de 2 mois ?",
+      text: "Idées de cette page qui visent le marché français et se lancent en 8 semaines ou moins selon leur dossier, classées du budget de départ le plus bas au plus élevé.",
+      filter: (it) => (!it.markets || /\bFR\b/.test(it.markets)) && weeks(it) <= 8,
+    },
     filter: (it) => (it.difficulty ?? 3) <= 2 && (it.budget_min ?? 99_999) <= 3000,
     faq: [
       { q: "Quel business lancer seul en 2026 ?", a: "Les micro-SaaS de niche, les services packagés (vidéo, conciergerie) et les outils pour une profession précise sont les plus adaptés : ils se vendent sans équipe commerciale." },
