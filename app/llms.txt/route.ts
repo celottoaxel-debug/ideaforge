@@ -52,6 +52,7 @@ export async function GET() {
     "## Autres pages",
     `- [Pack de 50 prompts IA](${SITE}/prompts)`,
     `- [Radar des tendances](${SITE}/radar)`,
+    `- [À propos : fondateur, origine des idées et méthode de chiffrage](${SITE}/a-propos)`,
     `- [Conditions générales](${SITE}/cgv)`,
     `- Contact : ideasforges.io@gmail.com`,
   ];

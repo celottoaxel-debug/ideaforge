@@ -52,7 +52,7 @@ export function LegalFooter() {
           <a href="/etude-idees-business-2026">{_("Étude 2026")}</a><a href="/meilleurs-sites-idees-business">{_("Meilleurs sites d'idées")}</a><a href="/quiz">{_("Quel business lancer ?")}</a><a href="/validate">{_("Valider une idée")}</a><a href="/prompts">{_("Prompts IA")}</a>
         </nav>
         <p className="legal-links">
-          <a href="/blog">{_("Blog")}</a> · <a href="/idees">{_("Idées par thème")}</a> · <a href="/mentions-legales">{_("Mentions légales")}</a> · <a href="/cgv">{_("CGV")}</a> · <a href="/confidentialite">{_("Confidentialité")}</a> · <a href="/compte">{_("Gérer / résilier mon abonnement")}</a>
+          <a href="/blog">{_("Blog")}</a> · <a href="/a-propos">{_("À propos")}</a> · <a href="/idees">{_("Idées par thème")}</a> · <a href="/mentions-legales">{_("Mentions légales")}</a> · <a href="/cgv">{_("CGV")}</a> · <a href="/confidentialite">{_("Confidentialité")}</a> · <a href="/compte">{_("Gérer / résilier mon abonnement")}</a>
         </p>
         <p style={{ marginTop: 8, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>{_("© 2026 IdeaForge")} <LangSwitcher current={getLocale()} /></p>
       </div>
