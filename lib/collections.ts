@@ -16,6 +16,8 @@ export type Collection = {
   textUpdated?: string;   // révision du texte propre à cette page (sinon COLLECTIONS_TEXT_UPDATED)
   // Sélection mise en avant (calculée sur les fiches) : ex. idées accessibles qui visent la France.
   focus?: { title: string; text: string; filter: (it: Idea) => boolean };
+  // Tableau récapitulatif en tête de page (idée · pour qui · prix moyen · budget), calculé sur les fiches.
+  table?: { title: string; text: string };
 };
 
 // Dernière révision du texte des pages thématiques (à changer quand l'intro ou la FAQ change).
@@ -73,6 +75,11 @@ export const COLLECTIONS: Collection[] = [
       "Un micro-SaaS est un petit logiciel en ligne, vendu par abonnement, qui règle un problème précis pour une niche précise. Il se construit en quelques semaines, se gère seul et peut générer de quelques centaines à plusieurs dizaines de milliers d'euros par mois.",
       "La sélection ci-dessous privilégie les idées accessibles techniquement, avec une demande prouvée par des acteurs qui publient leurs revenus. Pour chacune, tu trouveras une grille de prix en trois offres, le nombre de clients à atteindre pour vivre de ton produit et les canaux pour trouver les premiers utilisateurs.",
     ],
+    textUpdated: "2026-12-22",
+    table: {
+      title: "Quels micro-SaaS lancer en premier : pour qui, à quel prix ?",
+      text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec le client visé, le prix moyen payé par client et par mois et le budget de départ, tels que calculés dans le dossier de chaque idée.",
+    },
     filter: (it) => it.sector === "Micro-SaaS / IA" && (it.difficulty ?? 2) <= 2,
     faq: [
       { q: "Combien de clients faut-il pour vivre d'un micro-SaaS ?", a: "À 29 € par mois, environ 140 clients donnent 4 000 € de revenu mensuel. Chaque fiche calcule ce nombre selon le prix moyen réel de l'idée." },

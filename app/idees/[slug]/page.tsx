@@ -99,6 +99,31 @@ export default async function CollectionPage({ params }: { params: { slug: strin
         )}
         {c.intro.map((p, i) => <p key={i} className="coll-intro">{_(p)}</p>)}
 
+        {c.table && ideas.length > 0 && (
+          <section className="coll-table">
+            <h2 className="coll-q">{_(c.table.title)}</h2>
+            <p className="coll-intro">{_(c.table.text)}</p>
+            <div className="tablewrap">
+              <table className="atable">
+                <thead><tr><th>{_("Idée")}</th><th>{_("Pour qui")}</th><th>{_("Prix moyen / client / mois")}</th><th>{_("Budget de départ")}</th></tr></thead>
+                <tbody>
+                  {ideas.slice(0, 8).map((it) => {
+                    const f = ideaFacts(it);
+                    return (
+                      <tr key={it.id}>
+                        <td><a href={`/idea/${it.id}`}>{_(it.title)}</a></td>
+                        <td>{f.persona ? _(f.persona) : "—"}</td>
+                        <td>{f.arpu > 0 ? f.arpuTxt : "—"}</td>
+                        <td>{f.budget}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
         {c.focus && focusIdeas.length > 0 && (
           <section className="coll-focus">
             <h2 className="coll-q">{_(c.focus.title)}</h2>
