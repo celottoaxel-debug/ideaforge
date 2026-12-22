@@ -105,7 +105,7 @@ export default async function CollectionPage({ params }: { params: { slug: strin
             <p className="coll-intro">{_(c.table.text)}</p>
             <div className="tablewrap">
               <table className="atable">
-                <thead><tr><th>{_("Idée")}</th><th>{_("Pour qui")}</th><th>{_("Prix moyen / client / mois")}</th><th>{_("Budget de départ")}</th></tr></thead>
+                <thead><tr><th>{_("Idée")}</th><th>{_("Pour qui")}</th><th>{_("Revenu moyen par client et par mois")}</th><th>{_("Budget de départ")}</th></tr></thead>
                 <tbody>
                   {ideas.slice(0, 8).map((it) => {
                     const f = ideaFacts(it);

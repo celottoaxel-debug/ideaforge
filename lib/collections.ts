@@ -77,8 +77,8 @@ export const COLLECTIONS: Collection[] = [
     ],
     textUpdated: "2026-12-22",
     table: {
-      title: "Quels micro-SaaS lancer en premier : pour qui, à quel prix ?",
-      text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec le client visé, le prix moyen payé par client et par mois et le budget de départ, tels que calculés dans le dossier de chaque idée.",
+      title: "Quels micro-SaaS lancer en premier : pour qui, pour combien ?",
+      text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec le client visé, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une) et le budget de départ, tels que calculés dans le dossier de chaque idée.",
     },
     filter: (it) => it.sector === "Micro-SaaS / IA" && (it.difficulty ?? 2) <= 2,
     faq: [
