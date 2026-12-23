@@ -105,7 +105,7 @@ export default async function CollectionPage({ params }: { params: { slug: strin
             <p className="coll-intro">{_(c.table.text)}</p>
             <div className="tablewrap">
               <table className="atable">
-                <thead><tr><th>{_("Idée")}</th><th>{_("Pour qui")}</th><th>{_("Revenu moyen par client et par mois")}</th><th>{_("Budget de départ")}</th></tr></thead>
+                <thead><tr><th>{_("Idée")}</th><th>{_("Pour qui")}</th><th>{_("Revenu moyen par client et par mois")}</th><th>{_("Budget de départ")}</th><th>{_("Marché visé")}</th></tr></thead>
                 <tbody>
                   {ideas.slice(0, 8).map((it) => {
                     const f = ideaFacts(it);
@@ -115,6 +115,7 @@ export default async function CollectionPage({ params }: { params: { slug: strin
                         <td>{f.persona ? _(f.persona) : "—"}</td>
                         <td>{f.arpu > 0 ? f.arpuTxt : "—"}</td>
                         <td>{f.budget}</td>
+                        <td>{it.markets ? _(it.markets) : "—"}</td>
                       </tr>
                     );
                   })}

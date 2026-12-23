@@ -75,10 +75,10 @@ export const COLLECTIONS: Collection[] = [
       "Un micro-SaaS est un petit logiciel en ligne, vendu par abonnement, qui règle un problème précis pour une niche précise. Il se construit en quelques semaines, se gère seul et peut générer de quelques centaines à plusieurs dizaines de milliers d'euros par mois.",
       "La sélection ci-dessous privilégie les idées accessibles techniquement, avec une demande prouvée par des acteurs qui publient leurs revenus. Pour chacune, tu trouveras une grille de prix en trois offres, le nombre de clients à atteindre pour vivre de ton produit et les canaux pour trouver les premiers utilisateurs.",
     ],
-    textUpdated: "2026-12-22",
+    textUpdated: "2026-12-23",
     table: {
       title: "Quels micro-SaaS lancer en premier : pour qui, pour combien ?",
-      text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec le client visé, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une) et le budget de départ, tels que calculés dans le dossier de chaque idée.",
+      text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec le client visé, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une), le budget de départ et le marché visé (FR = France), tels que calculés dans le dossier de chaque idée.",
     },
     filter: (it) => it.sector === "Micro-SaaS / IA" && (it.difficulty ?? 2) <= 2,
     faq: [
@@ -98,6 +98,11 @@ export const COLLECTIONS: Collection[] = [
       "Les logiciels vendus aux entreprises ont deux atouts : des clients qui restent longtemps (souvent plusieurs années) et des paniers élevés. En contrepartie, ils demandent plus de budget et un cycle de vente plus long.",
       "Les idées de cette page visent des marchés où des leaders ont déjà prouvé la demande, comme Pennylane, Factorial ou Doctolib, mais où des segments restent mal servis : petites entreprises, métiers spécifiques, pays moins couverts. Chaque dossier montre le temps nécessaire pour rembourser la mise de départ, souvent plus long qu'un micro-SaaS mais pour une activité plus solide.",
     ],
+    textUpdated: "2026-12-23",
+    table: {
+      title: "Quels SaaS B2B lancer en premier : pour qui, pour combien ?",
+      text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec l'entreprise cliente visée, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une), le budget de départ et le marché visé (FR = France), tels que calculés dans le dossier de chaque idée.",
+    },
     filter: (it) => it.sector === "Tech / SaaS",
     faq: [
       { q: "Quel budget pour lancer un SaaS B2B ?", a: "Selon les idées, de 1 500 € pour une première version ciblée à plus de 20 000 € pour un logiciel métier réglementé (santé, finance)." },

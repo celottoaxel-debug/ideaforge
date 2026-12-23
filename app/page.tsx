@@ -98,7 +98,7 @@ export default async function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(organizationLd)} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson({ "@context": "https://schema.org", "@type": "WebSite", name: "IdeaForge", url: SITE, inLanguage: ["fr", "en", "es"] })} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson({ "@context": "https://schema.org", "@type": "WebSite", name: "IdeaForge", url: SITE, inLanguage: "fr-FR" })} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson({
         "@context": "https://schema.org",
         "@type": "Product",
