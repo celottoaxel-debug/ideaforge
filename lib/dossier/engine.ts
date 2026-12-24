@@ -35,6 +35,17 @@ export type Series = { name: string; color: string; values: number[] };
 
 const MONTHS = 24;
 
+// Grilles au poste (par salarié, par siège) : le revenu moyen et les « clients actifs » du dossier
+// comptent alors des postes, pas des entreprises clientes. Renvoie [singulier, pluriel] ou null.
+const SEATS: Record<string, [string, string]> = {
+  "/salarié/mois": ["salarié", "salariés"],
+  "/salarié actif/mois": ["salarié actif", "salariés actifs"],
+  "/siège/mois": ["siège", "sièges"],
+};
+export function seatOf(d: Pick<Dossier, "unit">): [string, string] | null {
+  return (d.unit && SEATS[d.unit]) || null;
+}
+
 export function arpu(d: Dossier) {
   const mix = d.mix ?? [60, 30, 10];
   const tot = mix.reduce((a, b) => a + b, 0) || 1;

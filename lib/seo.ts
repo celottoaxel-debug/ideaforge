@@ -1,7 +1,7 @@
 import type { Idea } from "@/lib/types";
 import { IDEAS } from "@/lib/ideas";
 import { getDossier } from "@/lib/dossier";
-import { arpu, scenarios, unitEconomics, firstMonth, budgetOf, eurK, eur } from "@/lib/dossier/engine";
+import { arpu, seatOf, scenarios, unitEconomics, firstMonth, budgetOf, eurK, eur } from "@/lib/dossier/engine";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://ideaforges.io").replace(/\/$/, "");
@@ -80,6 +80,7 @@ export function ideaFacts(it: Idea) {
     breakEven: firstMonth(sc.profit, (v) => v >= 0),
     arpu: arpu(d),
     arpuTxt: eur(arpu(d)),
+    seat: seatOf(d), // grille au poste : arpu et clients12 comptent des salariés / sièges, pas des entreprises
     ltvCac: ue.ltvCac,
     competitors: d.comps.map((c) => c[0]),
     persona: d.persona,
@@ -93,7 +94,7 @@ export function ideaFaq(it: Idea): { q: string; a: string }[] {
   const t = it.title;
   const out: { q: string; a: string }[] = [
     { q: `Combien coûte le lancement de « ${t} » ?`, a: `Le budget de départ estimé est de ${f.budget}. Il couvre principalement ${f.kind === "saas" ? "le développement du produit, le design, les outils et le marketing de lancement" : "l'équipement, l'aménagement, le stock de départ et le marketing local"}.` },
-    { q: `Combien peut rapporter « ${t} » ?`, a: `Fourchette de revenus observée pour ce type d'activité : ${it.revenue || "variable"}. Dans le scénario réaliste du dossier IdeaForge, l'activité atteint environ ${f.mrr12Txt} de revenu mensuel au bout de 12 mois, avec ${f.clients12} clients actifs et un revenu moyen de ${f.arpuTxt} par client et par mois. Ce sont des projections, pas des promesses.` },
+    { q: `Combien peut rapporter « ${t} » ?`, a: `Fourchette de revenus observée pour ce type d'activité : ${it.revenue || "variable"}. Dans le scénario réaliste du dossier IdeaForge, l'activité atteint environ ${f.mrr12Txt} de revenu mensuel au bout de 12 mois, ${f.seat ? `avec environ ${f.clients12} ${f.seat[1]} couverts chez les entreprises clientes et un revenu moyen de ${f.arpuTxt} par ${f.seat[0]} et par mois (le prix est fixé par ${f.seat[0]} : une entreprise cliente paie ce montant multiplié par son nombre de ${f.seat[1]})` : `avec ${f.clients12} clients actifs et un revenu moyen de ${f.arpuTxt} par client et par mois`}. Ce sont des projections, pas des promesses.` },
   ];
   if (it.delai) out.push({ q: `En combien de temps peut-on lancer « ${t} » ?`, a: `Comptez ${it.delai} pour une première version commercialisable${f.breakEven ? `, puis environ ${f.breakEven} mois pour que l'activité devienne rentable chaque mois dans le scénario réaliste` : ""}.` });
   if (f.competitors.length) out.push({ q: `Qui sont les concurrents de « ${t} » ?`, a: `Les principaux acteurs à connaître sont ${f.competitors.join(", ")}. ${it.competition || ""}`.trim() });

@@ -98,10 +98,10 @@ export const COLLECTIONS: Collection[] = [
       "Les logiciels vendus aux entreprises ont deux atouts : des clients qui restent longtemps (souvent plusieurs années) et des paniers élevés. En contrepartie, ils demandent plus de budget et un cycle de vente plus long.",
       "Les idées de cette page visent des marchés où des leaders ont déjà prouvé la demande, comme Pennylane, Factorial ou Doctolib, mais où des segments restent mal servis : petites entreprises, métiers spécifiques, pays moins couverts. Chaque dossier montre le temps nécessaire pour rembourser la mise de départ, souvent plus long qu'un micro-SaaS mais pour une activité plus solide.",
     ],
-    textUpdated: "2026-12-23",
+    textUpdated: "2026-12-24",
     table: {
       title: "Quels SaaS B2B lancer en premier : pour qui, pour combien ?",
-      text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec l'entreprise cliente visée, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une), le budget de départ et le marché visé (FR = France), tels que calculés dans le dossier de chaque idée.",
+      text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec l'entreprise cliente visée, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une), le budget de départ et le marché visé (FR = France), tels que calculés dans le dossier de chaque idée. Quand le prix est fixé par salarié ou par siège, c'est indiqué : l'entreprise cliente paie ce montant multiplié par son nombre de salariés ou de sièges.",
     },
     filter: (it) => it.sector === "Tech / SaaS",
     faq: [

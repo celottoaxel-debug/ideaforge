@@ -113,7 +113,7 @@ export default async function CollectionPage({ params }: { params: { slug: strin
                       <tr key={it.id}>
                         <td><a href={`/idea/${it.id}`}>{_(it.title)}</a></td>
                         <td>{f.persona ? _(f.persona) : "—"}</td>
-                        <td>{f.arpu > 0 ? f.arpuTxt : "—"}</td>
+                        <td>{f.arpu > 0 ? (f.seat ? _("{v} par {u}", { v: f.arpuTxt, u: _(f.seat[0]) }) : f.arpuTxt) : "—"}</td>
                         <td>{f.budget}</td>
                         <td>{it.markets ? _(it.markets) : "—"}</td>
                       </tr>

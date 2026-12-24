@@ -1,7 +1,7 @@
 // Rendu HTML du dossier complet d'une idée (le même code sert au site et aux aperçus).
 // Tout le texte vient de nos données (lib/dossier/data) et est échappé.
 import {
-  type Dossier, type IdeaLike, arpu, scenarios, unitEconomics, firstMonth, funnel, budgetSplit, sensitivity, budgetOf, eur, eurK, int,
+  type Dossier, type IdeaLike, arpu, seatOf, scenarios, unitEconomics, firstMonth, funnel, budgetSplit, sensitivity, budgetOf, eur, eurK, int,
 } from "./engine";
 import { lineChart, barList, funnelChart, riskMatrix } from "./svg";
 
@@ -89,7 +89,9 @@ ${table([T("Scénario"), "M3", "M6", "M12", "M18", "M24", T("Clients M24")],
 
   // ---------- 05. Offres ----------
   const mix = d.mix ?? [60, 30, 10];
-  const offers = sec(++n, T("Offres & grille tarifaire"), T("Prix conseillés et répartition attendue des clients. Revenu moyen pondéré : <b>{v}/mois</b> par client.", { v: eur(a) }),
+  const offers = sec(++n, T("Offres & grille tarifaire"), (seatOf(d)
+    ? T("Prix conseillés et répartition attendue des clients. Le prix est fixé par {u} : revenu moyen pondéré de <b>{v}/mois</b> par {u}, multiplié par le nombre de {p} de chaque entreprise cliente.", { v: eur(a), u: T(seatOf(d)![0]), p: T(seatOf(d)![1]) })
+    : T("Prix conseillés et répartition attendue des clients. Revenu moyen pondéré : <b>{v}/mois</b> par client.", { v: eur(a) })),
     table([T("Offre"), T("Prix"), T("Ce qui est inclus"), T("Part des clients")],
       d.tiers.map((t, i) => [`<b>${esc(T(t[0]))}</b>`, `${eur(t[1])}${esc(unit)}`, esc(T(t[2])), `${mix[i] ?? 0} %`]),
       { num: [1, 3], hi: 1 }));
