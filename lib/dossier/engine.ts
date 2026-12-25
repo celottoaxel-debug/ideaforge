@@ -36,14 +36,24 @@ export type Series = { name: string; color: string; values: number[] };
 const MONTHS = 24;
 
 // Grilles au poste (par salarié, par siège) : le revenu moyen et les « clients actifs » du dossier
-// comptent alors des postes, pas des entreprises clientes. Renvoie [singulier, pluriel] ou null.
-const SEATS: Record<string, [string, string]> = {
-  "/salarié/mois": ["salarié", "salariés"],
-  "/salarié actif/mois": ["salarié actif", "salariés actifs"],
-  "/siège/mois": ["siège", "sièges"],
+// comptent alors des postes, pas des entreprises clientes.
+// Renvoie [singulier, pluriel, payeur (avec article), payeurs (avec article)] ou null.
+const SEATS: Record<string, [string, string, string, string]> = {
+  "/salarié/mois": ["salarié", "salariés", "une entreprise cliente", "les entreprises clientes"],
+  "/salarié actif/mois": ["salarié actif", "salariés actifs", "une entreprise cliente", "les entreprises clientes"],
+  "/siège/mois": ["siège", "sièges", "une entreprise cliente", "les entreprises clientes"],
+  "/praticien/mois": ["praticien", "praticiens", "un cabinet", "les cabinets et établissements clients"],
 };
-export function seatOf(d: Pick<Dossier, "unit">): [string, string] | null {
+export function seatOf(d: Pick<Dossier, "unit">): [string, string, string, string] | null {
   return (d.unit && SEATS[d.unit]) || null;
+}
+
+// Logiciel dont la grille mélange un paiement à l'unité (pack, document, licence, export…) et un abonnement :
+// le revenu moyen est alors une moyenne des offres, pas un montant mensuel strict. Renvoie l'unité lisible ou null.
+export function oneOffUnit(d: Pick<Dossier, "unit" | "kind">): string | null {
+  if (d.kind !== "saas" || !d.unit || seatOf(d)) return null;
+  if (/\/mois( \(annuel\))?$|ramené au mois/.test(d.unit)) return null;
+  return d.unit.replace(/^\//, "").replace(/ ou \//g, " ou ");
 }
 
 export function arpu(d: Dossier) {

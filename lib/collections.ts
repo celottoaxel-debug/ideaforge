@@ -48,7 +48,11 @@ export const COLLECTIONS: Collection[] = [
       "Les idées ci-dessous ont un point commun : elles vendent un résultat concret (des appels qui ne sont plus manqués, des tickets résolus, des rendez-vous décrochés) à des clients qui paient déjà pour le problème. Chaque fiche détaille le budget de départ, le revenu projeté sur 24 mois, les concurrents et les risques, comme les coûts d'IA ou la fiabilité des réponses.",
       "Si tu débutes en France, les clients les plus simples à rencontrer sont souvent les artisans, les commerçants, les TPE et les professions libérales : beaucoup font encore à la main leurs devis, leurs relances ou le suivi de leurs appels. Une idée qui leur fait gagner du temps sur une seule de ces tâches se vend plus facilement qu'un outil d'IA généraliste. Attention : certaines idées de cette liste visent d'abord un marché étranger (États-Unis, Espagne…) ; c'est indiqué sur leur carte.",
     ],
-    textUpdated: "2026-12-19",
+    textUpdated: "2026-12-25",
+    table: {
+      title: "Quelles idées de business IA lancer en premier : pour qui, pour combien ?",
+      text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec le client visé, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une), le budget de départ et le marché visé (FR = France), tels que calculés dans le dossier de chaque idée. Quand le prix est fixé par praticien, par salarié ou par siège, c'est indiqué ; quand la grille mélange un paiement unique (pack, document…) et un abonnement, le type de tarif est précisé.",
+    },
     focus: {
       title: "Quelles idées IA lancer en France quand on débute ?",
       text: "Idées de cette page qui visent le marché français et dont la difficulté est accessible, classées du budget de départ le plus bas au plus élevé.",
