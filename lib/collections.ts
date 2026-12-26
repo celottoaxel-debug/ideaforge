@@ -201,6 +201,11 @@ export const COLLECTIONS: Collection[] = [
       "Un revenu récurrent, c'est un client qui paie chaque mois sans qu'il faille le reconvaincre. C'est le modèle le plus valorisé par les investisseurs et le plus confortable pour un fondateur.",
       "Les idées de cette page reposent sur un abonnement. Leurs dossiers calculent la valeur d'un client sur toute sa durée de vie (LTV), le coût pour l'acquérir (CAC) et le ratio entre les deux, l'indicateur clé d'une activité récurrente saine.",
     ],
+    textUpdated: "2026-12-26",
+    table: {
+      title: "Quels business par abonnement lancer en premier : pour qui, pour combien ?",
+      text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec le client visé, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une), le budget de départ et le marché visé (FR = France), tels que calculés dans le dossier de chaque idée. Quand le prix est fixé par salarié, par siège ou par praticien, c'est indiqué : le client paie ce montant multiplié par ce nombre.",
+    },
     filter: (it) => ideaFacts(it).kind === "saas" && /récurrent|abonnement|SaaS/i.test([it.model, it.revenue, it.sector, ...(it.tags || [])].join(" ")),
     faq: [
       { q: "Qu'est-ce qu'un bon ratio LTV / CAC ?", a: "Au moins 3 : un client doit rapporter trois fois ce qu'il a coûté à acquérir. Chaque dossier IdeaForge affiche ce ratio." },
