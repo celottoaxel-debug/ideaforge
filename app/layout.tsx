@@ -18,11 +18,11 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || "https://ideaforges.io";
 const metadata: Metadata = {
   metadataBase: new URL(site),
   title: {
-    default: "IdeaForge : 100+ idées de business chiffrées",
+    default: "IdeaForge : idées de business chiffrées",
     template: "%s · IdeaForge",
   },
   description:
-    "Plus de 100 idées de business et de SaaS chiffrées : budget, revenus sur 2 ans, concurrents, risques et plan de lancement. Valide ton idée avec l'IA.",
+    "Des idées de business et de SaaS chiffrées : budget, revenus sur 2 ans, concurrents, risques et plan de lancement. Valide ton idée avec l'IA.",
   keywords: ["idées de business", "idée d'entreprise", "idée business rentable", "micro-SaaS", "business IA", "idées SaaS", "business ideas", "ideas de negocio"],
   applicationName: "IdeaForge",
   appleWebApp: { capable: true, title: "IdeaForge", statusBarStyle: "default" },
@@ -33,10 +33,10 @@ const metadata: Metadata = {
     siteName: "IdeaForge",
     locale: "fr_FR",
     title: "IdeaForge : idées de business chiffrées",
-    description: "Plus de 100 idées de business analysées : budget, revenus sur 2 ans, concurrents, plan de lancement.",
+    description: "Des idées de business analysées : budget, revenus sur 2 ans, concurrents, plan de lancement.",
     url: site,
   },
-  twitter: { card: "summary_large_image", title: "IdeaForge : idées de business chiffrées", description: "Plus de 100 idées de business analysées et chiffrées." },
+  twitter: { card: "summary_large_image", title: "IdeaForge : idées de business chiffrées", description: "Des idées de business analysées et chiffrées : budget, revenus, concurrents." },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
