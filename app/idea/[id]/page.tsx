@@ -149,6 +149,12 @@ export default async function IdeaPage({ params, searchParams }: { params: { id:
         <span className="sector">{L.sector}{L.markets ? ` · ${L.markets}` : ""}</span>
         <h1 style={{ fontSize: 34, margin: "8px 0 10px" }}>{L.title}</h1>
         {L.pitch && <p style={{ fontSize: 18, color: "var(--ink-2)" }}>{L.pitch}</p>}
+        {/* Transparence : idée proposée par le moteur de découverte (IA), comme annoncé sur /a-propos. */}
+        {it.is_ai && (
+          <p className="ai-origin" style={{ fontSize: 13, color: "var(--ink-2)", margin: "6px 0 0" }}>
+            {_("✦ Idée proposée par le moteur de découverte IA d'IdeaForge, puis chiffrée avec le même modèle de calcul que les autres fiches.")} <a href="/a-propos">{_("D'où viennent les idées ?")}</a>
+          </p>
+        )}
 
         <div className="grid" style={{ gridTemplateColumns: "repeat(2,1fr)", margin: "22px 0" }}>
           <div className="card"><span className="stat"><span className="k">{t.m_ticket}</span><span className="v">{L.budget}</span></span></div>
