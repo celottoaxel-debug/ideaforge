@@ -79,13 +79,19 @@ export const COLLECTIONS: Collection[] = [
       "Un micro-SaaS est un petit logiciel en ligne, vendu par abonnement, qui règle un problème précis pour une niche précise. Il se construit en quelques semaines, se gère seul et peut générer de quelques centaines à plusieurs dizaines de milliers d'euros par mois.",
       "La sélection ci-dessous privilégie les idées accessibles techniquement, avec une demande prouvée par des acteurs qui publient leurs revenus. Pour chacune, tu trouveras une grille de prix en trois offres, le nombre de clients à atteindre pour vivre de ton produit et les canaux pour trouver les premiers utilisateurs.",
     ],
-    textUpdated: "2026-12-23",
+    textUpdated: "2026-12-30",
     table: {
       title: "Quels micro-SaaS lancer en premier : pour qui, pour combien ?",
       text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec le client visé, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une), le budget de départ et le marché visé (FR = France), tels que calculés dans le dossier de chaque idée.",
     },
+    focus: {
+      title: "Quel micro-SaaS lancer en France quand on débute ?",
+      text: "Micro-SaaS de cette page qui visent le marché français (clients que tu peux rencontrer et démarcher en français), classés du budget de départ le plus bas au plus élevé.",
+      filter: (it) => !it.markets || /\bFR\b/.test(it.markets),
+    },
     filter: (it) => it.sector === "Micro-SaaS / IA" && (it.difficulty ?? 2) <= 2,
     faq: [
+      { q: "Quel micro-SaaS lancer en France quand on débute ?", a: "Un outil pour une profession que tu peux joindre facilement en français (artisans, commerçants, cabinets libéraux, petites agences), qui règle une seule tâche qu'elle fait encore à la main. La section « Quel micro-SaaS lancer en France quand on débute ? » de cette page liste les micro-SaaS qui visent le marché français, du budget de départ le plus bas au plus élevé ; certaines idées de la liste complète visent d'abord l'étranger, c'est indiqué sur leur carte." },
       { q: "Combien de clients faut-il pour vivre d'un micro-SaaS ?", a: "À 29 € par mois, environ 140 clients donnent 4 000 € de revenu mensuel. Chaque fiche calcule ce nombre selon le prix moyen réel de l'idée." },
       { q: "Combien de temps pour lancer un micro-SaaS ?", a: "Entre 4 et 10 semaines pour une première version payante si l'on se concentre sur une seule fonction cœur." },
       { q: "Comment trouver ses premiers clients ?", a: "Les canaux les plus efficaces au départ sont le SEO sur des recherches précises, les communautés de la cible et la prospection directe. Chaque fiche propose une répartition chiffrée des canaux." },
