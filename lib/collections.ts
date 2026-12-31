@@ -191,8 +191,15 @@ export const COLLECTIONS: Collection[] = [
       "Toutes les bonnes idées ne sont pas des logiciels. Les activités de proximité (services à domicile, ateliers, commerces ambulants, agences locales) profitent d'une concurrence souvent faible hors des grandes villes et d'une clientèle fidèle.",
       "Les dossiers de ces idées raisonnent en panier moyen, en fréquence d'achat et en coûts fixes (local, matériel, déplacements), pour montrer honnêtement le temps nécessaire avant de rembourser l'investissement de départ.",
     ],
+    textUpdated: "2026-12-31",
+    focus: {
+      title: "Quel business local lancer avec un petit budget ?",
+      text: "Idées de cette page dont le budget de départ estimé ne dépasse pas 10 000 € (milieu de la fourchette indiquée dans le dossier), du plus bas au plus élevé. Le budget réel dépend de ta ville et du matériel que tu as déjà.",
+      filter: (it) => ideaFacts(it).budgetNum <= 10_000,
+    },
     filter: (it) => LOCAL.test(it.sector) && !it.is_ai,
     faq: [
+      { q: "Quel business local lancer avec un petit budget ?", a: "Une activité de service qui se passe de boutique : cours de langue en micro-groupes, conciergerie de locations courte durée ou contenu vidéo pour artisans. Ce sont les trois idées locales au budget de départ le plus bas du catalogue IdeaForge, parce qu'elles demandent surtout du temps et peu de matériel. Un commerce, un atelier ou une activité alimentaire demande un investissement plus élevé." },
       { q: "Quel business local est le plus rentable ?", a: "Ceux qui combinent une clientèle récurrente (abonnements, contrats avec des professionnels) et des coûts fixes maîtrisés. Les dossiers comparent ces deux points pour chaque idée." },
     ],
   },
