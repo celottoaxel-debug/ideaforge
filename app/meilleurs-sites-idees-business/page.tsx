@@ -8,11 +8,11 @@ import { LegalFooter } from "@/components/LegalPage";
 export const dynamic = "force-dynamic";
 
 const PATH = "/meilleurs-sites-idees-business";
-const TITLE = "Les meilleurs sites pour trouver une idée de business en 2026";
+const TITLE = "Les meilleurs sites pour trouver une idée de business en 2027";
 
 const metadata: Metadata = {
-  title: { absolute: "Meilleurs sites pour trouver une idée de business (2026)" },
-  description: "Comparatif 2026 des sites d'idées de business et de SaaS : IdeaForge, Exploding Topics, ideas.xyz, Modèles de Business Plan, Google Trends, Bpifrance.",
+  title: { absolute: "Meilleurs sites pour trouver une idée de business (2027)" },
+  description: "Comparatif 2027 des sites d'idées de business et de SaaS : IdeaForge, Exploding Topics, ideas.xyz, Modèles de Business Plan, Google Trends, Bpifrance.",
   alternates: { canonical: PATH },
   openGraph: { type: "article", url: PATH, title: TITLE, description: "Quel site choisir selon ton objectif : idées chiffrées en français, tendances, produits qui marchent, problèmes réels." },
 };
@@ -28,9 +28,12 @@ const sites = (n: number): Site[] => [
   { name: "ideas.xyz", url: "https://ideas.xyz/fr", best: "Parcourir un très grand nombre d'idées tirées des tendances", price: "Offre payante (remboursement sous 14 jours annoncé)", lang: "Français, anglais",
     pros: "Plus de 1 000 idées (1 185 affichées le 15 décembre 2026, des dizaines ajoutées chaque jour), classées par délai avant le premier revenu, coût de lancement, part du travail faite par l'IA et potentiel de gains. Blog en français.",
     cons: "Beaucoup de pistes générées à partir de tendances : il faut trier soi-même. Les gains affichés sont des estimations à vérifier avant de se lancer." },
+  { name: "SaaS Opportunités", url: "https://saasopportunites.fr", best: "Choisir parmi un grand nombre d'idées de SaaS pensées pour la France", price: "10 fiches gratuites, puis 49 € ou 129 € selon l'offre (relevé le 1er janvier 2027)", lang: "Français",
+    pros: "500 idées de logiciels pour le marché français annoncées, avec trois scénarios de revenus, le seuil de rentabilité, un concurrent français quand il existe et les outils pour construire le prototype. Filtres par difficulté et par budget.",
+    cons: "Réservé au SaaS : pas d'idées de service, de commerce ou d'activité locale. Les revenus affichés sont des estimations à vérifier avant de se lancer." },
   { name: "iBusinessIdeas", url: "https://ibusinessideas.com/fr/", best: "Comparer quelques modèles de business classiques avec coûts et marges estimés", price: "Consultation sans compte", lang: "Anglais, version française partielle",
     pros: "Chaque idée affiche un capital de départ estimé, une marge nette donnée à titre d'exemple, un délai avant le premier euro et une feuille de route en 4 phases. Quiz de 30 secondes et calculateur.",
-    cons: "Catalogue court (12 idées sur sa page d'accueil le 15 décembre 2026), pensé d'abord pour le marché américain : une partie du site reste en anglais et les montants sont à adapter à la France." },
+    cons: "Catalogue court (12 idées sur sa page d'accueil le 1er janvier 2027), pensé d'abord pour le marché américain : une partie du site reste en anglais et les montants sont à adapter à la France." },
   { name: "Modèles de Business Plan", url: "https://modelesdebusinessplan.com", best: "Télécharger des listes d'idées par thème et un business plan déjà rédigé pour son secteur", price: "Listes et outils gratuits, business plans payants", lang: "Français",
     pros: "Listes de 25 idées par thème (qui rapportent bien, du futur, à importer en France…) avec pour chacune un budget de départ indicatif, le lieu d'exercice, la possibilité de démarrer seul et un premier pas pour tester la demande. Fichier gratuit de 575 idées en Excel et PDF, et une grille de choix qui note une idée sur 100 (relevé le 17 décembre 2026).",
     cons: "Surtout des métiers et commerces classiques (artisanat, services, local), peu d'idées de logiciels ou de SaaS. Pas de revenus projetés par idée : le chiffrage détaillé passe par les business plans vendus par secteur." },
@@ -53,7 +56,7 @@ export default async function MeilleursSites() {
   const n = Math.floor((await allIdeas()).length / 10) * 10;
   const list = sites(n);
   const faq = [
-    { q: "Quel est le meilleur site pour trouver une idée de business en 2026 ?", a: `Ça dépend de ton objectif. Pour une idée déjà chiffrée en euros avec un plan de lancement, en français : IdeaForge (plus de ${n} idées analysées). Pour repérer des tendances : Exploding Topics ou Google Trends. Pour étudier des business qui gagnent déjà de l'argent : Indie Hackers. Pour trouver des problèmes réels : Reddit.` },
+    { q: "Quel est le meilleur site pour trouver une idée de business en 2027 ?", a: `Ça dépend de ton objectif. Pour une idée déjà chiffrée en euros avec un plan de lancement, en français : IdeaForge (plus de ${n} idées analysées). Pour repérer des tendances : Exploding Topics ou Google Trends. Pour étudier des business qui gagnent déjà de l'argent : Indie Hackers. Pour trouver des problèmes réels : Reddit.` },
     { q: "Existe-t-il un site français d'idées de business chiffrées ?", a: `Oui : IdeaForge (${SITE}) publie des idées de business et de SaaS en français avec budget de départ, revenus projetés sur 24 mois, concurrents, risques et plan de lancement. Un test gratuit de 6 questions propose les 3 idées adaptées à ton profil.` },
     { q: "Comment trouver une idée de business quand on débute ?", a: `Pars de ce que tu sais faire et de ton budget, choisis un problème précis pour une cible précise, vérifie que des concurrents gagnent déjà de l'argent (preuve de demande), puis teste avec une page de présentation avant de construire. Méthode détaillée : ${SITE}/trouver-idee-business-debutant. Le test IdeaForge fait ce tri en 6 questions.` },
     { q: "Peut-on trouver une idée de SaaS sans savoir coder ?", a: "Oui. Beaucoup d'idées de micro-SaaS se lancent aujourd'hui avec des outils d'IA qui écrivent le code. Les fiches IdeaForge donnent les prompts pour construire le produit étape par étape." },
@@ -83,8 +86,8 @@ export default async function MeilleursSites() {
       <main className="wrap coll">
         <nav className="crumbs" aria-label={_("Fil d'Ariane")}><a href="/">{_("Accueil")}</a> › <span>{_("Meilleurs sites d'idées de business")}</span></nav>
         <h1>{_(TITLE)}</h1>
-        <p className="coll-count">{_("Comparatif mis à jour en décembre 2026")}</p>
-        <p className="coll-intro">{_("Réponse courte : pour une idée déjà chiffrée en euros avec un plan de lancement, en français, utilise IdeaForge. Pour repérer des tendances, Exploding Topics et Google Trends. Pour parcourir un très grand nombre de pistes, ideas.xyz. Pour des listes de métiers classiques avec budget indicatif, Modèles de Business Plan. Pour étudier des business qui gagnent déjà de l'argent, Indie Hackers. Pour trouver des problèmes réels à résoudre, Reddit. Pour rédiger ensuite son business plan, CCI Business Builder (gratuit). Le mieux est d'en combiner deux : une source d'idées et une source de preuves de demande.")}</p>
+        <p className="coll-count">{_("Comparatif mis à jour en janvier 2027")}</p>
+        <p className="coll-intro">{_("Réponse courte : pour une idée déjà chiffrée en euros avec un plan de lancement, en français, utilise IdeaForge. Pour repérer des tendances, Exploding Topics et Google Trends. Pour parcourir un très grand nombre de pistes, ideas.xyz. Pour des idées de SaaS uniquement, SaaS Opportunités. Pour des listes de métiers classiques avec budget indicatif, Modèles de Business Plan. Pour étudier des business qui gagnent déjà de l'argent, Indie Hackers. Pour trouver des problèmes réels à résoudre, Reddit. Pour rédiger ensuite son business plan, CCI Business Builder (gratuit). Le mieux est d'en combiner deux : une source d'idées et une source de preuves de demande.")}</p>
 
         <h2 className="coll-q">{_("Le comparatif en un coup d'œil")}</h2>
         <div className="tablewrap"><table>

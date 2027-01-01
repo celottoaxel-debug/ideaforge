@@ -9,8 +9,8 @@ export const BRAND = "IdeaForge";
 
 /** Dates réelles des pages éditoriales fixes (JSON-LD + sitemap) : à changer quand leur texte change. */
 export const PAGE_DATES: Record<string, { published: string; modified: string }> = {
-  "/meilleurs-sites-idees-business": { published: "2026-12-13", modified: "2026-12-18" },
-  "/alternatives-ideabrowser": { published: "2026-12-14", modified: "2026-12-14" },
+  "/meilleurs-sites-idees-business": { published: "2026-12-13", modified: "2027-01-01" },
+  "/alternatives-ideabrowser": { published: "2026-12-14", modified: "2027-01-01" },
   "/trouver-idee-business-debutant": { published: "2026-12-18", modified: "2026-12-18" },
   "/a-propos": { published: "2026-12-21", modified: "2026-12-21" },
 };

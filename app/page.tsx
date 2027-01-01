@@ -391,7 +391,7 @@ export default async function Home() {
       <footer>
         <div className="wrap">
           <div className="brand"><span className="mk">{_("IF")}</span> {_("IdeaForge")}</div>
-          <p style={{ marginTop: 12 }}>{_("© 2026 IdeaForge ·")} {t.foot_tag}</p>
+          <p style={{ marginTop: 12 }}>{_("© 2026-2027 IdeaForge ·")} {t.foot_tag}</p>
           <p className="legal-links"><a href="/blog">{_("Blog")}</a> · <a href="/idees">{_("Idées par thème")}</a> · <a href="/mentions-legales">{_("Mentions légales")}</a> · <a href="/cgv">{_("CGV")}</a> · <a href="/confidentialite">{_("Confidentialité")}</a> · <a href="/compte">{_("Gérer / résilier mon abonnement")}</a></p>
         </div>
       </footer>

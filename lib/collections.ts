@@ -41,14 +41,14 @@ export const COLLECTIONS: Collection[] = [
     h1: "Idées de business avec l'IA",
     label: "Business avec l'IA",
     question: "Quelles idées de business lancer avec l'IA ?",
-    title: "Idées de business IA à lancer en 2026",
-    description: "Agents IA, micro-SaaS et outils verticaux à lancer en 2026 : budget, revenus projetés et concurrents pour chaque idée.",
+    title: "Idées de business IA à lancer en 2027",
+    description: "Agents IA, micro-SaaS et outils verticaux à lancer en 2027 : budget, revenus projetés et concurrents pour chaque idée.",
     intro: [
       "L'intelligence artificielle a fait chuter le coût de construction d'un logiciel : un fondateur seul peut aujourd'hui lancer un agent qui rédige, trie, répond au téléphone ou prépare des documents, là où il fallait une équipe il y a trois ans.",
       "Les idées ci-dessous ont un point commun : elles vendent un résultat concret (des appels qui ne sont plus manqués, des tickets résolus, des rendez-vous décrochés) à des clients qui paient déjà pour le problème. Chaque fiche détaille le budget de départ, le revenu projeté sur 24 mois, les concurrents et les risques, comme les coûts d'IA ou la fiabilité des réponses.",
       "Si tu débutes en France, les clients les plus simples à rencontrer sont souvent les artisans, les commerçants, les TPE et les professions libérales : beaucoup font encore à la main leurs devis, leurs relances ou le suivi de leurs appels. Une idée qui leur fait gagner du temps sur une seule de ces tâches se vend plus facilement qu'un outil d'IA généraliste. Attention : certaines idées de cette liste visent d'abord un marché étranger (États-Unis, Espagne…) ; c'est indiqué sur leur carte.",
     ],
-    textUpdated: "2026-12-25",
+    textUpdated: "2027-01-01",
     table: {
       title: "Quelles idées de business IA lancer en premier : pour qui, pour combien ?",
       text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec le client visé, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une), le budget de départ et le marché visé (FR = France), tels que calculés dans le dossier de chaque idée. Quand le prix est fixé par praticien, par salarié ou par siège, c'est indiqué ; quand la grille mélange un paiement unique (pack, document…) et un abonnement, le type de tarif est précisé.",
@@ -72,14 +72,14 @@ export const COLLECTIONS: Collection[] = [
     slug: "idees-micro-saas",
     h1: "Idées de micro-SaaS rentables",
     label: "Micro-SaaS",
-    question: "Quel micro-SaaS lancer seul en 2026 ?",
+    question: "Quel micro-SaaS lancer seul en 2027 ?",
     title: "Idées de micro-SaaS rentables à lancer seul",
     description: "Des micro-SaaS à lancer seul ou à deux : petit budget, abonnement, revenus récurrents. Prix conseillés et premiers clients pour chaque idée.",
     intro: [
       "Un micro-SaaS est un petit logiciel en ligne, vendu par abonnement, qui règle un problème précis pour une niche précise. Il se construit en quelques semaines, se gère seul et peut générer de quelques centaines à plusieurs dizaines de milliers d'euros par mois.",
       "La sélection ci-dessous privilégie les idées accessibles techniquement, avec une demande prouvée par des acteurs qui publient leurs revenus. Pour chacune, tu trouveras une grille de prix en trois offres, le nombre de clients à atteindre pour vivre de ton produit et les canaux pour trouver les premiers utilisateurs.",
     ],
-    textUpdated: "2026-12-30",
+    textUpdated: "2027-01-01",
     table: {
       title: "Quels micro-SaaS lancer en premier : pour qui, pour combien ?",
       text: "Les 8 idées de cette page au revenu projeté le plus élevé, avec le client visé, le revenu moyen par client et par mois (moyenne des offres de la grille, offre gratuite comprise quand il y en a une), le budget de départ et le marché visé (FR = France), tels que calculés dans le dossier de chaque idée.",
@@ -169,7 +169,7 @@ export const COLLECTIONS: Collection[] = [
       "Lancer seul, c'est garder 100 % des décisions et des revenus, mais aussi tout porter : produit, vente, support. Les idées de cette page sont choisies pour rester gérables par une seule personne, avec une difficulté accessible et un budget de départ de 3 000 € maximum.",
       "Chaque dossier précise le temps de mise en route, les tâches à automatiser en priorité et le nombre de clients nécessaires pour en vivre.",
     ],
-    textUpdated: "2026-12-20",
+    textUpdated: "2027-01-01",
     focus: {
       title: "Quelles idées lancer seul en France en moins de 2 mois ?",
       text: "Idées de cette page qui visent le marché français et se lancent en 8 semaines ou moins selon leur dossier, classées du budget de départ le plus bas au plus élevé.",
@@ -177,7 +177,7 @@ export const COLLECTIONS: Collection[] = [
     },
     filter: (it) => (it.difficulty ?? 3) <= 2 && (it.budget_min ?? 99_999) <= 3000,
     faq: [
-      { q: "Quel business lancer seul en 2026 ?", a: "Les micro-SaaS de niche, les services packagés (vidéo, conciergerie) et les outils pour une profession précise sont les plus adaptés : ils se vendent sans équipe commerciale." },
+      { q: "Quel business lancer seul en 2027 ?", a: "Les micro-SaaS de niche, les services packagés (vidéo, conciergerie) et les outils pour une profession précise sont les plus adaptés : ils se vendent sans équipe commerciale." },
     ],
   },
   {
@@ -226,15 +226,16 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     slug: "idees-business-en-ligne",
-    h1: "Idées de business en ligne à lancer en 2026",
+    h1: "Idées de business en ligne à lancer en 2027",
     label: "Business en ligne",
-    question: "Quel business en ligne lancer en 2026 ?",
+    question: "Quel business en ligne lancer en 2027 ?",
     title: "Idées de business en ligne rentables",
     description: "Idées de business 100 % en ligne : SaaS, outils IA, e-commerce et services numériques. Budget, revenus projetés et plan de lancement pour chacune.",
     intro: [
       "Un business en ligne se lance sans local, sans stock dans la plupart des cas, et peut vendre partout en France et en Europe dès le premier jour. C'est le format le plus accessible pour démarrer à côté d'un emploi ou seul.",
       "Les idées de cette page se vendent et se livrent entièrement sur Internet : logiciels par abonnement, outils d'IA pour une profession précise, boutiques spécialisées et services numériques. Chaque fiche donne le budget de départ, le revenu mensuel projeté et les canaux pour trouver les premiers clients.",
     ],
+    textUpdated: "2027-01-01",
     filter: (it) => !LOCAL.test(it.sector || "") || /SaaS|IA|E-commerce/.test(it.sector || ""),
     faq: [
       { q: "Quel business en ligne est le plus rentable ?", a: "Les logiciels par abonnement pour une profession précise (micro-SaaS B2B) affichent souvent les meilleures marges : une fois le produit construit, chaque nouveau client coûte peu à servir. Les fiches IdeaForge comparent la marge et le revenu projeté de chaque idée." },
@@ -248,11 +249,12 @@ export const COLLECTIONS: Collection[] = [
     label: "Agents IA",
     question: "Quel agent IA lancer comme business ?",
     title: "Idées de business avec des agents IA",
-    description: "Agents IA à lancer comme business en 2026 : ce qu'ils automatisent, pour qui, à quel prix. Budget, revenus projetés et concurrents chiffrés.",
+    description: "Agents IA à lancer comme business en 2027 : ce qu'ils automatisent, pour qui, à quel prix. Budget, revenus projetés et concurrents chiffrés.",
     intro: [
-      "Un agent IA ne se contente pas de répondre à une question : il enchaîne des tâches à la place de l'utilisateur, comme remplir un dossier, trier des documents, relancer un client ou préparer un rendez-vous. C'est la vague de produits la plus rapide de 2026.",
+      "Un agent IA ne se contente pas de répondre à une question : il enchaîne des tâches à la place de l'utilisateur, comme remplir un dossier, trier des documents, relancer un client ou préparer un rendez-vous. C'est une catégorie de produits récente, qui évolue vite.",
       "Les idées de cette page sont des agents spécialisés pour un métier ou une obligation précise. C'est ce qui les rend vendables : le client paie pour un résultat (un dossier prêt, une conformité tenue, des heures gagnées), pas pour une technologie. Chaque fiche chiffre le coût de l'IA dans la marge.",
     ],
+    textUpdated: "2027-01-01",
     filter: (it) => /\bagent/i.test(`${it.title} ${it.pitch || ""}`),
     faq: [
       { q: "Qu'est-ce qu'un agent IA ?", a: "C'est un logiciel qui utilise un modèle d'IA pour réaliser une suite d'actions à la place de l'utilisateur, avec des outils (e-mails, documents, logiciels métier) et des règles fixées à l'avance." },

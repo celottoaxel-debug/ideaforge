@@ -8,11 +8,11 @@ import { LegalFooter } from "@/components/LegalPage";
 export const dynamic = "force-dynamic";
 
 const PATH = "/alternatives-ideabrowser";
-const TITLE = "Alternatives françaises à IdeaBrowser et Exploding Topics en 2026";
+const TITLE = "Alternatives françaises à IdeaBrowser et Exploding Topics en 2027";
 
 const metadata: Metadata = {
   title: { absolute: "Alternative française à IdeaBrowser et Exploding Topics" },
-  description: "Comparatif 2026 des alternatives à IdeaBrowser et Exploding Topics pour trouver une idée de startup ou de SaaS en français : IdeaForge, ideas.xyz, SaaS Opportunités…",
+  description: "Comparatif 2027 des alternatives à IdeaBrowser et Exploding Topics pour trouver une idée de startup ou de SaaS en français : IdeaForge, ideas.xyz, SaaS Opportunités…",
   alternates: { canonical: PATH },
   openGraph: { type: "article", url: PATH, title: TITLE, description: "Quel outil choisir quand on veut des idées de startup en français, chiffrées en euros, plutôt que des tendances en anglais." },
 };
@@ -27,10 +27,10 @@ const tools = (n: number): Tool[] => [
     pros: "Chaque idée est présentée avec des signaux de tendance et de demande. Format quotidien pratique pour s'inspirer régulièrement.", cons: "Contenu en anglais, centré sur le marché américain : budgets, prix et réglementation sont à adapter à la France." },
   { name: "Exploding Topics", url: "https://explodingtopics.com", best: "Repérer les tendances qui montent avant tout le monde", price: "Version gratuite limitée, abonnement payant", lang: "Anglais",
     pros: "Grande base de sujets en forte croissance, utile pour sentir un marché qui émerge.", cons: "Une tendance n'est pas une idée de business : il reste à trouver l'offre, le prix et le budget de lancement." },
-  { name: "ideas.xyz", url: "https://ideas.xyz", best: "Une très grande base d'idées avec investissement et revenu visé", price: "Payant", lang: "Anglais et français (blog)",
+  { name: "ideas.xyz", url: "https://ideas.xyz/fr", best: "Une très grande base d'idées avec investissement et revenu visé", price: "Offre payante (garantie 14 jours annoncée)", lang: "Français, anglais",
     pros: "Annonce plus de 1 000 idées de business reliées à des tendances et des signaux de marché, avec investissement, délai de lancement et revenu visé pour chaque fiche.", cons: "Catalogue très large et international : il faut trier soi-même ce qui est adapté au marché français." },
-  { name: "SaaS Opportunités", url: "https://saasopportunites.fr", best: "Des idées de SaaS pour le marché français", price: "Payant", lang: "Français",
-    pros: "Site français centré uniquement sur les idées de logiciels SaaS pour la France.", cons: "Réservé au SaaS : pas d'idées de business de service, de freelance ou de commerce en ligne." },
+  { name: "SaaS Opportunités", url: "https://saasopportunites.fr", best: "Des idées de SaaS pour le marché français", price: "10 fiches gratuites, puis 49 € ou 129 € selon l'offre (relevé le 1er janvier 2027)", lang: "Français",
+    pros: "500 idées de logiciels pour le marché français annoncées, avec trois scénarios de revenus, le seuil de rentabilité, un concurrent français quand il existe et les outils pour construire le prototype. Filtres par difficulté et par budget.", cons: "Réservé au SaaS : pas d'idées de business de service, de freelance ou de commerce en ligne." },
   { name: "Google Trends", url: "https://trends.google.fr", best: "Vérifier gratuitement qu'une idée intéresse de plus en plus de monde en France", price: "Gratuit", lang: "Multilingue",
     pros: "Filtre par pays et par région, comparaison de plusieurs idées, gratuit.", cons: "Donne un intérêt relatif, pas un volume de recherche ni un potentiel de revenu." },
 ];
@@ -69,7 +69,7 @@ export default async function AlternativesIdeaBrowser() {
       <main className="wrap coll">
         <nav className="crumbs" aria-label={_("Fil d'Ariane")}><a href="/">{_("Accueil")}</a> › <span>{_("Alternatives à IdeaBrowser")}</span></nav>
         <h1>{_(TITLE)}</h1>
-        <p className="coll-count">{_("Comparatif mis à jour en décembre 2026")}</p>
+        <p className="coll-count">{_("Comparatif mis à jour en janvier 2027")}</p>
         <p className="coll-intro">{_("Réponse courte : IdeaBrowser et Exploding Topics sont en anglais et montrent surtout des tendances du marché américain. Pour des idées de startup et de SaaS en français, chiffrées en euros (budget, revenus sur 24 mois, plan de lancement), l'alternative la plus directe est IdeaForge. Pour une très grande base internationale, ideas.xyz ; pour des idées de SaaS uniquement, SaaS Opportunités ; pour vérifier une tendance gratuitement, Google Trends.")}</p>
 
         <h2 className="coll-q">{_("Le comparatif en un coup d'œil")}</h2>

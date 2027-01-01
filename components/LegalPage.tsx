@@ -54,7 +54,7 @@ export function LegalFooter() {
         <p className="legal-links">
           <a href="/blog">{_("Blog")}</a> · <a href="/a-propos">{_("À propos")}</a> · <a href="/idees">{_("Idées par thème")}</a> · <a href="/mentions-legales">{_("Mentions légales")}</a> · <a href="/cgv">{_("CGV")}</a> · <a href="/confidentialite">{_("Confidentialité")}</a> · <a href="/compte">{_("Gérer / résilier mon abonnement")}</a>
         </p>
-        <p style={{ marginTop: 8, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>{_("© 2026 IdeaForge")} <LangSwitcher current={getLocale()} /></p>
+        <p style={{ marginTop: 8, display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>{_("© 2026-2027 IdeaForge")} <LangSwitcher current={getLocale()} /></p>
       </div>
     </footer>
   );
