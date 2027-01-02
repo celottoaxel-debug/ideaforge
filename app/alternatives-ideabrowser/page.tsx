@@ -12,7 +12,7 @@ const TITLE = "Alternatives françaises à IdeaBrowser et Exploding Topics en 20
 
 const metadata: Metadata = {
   title: { absolute: "Alternative française à IdeaBrowser et Exploding Topics" },
-  description: "Comparatif 2027 des alternatives à IdeaBrowser et Exploding Topics pour trouver une idée de startup ou de SaaS en français : IdeaForge, ideas.xyz, SaaS Opportunités…",
+  description: "Alternatives à IdeaBrowser et Exploding Topics en 2027 : 6 outils comparés pour trouver une idée de startup ou de SaaS en français, avec prix et limites.",
   alternates: { canonical: PATH },
   openGraph: { type: "article", url: PATH, title: TITLE, description: "Quel outil choisir quand on veut des idées de startup en français, chiffrées en euros, plutôt que des tendances en anglais." },
 };

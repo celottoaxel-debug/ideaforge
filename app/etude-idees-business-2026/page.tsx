@@ -1,6 +1,6 @@
 import { _, localeTag, tm } from "@/lib/tr";
 import type { Metadata } from "next";
-import { allIdeas, ideaFacts, SITE, ldJson, breadcrumbLd, faqLd } from "@/lib/seo";
+import { allIdeas, ideaFacts, etudeUpdatedAt, SITE, ldJson, breadcrumbLd, faqLd } from "@/lib/seo";
 import { scoreIdea } from "@/lib/score";
 import { LegalFooter } from "@/components/LegalPage";
 import type { Idea } from "@/lib/types";
@@ -8,11 +8,13 @@ import type { Idea } from "@/lib/types";
 // Étude originale calculée sur tout le catalogue : des chiffres que Google, les IA et les journalistes peuvent citer.
 export const dynamic = "force-dynamic";
 
+const DESC = "Étude IdeaForge sur ses idées de business chiffrées : budget minimum médian, revenus projetés à 12 mois, délai de lancement, part de l'IA, secteurs.";
+
 const metadata: Metadata = {
   title: { absolute: "Étude 2026 : combien coûte et rapporte une idée de business" },
-  description: "Étude IdeaForge sur plus de 140 idées de business chiffrées : budget de départ médian, revenus à 12 mois, délai de lancement, part de l'IA, secteurs. Données mises à jour.",
+  description: DESC,
   alternates: { canonical: "/etude-idees-business-2026" },
-  openGraph: { type: "article", url: "/etude-idees-business-2026", title: "Étude 2026 : combien coûte et rapporte une idée de business", description: "Budget médian, revenus à 12 mois, délais et secteurs : les chiffres de plus de 140 idées de business analysées." },
+  openGraph: { type: "article", url: "/etude-idees-business-2026", title: "Étude 2026 : combien coûte et rapporte une idée de business", description: "Budget minimum médian, revenus projetés à 12 mois, délais et secteurs : les chiffres du catalogue IdeaForge, avec la méthode." },
 };
 
 const median = (a: number[]) => { const s = [...a].filter(Number.isFinite).sort((x, y) => x - y); if (!s.length) return 0; const m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
@@ -35,25 +37,26 @@ export default async function Etude() {
     .map(([k, v]) => ({ k, n: v.length, budget: median(v.map((x) => x.it.budget_min ?? NaN)), mrr: median(v.map((x) => x.f.mrr12)), score: Math.round(median(v.map((x) => x.s))) }))
     .sort((a, b) => b.n - a.n).slice(0, 8);
   const top = [...facts].sort((a, b) => b.s - a.s).slice(0, 10);
-  const updated = new Date().toLocaleDateString(localeTag(), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
+  const updatedAt = etudeUpdatedAt(ideas);
+  const updated = updatedAt.toLocaleDateString(localeTag(), { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" });
 
   const key = [
-    `Le budget de départ médian d'une idée de business du catalogue est de ${eur(median(budgets))}.`,
+    `Le budget de départ minimum médian d'une idée de business du catalogue est de ${eur(median(budgets))} (bas de la fourchette estimée).`,
     `${pct(under1k, n)} % des idées peuvent démarrer avec 1 000 € ou moins.`,
-    `Le revenu mensuel médian projeté après 12 mois (scénario réaliste) est de ${eur(median(mrr))}.`,
+    `Le revenu mensuel médian projeté après 12 mois (scénario réaliste) est de ${eur(median(mrr))} : une projection, pas un résultat observé.`,
     `${pct(ai.length, n)} % des idées reposent sur l'intelligence artificielle.`,
     `${pct(fast, n)} % des idées peuvent être lancées en 4 semaines ou moins.`,
     `${pct(be.filter((x) => x <= 12).length, n)} % des idées atteignent l'équilibre mensuel en 12 mois ou moins dans le scénario réaliste.`,
   ];
   const faq = [
-    { q: "Combien faut-il pour lancer une idée de business en 2026 ?", a: `D'après l'étude IdeaForge sur ${n} idées chiffrées, le budget de départ médian est de ${eur(median(budgets))}, et ${pct(under1k, n)} % des idées démarrent avec 1 000 € ou moins.` },
-    { q: "Combien rapporte une idée de business la première année ?", a: `Dans le scénario réaliste des dossiers IdeaForge, le revenu mensuel médian atteint ${eur(median(mrr))} au bout de 12 mois. Ce sont des projections calculées avec des hypothèses affichées, pas des garanties.` },
-    { q: "Les idées de business avec l'IA sont-elles plus rentables ?", a: `Les ${ai.length} idées basées sur l'IA ont un revenu mensuel médian projeté à 12 mois de ${eur(median(ai.map((x) => x.f.mrr12)))}, pour un budget de départ médian de ${eur(median(ai.map((x) => x.it.budget_min ?? NaN)))}.` },
+    { q: "Combien faut-il pour lancer une idée de business en 2026 ?", a: `D'après l'étude IdeaForge sur ${n} idées chiffrées, le budget de départ minimum médian est de ${eur(median(budgets))} (bas de la fourchette estimée), et ${pct(under1k, n)} % des idées peuvent démarrer avec 1 000 € ou moins. Le budget réel peut être plus élevé : chaque fiche donne la fourchette complète.` },
+    { q: "Combien rapporte une idée de business la première année ?", a: `Dans le scénario réaliste des dossiers IdeaForge, le revenu mensuel médian atteint ${eur(median(mrr))} au bout de 12 mois. C'est une projection calculée avec des hypothèses affichées, pas une moyenne observée sur des entreprises réelles ni une garantie.` },
+    { q: "Les idées de business avec l'IA sont-elles plus rentables ?", a: `Les ${ai.length} idées basées sur l'IA ont un revenu mensuel médian projeté à 12 mois de ${eur(median(ai.map((x) => x.f.mrr12)))}, pour un budget de départ minimum médian de ${eur(median(ai.map((x) => x.it.budget_min ?? NaN)))}.` },
     { q: "Comment citer cette étude ?", a: `« Étude IdeaForge 2026 sur ${n} idées de business chiffrées », avec un lien vers ${SITE}/etude-idees-business-2026. Les chiffres sont recalculés automatiquement quand le catalogue évolue.` },
   ];
   const ld = {
     "@context": "https://schema.org", "@type": "Article", headline: "Étude 2026 : combien coûte et rapporte une idée de business",
-    description: metadata.description, inLanguage: "fr-FR", dateModified: new Date().toISOString(), datePublished: "2026-12-06",
+    description: DESC, inLanguage: "fr-FR", dateModified: updatedAt.toISOString(), datePublished: "2026-12-06",
     author: { "@type": "Organization", name: "IdeaForge", url: SITE }, publisher: { "@type": "Organization", name: "IdeaForge", url: SITE },
     mainEntityOfPage: `${SITE}/etude-idees-business-2026`, about: ["idée de business", "création d'entreprise", "micro-SaaS", "intelligence artificielle"],
   };
@@ -61,7 +64,7 @@ export default async function Etude() {
     "@context": "https://schema.org", "@type": "Dataset", name: "Catalogue IdeaForge d'idées de business chiffrées",
     description: `Budget de départ, revenus projetés sur 24 mois, délai de lancement et secteur de ${n} idées de business.`,
     url: `${SITE}/etude-idees-business-2026`, creator: { "@type": "Organization", name: "IdeaForge", url: SITE }, inLanguage: "fr-FR",
-    variableMeasured: ["budget de départ", "revenu mensuel à 12 mois", "délai de lancement", "secteur", "score sur 100"], dateModified: new Date().toISOString(),
+    variableMeasured: ["budget de départ", "revenu mensuel à 12 mois", "délai de lancement", "secteur", "score sur 100"], dateModified: updatedAt.toISOString(),
     isAccessibleForFree: true, license: "https://creativecommons.org/licenses/by/4.0/",
   };
 
@@ -87,7 +90,7 @@ export default async function Etude() {
 
         <h2 className="coll-q">{_("Par secteur")}</h2>
         <div className="tablewrap"><table>
-          <thead><tr><th>{_("Secteur")}</th><th>{_("Idées")}</th><th>{_("Budget de départ médian")}</th><th>{_("Revenu mensuel médian à 12 mois")}</th><th>{_("Score médian")}</th></tr></thead>
+          <thead><tr><th>{_("Secteur")}</th><th>{_("Idées")}</th><th>{_("Budget de départ minimum médian")}</th><th>{_("Revenu mensuel médian à 12 mois")}</th><th>{_("Score médian")}</th></tr></thead>
           <tbody>{sectors.map((s) => <tr key={s.k}><td>{_(s.k)}</td><td>{s.n}</td><td>{eur(s.budget)}</td><td>{eur(s.mrr)}</td><td>{s.score}/100</td></tr>)}</tbody>
         </table></div>
 
@@ -98,8 +101,8 @@ export default async function Etude() {
         </table></div>
 
         <h2 className="coll-q">{_("Ce qu'il faut retenir")}</h2>
-        <p className="coll-intro">{_("Le budget n'est plus la barrière principale : une grande partie des idées démarrent avec moins de 1 000 €, grâce aux outils d'IA et aux services en ligne qui remplacent une équipe technique. La différence se fait sur le choix de l'idée : une demande réelle, des concurrents qui prouvent que des clients paient déjà, et un prix qui couvre le coût d'acquisition.")}</p>
-        <p className="coll-intro">{_("Les idées qui atteignent l'équilibre le plus vite ont presque toujours trois points communs : une cible précise (une profession, une obligation légale), un prix mensuel qui rend chaque client rentable rapidement, et un lancement possible en quelques semaines avec une première version simple.")}</p>
+        <p className="coll-intro">{_("Le budget n'est plus la barrière principale : une grande partie des idées du catalogue peuvent démarrer avec 1 000 € ou moins, grâce aux outils d'IA et aux services en ligne qui remplacent une équipe technique. La différence se fait sur le choix de l'idée : une demande réelle, des concurrents qui prouvent que des clients paient déjà, et un prix qui couvre le coût d'acquisition.")}</p>
+        <p className="coll-intro">{_("Trois repères pour choisir, tirés de notre façon d'analyser les idées et non d'une statistique : une cible précise (une profession, une obligation légale), un prix mensuel qui rend chaque client rentable rapidement, et un lancement possible en quelques semaines avec une première version simple.")}</p>
 
         <h2 className="coll-q">{_("Méthode")}</h2>
         <p className="coll-intro">{_("Chaque idée est chiffrée avec un modèle identique : budget de départ (fourchette basse retenue), prix moyen par client, croissance du nombre de clients, désabonnement et coûts fixes, sur trois scénarios (prudent, réaliste, ambitieux). Les chiffres de cette page utilisent le scénario réaliste à 12 mois. Le score sur 100 combine la demande, la concurrence, la marge et la vitesse de lancement. Ce sont des projections, pas des promesses : les hypothèses sont détaillées dans chaque fiche.")}</p>

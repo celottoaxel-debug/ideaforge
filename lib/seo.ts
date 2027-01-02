@@ -15,6 +15,15 @@ export const PAGE_DATES: Record<string, { published: string; modified: string }>
   "/a-propos": { published: "2026-12-21", modified: "2026-12-21" },
 };
 
+/** Dernière révision du texte ou de la méthode de /etude-idees-business-2026 (à changer à chaque modification de la page). */
+export const ETUDE_TEXT_UPDATED = "2027-01-02";
+
+/** Date réelle de l'étude : dernière idée ajoutée au catalogue ou dernière révision du texte, jamais l'heure de la visite. */
+export function etudeUpdatedAt(ideas: { created_at?: string | null }[]): Date {
+  const times = ideas.map((it) => (it.created_at ? +new Date(it.created_at) : 0)).filter((t) => Number.isFinite(t) && t > 0);
+  return new Date(Math.max(+new Date(ETUDE_TEXT_UPDATED), ...times));
+}
+
 // Toutes les idées publiques : catalogue statique + idées découvertes par l'IA (Supabase).
 export async function allIdeas(): Promise<Idea[]> {
   let extra: Idea[] = [];

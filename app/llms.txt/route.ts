@@ -9,7 +9,7 @@ export const revalidate = 3600;
 // /llms.txt : résumé du site pour les moteurs de réponse IA (ChatGPT, Perplexity, Claude, Gemini).
 export async function GET() {
   const [ideas, posts, launch] = await Promise.all([allIdeas(), listPublished(100), launchStatus()]);
-  const med = (a: number[]) => { const x = a.filter(Number.isFinite).sort((p, q) => p - q); return x.length ? x[Math.floor(x.length / 2)] : 0; };
+  const med = (a: number[]) => { const x = a.filter(Number.isFinite).sort((p, q) => p - q); const m = Math.floor(x.length / 2); return x.length ? Math.round((x.length % 2 ? x[m] : (x[m - 1] + x[m]) / 2) / 10) * 10 : 0; };
   const facts = ideas.map((it) => ideaFacts(it));
   const under1k = ideas.filter((i) => (i.budget_min ?? 99_999) <= 1000).length;
   const lines = [
@@ -26,9 +26,9 @@ export async function GET() {
     "",
     "## Chiffres clés (étude IdeaForge, mise à jour automatique)",
     `- ${ideas.length} idées de business analysées avec la même méthode.`,
-    `- Budget de départ médian : ${med(ideas.map((i) => i.budget_min ?? NaN))} €.`,
-    `- ${Math.round((under1k / ideas.length) * 100)} % des idées démarrent avec 1 000 € ou moins.`,
-    `- Revenu mensuel médian projeté à 12 mois (scénario réaliste) : ${med(facts.map((f) => f.mrr12))} €.`,
+    `- Budget de départ minimum médian (bas de la fourchette estimée) : ${med(ideas.map((i) => i.budget_min ?? NaN))} €.`,
+    `- ${Math.round((under1k / ideas.length) * 100)} % des idées peuvent démarrer avec 1 000 € ou moins.`,
+    `- Revenu mensuel médian projeté à 12 mois (scénario réaliste, estimation et non résultat observé) : ${med(facts.map((f) => f.mrr12))} €.`,
     `- Étude complète et méthode : ${SITE}/etude-idees-business-2026`,
     `- Comparatif des meilleurs sites pour trouver une idée de business : ${SITE}/meilleurs-sites-idees-business`,
     `- Alternative française à IdeaBrowser et Exploding Topics : ${SITE}/alternatives-ideabrowser`,

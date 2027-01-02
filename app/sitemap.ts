@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { allIdeas, SITE, PAGE_DATES } from "@/lib/seo";
+import { allIdeas, SITE, PAGE_DATES, etudeUpdatedAt } from "@/lib/seo";
 import { COLLECTIONS, collectionUpdatedAt } from "@/lib/collections";
 import { listPublished } from "@/lib/blog/posts";
 
@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("", 1, "daily", lastIdea),
     page("/idees", 0.9, "weekly", lastIdea),
     ...COLLECTIONS.map((c) => page(`/idees/${c.slug}`, 0.85, "weekly", collectionUpdatedAt(ideas.filter((it) => { try { return c.filter(it); } catch { return false; } }), c.textUpdated))),
-    page("/etude-idees-business-2026", 0.85, "weekly", lastIdea),
+    page("/etude-idees-business-2026", 0.85, "weekly", etudeUpdatedAt(ideas)),
     ...Object.entries(PAGE_DATES).map(([path, d]) => page(path, path === "/alternatives-ideabrowser" ? 0.8 : 0.85, "monthly", new Date(d.modified))),
     page("/blog", 0.8, "daily", lastPost),
     ...posts.map((p) => ({ url: `${SITE}/blog/${p.slug}`, lastModified: new Date(p.updated_at), changeFrequency: "monthly" as const, priority: 0.75 })),
